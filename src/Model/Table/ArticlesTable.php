@@ -6,6 +6,7 @@ namespace App\Model\Table;
 use Cake\ORM\Query\SelectQuery;
 use Cake\ORM\RulesChecker;
 use Cake\ORM\Table;
+use Cake\Utility\Text;
 use Cake\Validation\Validator;
 use Cake\Event\EventInterface;
 
@@ -62,11 +63,13 @@ class ArticlesTable extends Table
         ]);
     }
 
-    public function beforeSave(EventInterface $event, $entity, $options): void
+    public function beforeSave(EventInterface $event, $entity, $options)
     {
-        if ($entity->isNew() && !$entity->slug) {
+        // Generate slug only if it's a new entity or title has changed
+        if ($entity->isNew() || $entity->isDirty('title')) {
+            // Generate slug from title
             $sluggedTitle = Text::slug($entity->title);
-            // trim slug to maximum length defined in schema
+            // Trim slug to maximum length defined in schema
             $entity->slug = substr($sluggedTitle, 0, 191);
         }
     }
@@ -81,29 +84,12 @@ class ArticlesTable extends Table
     public function validationDefault(Validator $validator): Validator
     {
         $validator
-            ->integer('user_id')
-            ->notEmptyString('user_id');
-
-        $validator
-            ->scalar('title')
+            ->notEmptyString('title')
+            ->minLength('title', 10)
             ->maxLength('title', 255)
-            ->requirePresence('title', 'create')
-            ->notEmptyString('title');
 
-        $validator
-            ->scalar('slug')
-            ->maxLength('slug', 191)
-            ->requirePresence('slug', 'create')
-            ->notEmptyString('slug')
-            ->add('slug', 'unique', ['rule' => 'validateUnique', 'provider' => 'table']);
-
-        $validator
-            ->scalar('body')
-            ->allowEmptyString('body');
-
-        $validator
-            ->boolean('published')
-            ->allowEmptyString('published');
+            ->notEmptyString('body')
+            ->minLength('body', 10);
 
         return $validator;
     }
