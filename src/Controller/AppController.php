@@ -49,5 +49,8 @@ class AppController extends Controller
          */
         //$this->loadComponent('FormProtection');
     }
+<<<<<<< HEAD
 
+=======
+>>>>>>> 5f8e3a2a07e3f646b072f9cb7d18b6d49603a548
 }

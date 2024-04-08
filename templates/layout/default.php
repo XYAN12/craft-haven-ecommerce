@@ -1,4 +1,7 @@
+<<<<<<< HEAD
 
+=======
+>>>>>>> 5f8e3a2a07e3f646b072f9cb7d18b6d49603a548
 <?php
 /**
  * CakePHP(tm) : Rapid Development Framework (https://cakephp.org)
@@ -37,11 +40,19 @@ $cakeDescription = 'CakePHP: the rapid development php framework';
 <body>
     <nav class="top-nav">
         <div class="top-nav-title">
+<<<<<<< HEAD
             <!-- <a href="<?= $this->Url->build('/') ?>"><span>Cake</span>PHP</a> -->
         </div>
         <div class="top-nav-links">
            <!-- <a target="_blank" rel="noopener" href="https://book.cakephp.org/5/">Documentation</a>
             //<a target="_blank" rel="noopener" href="https://api.cakephp.org/">API</a> -->
+=======
+            <a href="<?= $this->Url->build('/') ?>"><span>Cake</span>PHP</a>
+        </div>
+        <div class="top-nav-links">
+            <a target="_blank" rel="noopener" href="https://book.cakephp.org/5/">Documentation</a>
+            <a target="_blank" rel="noopener" href="https://api.cakephp.org/">API</a>
+>>>>>>> 5f8e3a2a07e3f646b072f9cb7d18b6d49603a548
         </div>
     </nav>
     <main class="main">

@@ -56,11 +56,15 @@ return function (RouteBuilder $routes): void {
          * to use (in this case, templates/Pages/home.php)...
          */
         $builder->connect('/', ['controller' => 'Pages', 'action' => 'display', 'home']);
+<<<<<<< HEAD
         $builder->connect('/order', ['controller' => 'Pages', 'action' => 'display', 'order']);
         $builder->connect('/about_us', ['controller' => 'Pages', 'action' => 'display', 'about_us']);
         $builder->connect('/users/register', ['controller' => 'Users', 'action' => 'register']);
 
         $builder->connect('/users/login', ['controller' => 'Users', 'action' => 'login']);
+=======
+
+>>>>>>> 5f8e3a2a07e3f646b072f9cb7d18b6d49603a548
         /*
          * ...and connect the rest of 'Pages' controller's URLs.
          */
