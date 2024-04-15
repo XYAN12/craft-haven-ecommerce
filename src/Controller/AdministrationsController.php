@@ -179,9 +179,10 @@ class AdministrationsController extends AppController
 }
     
 
-    public function dashboard(){
+public function dashboard(){
+    $this->viewBuilder()->setLayout('admin_layout'); 
 
-    }
+}
 
 
 
