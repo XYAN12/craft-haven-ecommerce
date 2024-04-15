@@ -74,6 +74,11 @@ class AdministrationsTable extends Table
             ->notEmptyString('email')
             ->add('email', 'unique', ['rule' => 'validateUnique', 'provider' => 'table']);
 
+        $validator
+            ->notEmptyString('email')
+            ->add('email', 'valid', ['rule' => 'email'])
+            ->notEmptyString('password');
+
         return $validator;
     }
 

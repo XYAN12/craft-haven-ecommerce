@@ -3,6 +3,7 @@ declare(strict_types=1);
 
 namespace App\Model\Entity;
 
+use Authentication\PasswordHasher\DefaultPasswordHasher;
 use Cake\ORM\Entity;
 
 /**
@@ -31,4 +32,11 @@ class Administration extends Entity
         'admin_password' => true,
         'email' => true,
     ];
+
+    // Automatically hash passwords when they are changed.
+    protected function _setAdmin_Password(string $password)
+    {
+        $hasher = new DefaultPasswordHasher();
+        return $hasher->hash($password);
+    }
 }
