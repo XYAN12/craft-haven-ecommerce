@@ -23,8 +23,12 @@
                     <td><?= $productImage->hasValue('product') ? $this->Html->link($productImage->product->name, ['controller' => 'Products', 'action' => 'view', $productImage->product->id]) : '' ?></td>
                 </tr>
                 <tr>
-                    <th><?= __('Image Path') ?></th>
-                    <td><?= h($productImage->image_path) ?></td>
+                    <th><?= __('Image') ?></th>
+                    <td><?= h($productImage->image) ?></td>
+                </tr>
+                <tr>
+                    <th><?= __('Description') ?></th>
+                    <td><?= h($productImage->description) ?></td>
                 </tr>
                 <tr>
                     <th><?= __('Id') ?></th>

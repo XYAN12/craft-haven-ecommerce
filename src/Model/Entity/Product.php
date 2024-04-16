@@ -9,16 +9,17 @@ use Cake\ORM\Entity;
  * Product Entity
  *
  * @property int $id
- * @property string $name
- * @property string $description
+ * @property string|null $name
+ * @property string|null $description
  * @property string $price
- * @property int $stock_quantity
+ * @property int|null $stock
  * @property string|null $image1
  * @property string|null $image2
  * @property string|null $image3
  *
  * @property \App\Model\Entity\AdminActivity[] $admin_activities
  * @property \App\Model\Entity\OrderItem[] $order_items
+ * @property \App\Model\Entity\ProductImage[] $product_images
  */
 class Product extends Entity
 {
@@ -35,11 +36,12 @@ class Product extends Entity
         'name' => true,
         'description' => true,
         'price' => true,
-        'stock_quantity' => true,
+        'stock' => true,
         'image1' => true,
         'image2' => true,
         'image3' => true,
         'admin_activities' => true,
         'order_items' => true,
+        'product_images' => true,
     ];
 }

@@ -19,7 +19,8 @@
                 <legend><?= __('Add Product Image') ?></legend>
                 <?php
                     echo $this->Form->control('product_id', ['options' => $products]);
-                    echo $this->Form->control('image_path');
+                    echo $this->Form->control('image');
+                    echo $this->Form->control('description');
                 ?>
             </fieldset>
             <?= $this->Form->button(__('Submit')) ?>

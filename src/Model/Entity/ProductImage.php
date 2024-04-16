@@ -10,7 +10,8 @@ use Cake\ORM\Entity;
  *
  * @property int $id
  * @property int $product_id
- * @property string $image_path
+ * @property string $image
+ * @property string|null $description
  *
  * @property \App\Model\Entity\Product $product
  */
@@ -27,7 +28,8 @@ class ProductImage extends Entity
      */
     protected array $_accessible = [
         'product_id' => true,
-        'image_path' => true,
+        'image' => true,
+        'description' => true,
         'product' => true,
     ];
 }

@@ -14,7 +14,7 @@
                     <th><?= $this->Paginator->sort('id') ?></th>
                     <th><?= $this->Paginator->sort('name') ?></th>
                     <th><?= $this->Paginator->sort('price') ?></th>
-                    <th><?= $this->Paginator->sort('stock_quantity') ?></th>
+                    <th><?= $this->Paginator->sort('stock') ?></th>
                     <th><?= $this->Paginator->sort('image1') ?></th>
                     <th><?= $this->Paginator->sort('image2') ?></th>
                     <th><?= $this->Paginator->sort('image3') ?></th>
@@ -27,13 +27,8 @@
                     <td><?= $this->Number->format($product->id) ?></td>
                     <td><?= h($product->name) ?></td>
                     <td><?= $this->Number->format($product->price) ?></td>
-                    <td><?= $this->Number->format($product->stock_quantity) ?></td>
-                    <td>
-                        <?php if ($product->image1): ?>
-                            <?= $this->Html->image($product->image1, ['alt' => 'Product Image 1']) ?>
-                        <?php endif; ?>
-                    </td>
-                    <!-- <td><?= h($product->image1) ?></td> -->
+                    <td><?= $product->stock === null ? '' : $this->Number->format($product->stock) ?></td>
+                    <td><?= h($product->image1) ?></td>
                     <td><?= h($product->image2) ?></td>
                     <td><?= h($product->image3) ?></td>
                     <td class="actions">

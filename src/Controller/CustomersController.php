@@ -23,6 +23,16 @@ class CustomersController extends AppController
         $this->set(compact('customers'));
     }
 
+    public function alldata(){
+
+        $this->viewBuilder()->setLayout('admin_layout');
+
+        $query = $this->Customers->find();
+        $customers = $this->paginate($query);
+
+        $this->set(compact('customers'));
+    }
+
     /**
      * View method
      *
@@ -42,19 +52,31 @@ class CustomersController extends AppController
      * @return \Cake\Http\Response|null|void Redirects on successful add, renders view otherwise.
      */
     public function add()
-    {
-        $customer = $this->Customers->newEmptyEntity();
-        if ($this->request->is('post')) {
-            $customer = $this->Customers->patchEntity($customer, $this->request->getData());
+{
+    $customer = $this->Customers->newEmptyEntity();
+    if ($this->request->is('post')) {
+        $data = $this->request->getData();
+
+        // Assuming customers might also need password checks
+        if ($data['customer_password'] !== $data['confirm_password']) {
+            $this->Flash->error(__('The passwords do not match. Please, try again.'));
+        } else {
+            // Hash the password before saving
+            $data['customer_password'] = password_hash($data['customer_password'], PASSWORD_DEFAULT);
+
+            unset($data['confirm_password']); // Remove unhashed password fields
+
+            $customer = $this->Customers->patchEntity($customer, $data);
             if ($this->Customers->save($customer)) {
                 $this->Flash->success(__('The customer has been saved.'));
-
-                return $this->redirect(['action' => 'index']);
+                return $this->redirect(['action' => 'login']); // Redirect to the list of customers
             }
             $this->Flash->error(__('The customer could not be saved. Please, try again.'));
         }
-        $this->set(compact('customer'));
     }
+    $this->set(compact('customer'));
+}
+
 
     /**
      * Edit method
@@ -97,4 +119,36 @@ class CustomersController extends AppController
 
         return $this->redirect(['action' => 'index']);
     }
+
+
+    public function login()
+{
+    if ($this->request->is('post')) {
+        $data = $this->request->getData();
+        $customer = $this->Customers->find('all', [
+            'conditions' => ['email' => $data['email']]
+        ])->first();
+
+        if ($customer) {
+            // Check if the password field is not null
+            if (!empty($customer->customer_password) && password_verify($data['password'], $customer->customer_password)) {
+                // Assuming you set the user's session data manually or using some other method
+
+                $this->Flash->success(__('Login successful!'));
+
+                // Store customer data in session
+                $this->request->getSession()->write('Auth.User', $customer);
+
+                // Redirect to intended page after successful login
+                return $this->redirect(['controller' => 'Customers', 'action' => 'index', '']);
+            } else {
+                $this->Flash->error(__('Invalid password, try again.'));
+            }
+        } else {
+            $this->Flash->error(__('No user found with that email address.'));
+        }
+
+    }
+}
+
 }

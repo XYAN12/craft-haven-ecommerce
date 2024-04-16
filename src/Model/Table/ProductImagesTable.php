@@ -58,14 +58,18 @@ class ProductImagesTable extends Table
     public function validationDefault(Validator $validator): Validator
     {
         $validator
-            ->integer('product_id')
+            ->nonNegativeInteger('product_id')
             ->notEmptyString('product_id');
 
         $validator
-            ->scalar('image_path')
-            ->maxLength('image_path', 255)
-            ->requirePresence('image_path', 'create')
-            ->notEmptyString('image_path');
+            ->scalar('image')
+            ->maxLength('image', 255)
+            ->notEmptyFile('image');
+
+        $validator
+            ->scalar('description')
+            ->maxLength('description', 255)
+            ->allowEmptyString('description');
 
         return $validator;
     }

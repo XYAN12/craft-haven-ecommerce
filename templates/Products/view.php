@@ -43,8 +43,8 @@
                     <td><?= $this->Number->format($product->price) ?></td>
                 </tr>
                 <tr>
-                    <th><?= __('Stock Quantity') ?></th>
-                    <td><?= $this->Number->format($product->stock_quantity) ?></td>
+                    <th><?= __('Stock') ?></th>
+                    <td><?= $product->stock === null ? '' : $this->Number->format($product->stock) ?></td>
                 </tr>
             </table>
             <div class="text">
@@ -52,39 +52,6 @@
                 <blockquote>
                     <?= $this->Text->autoParagraph(h($product->description)); ?>
                 </blockquote>
-            </div>
-            <div class="related">
-                <h4><?= __('Related Admin Activities') ?></h4>
-                <?php if (!empty($product->admin_activities)) : ?>
-                <div class="table-responsive">
-                    <table>
-                        <tr>
-                            <th><?= __('Id') ?></th>
-                            <th><?= __('Admin Id') ?></th>
-                            <th><?= __('Product Id') ?></th>
-                            <th><?= __('Activity Type') ?></th>
-                            <th><?= __('Activity Date') ?></th>
-                            <th><?= __('Description') ?></th>
-                            <th class="actions"><?= __('Actions') ?></th>
-                        </tr>
-                        <?php foreach ($product->admin_activities as $adminActivity) : ?>
-                        <tr>
-                            <td><?= h($adminActivity->id) ?></td>
-                            <td><?= h($adminActivity->admin_id) ?></td>
-                            <td><?= h($adminActivity->product_id) ?></td>
-                            <td><?= h($adminActivity->activity_type) ?></td>
-                            <td><?= h($adminActivity->activity_date) ?></td>
-                            <td><?= h($adminActivity->description) ?></td>
-                            <td class="actions">
-                                <?= $this->Html->link(__('View'), ['controller' => 'AdminActivities', 'action' => 'view', $adminActivity->id]) ?>
-                                <?= $this->Html->link(__('Edit'), ['controller' => 'AdminActivities', 'action' => 'edit', $adminActivity->id]) ?>
-                                <?= $this->Form->postLink(__('Delete'), ['controller' => 'AdminActivities', 'action' => 'delete', $adminActivity->id], ['confirm' => __('Are you sure you want to delete # {0}?', $adminActivity->id)]) ?>
-                            </td>
-                        </tr>
-                        <?php endforeach; ?>
-                    </table>
-                </div>
-                <?php endif; ?>
             </div>
             <div class="related">
                 <h4><?= __('Related Order Items') ?></h4>
@@ -110,6 +77,35 @@
                                 <?= $this->Html->link(__('View'), ['controller' => 'OrderItems', 'action' => 'view', $orderItem->id]) ?>
                                 <?= $this->Html->link(__('Edit'), ['controller' => 'OrderItems', 'action' => 'edit', $orderItem->id]) ?>
                                 <?= $this->Form->postLink(__('Delete'), ['controller' => 'OrderItems', 'action' => 'delete', $orderItem->id], ['confirm' => __('Are you sure you want to delete # {0}?', $orderItem->id)]) ?>
+                            </td>
+                        </tr>
+                        <?php endforeach; ?>
+                    </table>
+                </div>
+                <?php endif; ?>
+            </div>
+            <div class="related">
+                <h4><?= __('Related Product Images') ?></h4>
+                <?php if (!empty($product->product_images)) : ?>
+                <div class="table-responsive">
+                    <table>
+                        <tr>
+                            <th><?= __('Id') ?></th>
+                            <th><?= __('Product Id') ?></th>
+                            <th><?= __('Image') ?></th>
+                            <th><?= __('Description') ?></th>
+                            <th class="actions"><?= __('Actions') ?></th>
+                        </tr>
+                        <?php foreach ($product->product_images as $productImage) : ?>
+                        <tr>
+                            <td><?= h($productImage->id) ?></td>
+                            <td><?= h($productImage->product_id) ?></td>
+                            <td><?= h($productImage->image) ?></td>
+                            <td><?= h($productImage->description) ?></td>
+                            <td class="actions">
+                                <?= $this->Html->link(__('View'), ['controller' => 'ProductImages', 'action' => 'view', $productImage->id]) ?>
+                                <?= $this->Html->link(__('Edit'), ['controller' => 'ProductImages', 'action' => 'edit', $productImage->id]) ?>
+                                <?= $this->Form->postLink(__('Delete'), ['controller' => 'ProductImages', 'action' => 'delete', $productImage->id], ['confirm' => __('Are you sure you want to delete # {0}?', $productImage->id)]) ?>
                             </td>
                         </tr>
                         <?php endforeach; ?>

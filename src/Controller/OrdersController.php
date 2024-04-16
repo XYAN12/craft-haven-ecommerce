@@ -24,6 +24,29 @@ class OrdersController extends AppController
         $this->set(compact('orders'));
     }
 
+
+    public function alldata()
+    {
+        $this->viewBuilder()->setLayout('admin_layout');
+
+        $query = $this->Orders->find()
+            ->contain(['Customers']);
+        $orders = $this->paginate($query);
+
+        $this->set(compact('orders'));
+    }
+
+    public function deletepage()
+    {
+        $this->viewBuilder()->setLayout('admin_layout');
+        
+        $query = $this->Orders->find()
+            ->contain(['Customers']);
+        $orders = $this->paginate($query);
+
+        $this->set(compact('orders'));
+    }
+
     /**
      * View method
      *
@@ -98,6 +121,6 @@ class OrdersController extends AppController
             $this->Flash->error(__('The order could not be deleted. Please, try again.'));
         }
 
-        return $this->redirect(['action' => 'index']);
+        return $this->redirect(['action' => 'deletepage']);
     }
 }

@@ -1,7 +1,19 @@
 <?= $this->Html->css('https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css') ?>
+
+<?= $this->Html->css('https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/4.5.2/css/bootstrap.css') ?>
+<?= $this->Html->css('https://cdn.datatables.net/2.0.3/css/dataTables.bootstrap4.css') ?>
+
 <?= $this->Html->script('https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js') ?>
 
+<?= $this->Html->script('https://code.jquery.com/jquery-3.7.1.js') ?>
+<?= $this->Html->script('https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.3/umd/popper.min.js') ?>
+<?= $this->Html->script('https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/4.5.2/js/bootstrap.min.js') ?>
+<?= $this->Html->script('https://cdn.datatables.net/2.0.3/js/dataTables.js') ?>
+<?= $this->Html->script('https://cdn.datatables.net/2.0.3/js/dataTables.bootstrap4.js') ?>
+
 <?php
+
+$this->loadHelper('Html');
 
 ?>
 
@@ -12,11 +24,12 @@
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sidebar With Bootstrap</title>
+    <title>Haven Craft Admin Panel</title>
     <link href="https://cdn.lineicons.com/4.0/lineicons.css" rel="stylesheet" />
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha3/dist/css/bootstrap.min.css" rel="stylesheet"
         integrity="sha384-KK94CHFLLe+nY2dmCWGMq91rCGa5gtU4mk92HdvYe+M/SXH301p5ILy+dN9+nJOZ" crossorigin="anonymous">
     <?= $this->Html->css('admin') ?>
+    
 </head>
 
 <body>
@@ -54,14 +67,18 @@
                         <span>Products</span>
                     </a>
                     <ul id="auth" class="sidebar-dropdown list-unstyled collapse" data-bs-parent="#sidebar">
-                        <li class="sidebar-item">
-                            <a href="#" class="sidebar-link">View All Products</a>
+                    <li class="sidebar-item">
+                            <?= $this->Html->link('View All Products', ['controller' => 'Products', 'action' => 'alldata'], ['class' => 'sidebar-link']) ?>
                         </li>
+                    <li class="sidebar-item">
+                            <?= $this->Html->link('Add New Product', ['controller' => 'Products', 'action' => 'add'], ['class' => 'sidebar-link']) ?>
+                        </li>
+                        
                         <li class="sidebar-item">
                             <a href="#" class="sidebar-link">Update Products</a>
                         </li>
                         <li class="sidebar-item">
-                            <a href="#" class="sidebar-link">Delete Products</a>
+                        <?= $this->Html->link('Delete Product', ['controller' => 'Products', 'action' => 'deletepage'], ['class' => 'sidebar-link']) ?>
                         </li>
                     </ul>
                 </li>
@@ -75,13 +92,15 @@
                     </a>
                     <ul id="orders" class="sidebar-dropdown list-unstyled collapse" data-bs-parent="#sidebar">
                         <li class="sidebar-item">
-                            <a href="#" class="sidebar-link">View All Orders</a>
+                        <?= $this->Html->link('View All Orders', ['controller' => 'Orders', 'action' => 'alldata'], ['class' => 'sidebar-link']) ?>
+
+
                         </li>
                         <li class="sidebar-item">
                             <a href="#" class="sidebar-link">Update Orders</a>
                         </li>
                         <li class="sidebar-item">
-                            <a href="#" class="sidebar-link">Delete Orders</a>
+                        <?= $this->Html->link('Delete Order', ['controller' => 'Orders', 'action' => 'deletepage'], ['class' => 'sidebar-link']) ?>
                         </li>
                     </ul>
                 </li>
@@ -95,7 +114,7 @@
                     </a>
                     <ul id="customers" class="sidebar-dropdown list-unstyled collapse" data-bs-parent="#sidebar">
                         <li class="sidebar-item">
-                            <a href="#" class="sidebar-link">View All customers</a>
+                        <?= $this->Html->link('View All Customers', ['controller' => 'Customers', 'action' => 'alldata'], ['class' => 'sidebar-link']) ?>
                         </li>
                         <li class="sidebar-item">
                             <a href="#" class="sidebar-link">Update customers</a>
@@ -121,17 +140,18 @@
 -->
             </ul>
             <div class="sidebar-footer">
-                <a href="#" class="sidebar-link">
-                    <i class="lni lni-exit"></i>
-                    <span>Logout</span>
+                <a class="sidebar-link">
+                    <?= $this->Html->link(
+                        '<i class="lni lni-exit"></i><span>Logout</span>',
+                        ['controller' => 'Administrations', 'action' => 'login'],
+                        ['escape' => false, 'class' => 'sidebar-link']
+                    ) ?>
                 </a>
             </div>
         </aside>
         <div class="main p-3">
-            <div class="text-center">
-                <h1>
-                    Sidebar Bootstrap 5
-                </h1>
+            <div class="container pt-5">
+                <?= $this->fetch('content') ?>  <!-- This is where the content of your views will be rendered -->
             </div>
         </div>
     </div>
@@ -146,6 +166,8 @@
             document.querySelector("#sidebar").classList.toggle("expand");
         });
     </script>
+
+    <script>new DataTable('#example');</script>
 </body>
 
 </html>

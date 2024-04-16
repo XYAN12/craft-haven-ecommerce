@@ -21,7 +21,8 @@ class ProductImagesFixture extends TestFixture
             [
                 'id' => 1,
                 'product_id' => 1,
-                'image_path' => 'Lorem ipsum dolor sit amet',
+                'image' => 'Lorem ipsum dolor sit amet',
+                'description' => 'Lorem ipsum dolor sit amet',
             ],
         ];
         parent::init();

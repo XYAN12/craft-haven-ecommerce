@@ -11,21 +11,14 @@ namespace App\Controller;
 class AdministrationsController extends AppController
 {
 
-    public function initialize(): void
-    {
-        parent::initialize();
-        $this->viewBuilder()->setLayout('default');  // Sets 'admin' as the default layout for all actions in this controller
-
-        // Load components or perform other initialization
-    }
-
     /**
      * Index method
      *
      * @return \Cake\Http\Response|null|void Renders view
      */
     public function index()
-    {
+    { 
+
         $query = $this->Administrations->find();
         $administrations = $this->paginate($query);
 
@@ -95,7 +88,7 @@ class AdministrationsController extends AppController
                     $administration = $this->Administrations->patchEntity($administration, $data);
                     if ($this->Administrations->save($administration)) {
                         $this->Flash->success(__('The administration has been saved.'));
-                        return $this->redirect(['action' => 'index']);
+                        return $this->redirect(['action' => 'login']);
                     }
                     $this->Flash->error(__('The administration could not be saved. Please, try again.'));
                 }
@@ -167,7 +160,7 @@ class AdministrationsController extends AppController
                 $this->request->getSession()->write('Auth.Admin', $administration);
 
                 // Redirect to intended page after successful login
-                return $this->redirect(['controller' => 'Administrations', 'action' => 'index', '']);
+                return $this->redirect(['controller' => 'Administrations', 'action' => 'dashboard', '']);
             } else {
                 $this->Flash->error(__('Invalid password, try again.'));
             }
@@ -179,10 +172,10 @@ class AdministrationsController extends AppController
 }
     
 
-public function dashboard(){
-    $this->viewBuilder()->setLayout('admin_layout'); 
+    public function dashboard(){
+        $this->viewBuilder()->setLayout('admin_layout'); 
 
-}
+    }
 
 
 

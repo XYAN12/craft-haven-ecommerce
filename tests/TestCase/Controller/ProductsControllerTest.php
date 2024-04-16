@@ -25,6 +25,7 @@ class ProductsControllerTest extends TestCase
         'app.Products',
         'app.AdminActivities',
         'app.OrderItems',
+        'app.ProductImages',
     ];
 
     /**

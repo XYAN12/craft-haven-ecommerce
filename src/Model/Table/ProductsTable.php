@@ -11,8 +11,8 @@ use Cake\Validation\Validator;
 /**
  * Products Model
  *
- * @property \App\Model\Table\AdminActivitiesTable&\Cake\ORM\Association\HasMany $AdminActivities
  * @property \App\Model\Table\OrderItemsTable&\Cake\ORM\Association\HasMany $OrderItems
+ * @property \App\Model\Table\ProductImagesTable&\Cake\ORM\Association\HasMany $ProductImages
  *
  * @method \App\Model\Entity\Product newEmptyEntity()
  * @method \App\Model\Entity\Product newEntity(array $data, array $options = [])
@@ -44,7 +44,7 @@ class ProductsTable extends Table
         $this->setDisplayField('name');
         $this->setPrimaryKey('id');
 
-        $this->hasMany('AdminActivities', [
+        $this->hasMany('Carts', [
             'foreignKey' => 'product_id',
         ]);
         $this->hasMany('OrderItems', [
@@ -66,13 +66,11 @@ class ProductsTable extends Table
         $validator
             ->scalar('name')
             ->maxLength('name', 255)
-            ->requirePresence('name', 'create')
-            ->notEmptyString('name');
+            ->allowEmptyString('name');
 
         $validator
             ->scalar('description')
-            ->requirePresence('description', 'create')
-            ->notEmptyString('description');
+            ->allowEmptyString('description');
 
         $validator
             ->decimal('price')
@@ -80,9 +78,8 @@ class ProductsTable extends Table
             ->notEmptyString('price');
 
         $validator
-            ->integer('stock_quantity')
-            ->requirePresence('stock_quantity', 'create')
-            ->notEmptyString('stock_quantity');
+            ->integer('stock')
+            ->allowEmptyString('stock');
 
         $validator
             ->scalar('image1')

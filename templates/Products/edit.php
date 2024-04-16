@@ -25,7 +25,7 @@
                     echo $this->Form->control('name');
                     echo $this->Form->control('description');
                     echo $this->Form->control('price');
-                    echo $this->Form->control('stock_quantity');
+                    echo $this->Form->control('stock');
                     echo $this->Form->control('image1');
                     echo $this->Form->control('image2');
                     echo $this->Form->control('image3');

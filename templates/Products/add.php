@@ -3,36 +3,60 @@
  * @var \App\View\AppView $this
  * @var \App\Model\Entity\Product $product
  */
-
-$this->assign('title', 'Add Product');
 ?>
+<section class="vh-100">
+    <div class="container-fluid h-custom">
+        <div>
 
-<div class="row">
-    <aside class="column">
-        <div class="side-nav">
-            <h4 class="heading"><?= __('Actions') ?></h4>
-            <?= $this->Html->link(__('List Products'), ['action' => 'index'], ['class' => 'side-nav-item']) ?>
-        </div>
-    </aside>
-    <div class="column-responsive column-80">
-        <div class="products form content">
-            <?= $this->Form->create($product, ['type' => 'file']) ?>
-            <fieldset>
-                <legend><?= __('Add Product') ?></legend>
-                <?php
-                    echo $this->Form->control('name', ['label' => 'Product Name']);
-                    echo $this->Form->control('description');
-                    echo $this->Form->control('price', ['label' => 'Price']);
-                    echo $this->Form->control('stock_quantity', ['label' => 'Stock Quantity']);
-                    
-                    // Fields for three images
-                    for ($i = 0; $i < 3; $i++) {
-                        echo $this->Form->control("product_images.$i.image_path", ['type' => 'file']);
-                    }
-                ?>
-            </fieldset>
-            <?= $this->Form->button(__('Submit')) ?>
-            <?= $this->Form->end() ?>
+           
+
+            <div class="col-md-8 col-lg-6 col-xl-4 mx-auto">
+                <?= $this->Form->create($product, ['class' => 'form', 'type' => 'file']) ?>
+                <fieldset>
+                    <h1><legend><?= __('Add New Product') ?></legend></h1>
+
+                    <!-- Product Name -->
+                    <?= $this->Form->control('name', [
+                        'label' => ['class' => 'form-label', 'text' => 'Product Name'],
+                        'class' => 'form-control form-control-lg',
+                        'required' => true
+                    ]) ?>
+
+                    <!-- Product Description -->
+                    <?= $this->Form->control('description', [
+                        'label' => ['class' => 'form-label', 'text' => 'Product Description'],
+                        'class' => 'form-control form-control-lg',
+                        'required' => true
+                    ]) ?>
+
+                    <!-- Product Price -->
+                    <?= $this->Form->control('price', [
+                        'label' => ['class' => 'form-label', 'text' => 'Price'],
+                        'class' => 'form-control form-control-lg',
+                        'required' => true,
+                        'type' => 'number',
+                        'step' => '0.01'  // Allows decimal values
+                    ]) ?>
+
+                    <!-- Product Stock -->
+                    <?= $this->Form->control('stock', [
+                        'label' => ['class' => 'form-label', 'text' => 'Stock Quantity'],
+                        'class' => 'form-control form-control-lg',
+                        'required' => true
+                    ]) ?>
+
+                    <!-- Image Uploads -->
+                    <?= $this->Form->control('image1', ['type' => 'file', 'label' => 'Image 1']) ?>
+                    <?= $this->Form->control('image2', ['type' => 'file', 'label' => 'Image 2']) ?>
+                    <?= $this->Form->control('image3', ['type' => 'file', 'label' => 'Image 3']) ?>
+
+                </fieldset>
+
+                <div class="text-center text-lg-start mt-4 pt-2">
+                    <?= $this->Form->button(__('Add Product'), ['class' => 'btn btn-primary btn-lg', 'style' => 'padding-left: 2.5rem; padding-right: 2.5rem;']) ?>
+                </div>
+                <?= $this->Form->end() ?>
+            </div>
         </div>
     </div>
-</div>
+</section>
