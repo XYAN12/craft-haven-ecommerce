@@ -56,7 +56,7 @@ $this->loadHelper('Html');
 </li>
 
 <li class="nav-item">
-    <?= $this->Html->link('About Us', ['controller' => 'Customers', 'action' => 'login'], ['class' => 'nav-link']) ?>
+    <?= $this->Html->link('About Us', ['controller' => 'Products', 'action' => 'aboutus'], ['class' => 'nav-link']) ?>
 </li>
 
       
@@ -71,7 +71,7 @@ $this->loadHelper('Html');
             <div class="container pt-5">
                 <?= $this->fetch('content') ?>  <!-- This is where the content of your views will be rendered -->
             </div>
-        </div>
+</div>
 
 
 </body>

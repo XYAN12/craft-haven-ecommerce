@@ -149,4 +149,9 @@ class ProductsController extends AppController
 
         return $this->redirect(['action' => 'alldata']);
     }
+
+
+    public function aboutus(){
+        
+    }
 }
