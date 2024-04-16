@@ -25,8 +25,6 @@ class ProductsFixture extends TestFixture
                 'price' => 1.5,
                 'stock' => 1,
                 'image1' => 'Lorem ipsum dolor sit amet',
-                'image2' => 'Lorem ipsum dolor sit amet',
-                'image3' => 'Lorem ipsum dolor sit amet',
             ],
         ];
         parent::init();

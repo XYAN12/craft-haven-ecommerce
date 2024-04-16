@@ -16,8 +16,6 @@
                     <th><?= $this->Paginator->sort('price') ?></th>
                     <th><?= $this->Paginator->sort('stock') ?></th>
                     <th><?= $this->Paginator->sort('image1') ?></th>
-                    <th><?= $this->Paginator->sort('image2') ?></th>
-                    <th><?= $this->Paginator->sort('image3') ?></th>
                     <th class="actions"><?= __('Actions') ?></th>
                 </tr>
             </thead>
@@ -29,8 +27,6 @@
                     <td><?= $this->Number->format($product->price) ?></td>
                     <td><?= $product->stock === null ? '' : $this->Number->format($product->stock) ?></td>
                     <td><?= h($product->image1) ?></td>
-                    <td><?= h($product->image2) ?></td>
-                    <td><?= h($product->image3) ?></td>
                     <td class="actions">
                         <?= $this->Html->link(__('View'), ['action' => 'view', $product->id]) ?>
                         <?= $this->Html->link(__('Edit'), ['action' => 'edit', $product->id]) ?>

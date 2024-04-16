@@ -14,12 +14,9 @@ use Cake\ORM\Entity;
  * @property string $price
  * @property int|null $stock
  * @property string|null $image1
- * @property string|null $image2
- * @property string|null $image3
  *
  * @property \App\Model\Entity\Cart[] $carts
  * @property \App\Model\Entity\OrderItem[] $order_items
- * @property \App\Model\Entity\ProductImage[] $product_images
  */
 class Product extends Entity
 {
@@ -38,10 +35,7 @@ class Product extends Entity
         'price' => true,
         'stock' => true,
         'image1' => true,
-        'image2' => true,
-        'image3' => true,
         'carts' => true,
         'order_items' => true,
-        'product_images' => true,
     ];
 }

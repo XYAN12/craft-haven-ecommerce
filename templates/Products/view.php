@@ -24,15 +24,10 @@
                 </tr>
                 <tr>
                     <th><?= __('Image1') ?></th>
-                    <td><?= h($product->image1) ?></td>
-                </tr>
-                <tr>
-                    <th><?= __('Image2') ?></th>
-                    <td><?= h($product->image2) ?></td>
-                </tr>
-                <tr>
-                    <th><?= __('Image3') ?></th>
-                    <td><?= h($product->image3) ?></td>
+                    <td>
+                    <?= $this->Html->image('product-img/' . h($product->image1), ['alt' => 'Product Image', 'width' => '200', 'height' => '200']) ?>
+
+                    </td>
                 </tr>
                 <tr>
                     <th><?= __('Id') ?></th>

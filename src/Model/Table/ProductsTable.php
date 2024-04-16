@@ -84,14 +84,17 @@ class ProductsTable extends Table
             ->allowEmptyString('image1');
 
         $validator
-            ->scalar('image2')
-            ->maxLength('image2', 255)
-            ->allowEmptyString('image2');
-
-        $validator
-            ->scalar('image3')
-            ->maxLength('image3', 255)
-            ->allowEmptyString('image3');
+            ->allowEmptyFile('image1')
+            ->add( 'image1', [
+            'mimeType' => [
+                'rule' => [ 'mimeType', [ 'image1/jpg', 'image1/png', 'image1/jpeg' ] ],
+                'message' => 'Please upload only jpg and png.',
+            ],
+            'fileSize' => [
+                'rule' => [ 'fileSize', '<=', '3MB' ],
+                'message' => 'Image file size must be less than 3MB.',
+            ],
+        ] );
 
         return $validator;
     }

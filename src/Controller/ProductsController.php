@@ -23,9 +23,10 @@ class ProductsController extends AppController
         $this->set(compact('products'));
     }
 
-    public function alldata(){
-
+    public function alldata()
+    {
         $this->viewBuilder()->setLayout('admin_layout');
+
 
         $query = $this->Products->find();
         $products = $this->paginate($query);
@@ -33,8 +34,8 @@ class ProductsController extends AppController
         $this->set(compact('products'));
     }
 
-    public function deletepage    (){
-
+    public function deletepage()
+    {
         $this->viewBuilder()->setLayout('admin_layout');
 
         $query = $this->Products->find();
@@ -52,7 +53,7 @@ class ProductsController extends AppController
      */
     public function view($id = null)
     {
-        $product = $this->Products->get($id, contain: ['Carts', 'OrderItems', 'ProductImages']);
+        $product = $this->Products->get($id, contain: ['Carts', 'OrderItems']);
         $this->set(compact('product'));
     }
 
@@ -68,11 +69,24 @@ class ProductsController extends AppController
         $product = $this->Products->newEmptyEntity();
         if ($this->request->is('post')) {
             $product = $this->Products->patchEntity($product, $this->request->getData());
+
+            if(!$product->getErrors){
+                $image1 = $this->request->getData('image1');
+
+                $name1  = $image1->getClientFilename();
+                
+                $targetPath = WWW_ROOT.'img'.DS.'product-img'.DS.$name1;
+
+                if($name1)
+                $image1->moveTo($targetPath);
+                
+                $product->image1 = $name1;
+            }
+
             if ($this->Products->save($product)) {
                 $this->Flash->success(__('The product has been saved.'));
 
-                return $this->redirect(['action' => 'alldata
-                ']);
+                return $this->redirect(['action' => 'alldata']);
             }
             $this->Flash->error(__('The product could not be saved. Please, try again.'));
         }
@@ -118,6 +132,6 @@ class ProductsController extends AppController
             $this->Flash->error(__('The product could not be deleted. Please, try again.'));
         }
 
-        return $this->redirect(['action' => 'index']);
+        return $this->redirect(['action' => 'alldata']);
     }
 }

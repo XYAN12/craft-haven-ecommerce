@@ -27,7 +27,6 @@ class ProductsTableTest extends TestCase
         'app.Products',
         'app.Carts',
         'app.OrderItems',
-        'app.ProductImages',
     ];
 
     /**
