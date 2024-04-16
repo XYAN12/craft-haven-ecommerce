@@ -11,8 +11,8 @@ use Cake\Validation\Validator;
 /**
  * Products Model
  *
+ * @property \App\Model\Table\CartsTable&\Cake\ORM\Association\HasMany $Carts
  * @property \App\Model\Table\OrderItemsTable&\Cake\ORM\Association\HasMany $OrderItems
- * @property \App\Model\Table\ProductImagesTable&\Cake\ORM\Association\HasMany $ProductImages
  *
  * @method \App\Model\Entity\Product newEmptyEntity()
  * @method \App\Model\Entity\Product newEntity(array $data, array $options = [])
@@ -48,9 +48,6 @@ class ProductsTable extends Table
             'foreignKey' => 'product_id',
         ]);
         $this->hasMany('OrderItems', [
-            'foreignKey' => 'product_id',
-        ]);
-        $this->hasMany('ProductImages', [
             'foreignKey' => 'product_id',
         ]);
     }

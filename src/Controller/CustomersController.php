@@ -33,6 +33,16 @@ class CustomersController extends AppController
         $this->set(compact('customers'));
     }
 
+    public function updates(){
+
+        $this->viewBuilder()->setLayout('admin_layout');
+
+        $query = $this->Customers->find();
+        $customers = $this->paginate($query);
+
+        $this->set(compact('customers'));
+    }
+
     /**
      * View method
      *
@@ -42,6 +52,8 @@ class CustomersController extends AppController
      */
     public function view($id = null)
     {
+        $this->viewBuilder()->setLayout('admin_layout');
+        
         $customer = $this->Customers->get($id, contain: ['Orders', 'Payments']);
         $this->set(compact('customer'));
     }
@@ -94,6 +106,23 @@ class CustomersController extends AppController
                 $this->Flash->success(__('The customer has been saved.'));
 
                 return $this->redirect(['action' => 'index']);
+            }
+            $this->Flash->error(__('The customer could not be saved. Please, try again.'));
+        }
+        $this->set(compact('customer'));
+    }
+
+    public function adminupdate($id = null)
+    {
+        $this->viewBuilder()->setLayout('admin_layout');
+        
+        $customer = $this->Customers->get($id, contain: []);
+        if ($this->request->is(['patch', 'post', 'put'])) {
+            $customer = $this->Customers->patchEntity($customer, $this->request->getData());
+            if ($this->Customers->save($customer)) {
+                $this->Flash->success(__('The customer has been saved.'));
+
+                return $this->redirect(['action' => 'alldata']);
             }
             $this->Flash->error(__('The customer could not be saved. Please, try again.'));
         }

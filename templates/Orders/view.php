@@ -4,20 +4,19 @@
  * @var \App\Model\Entity\Order $order
  */
 ?>
-<div class="row">
-    <aside class="column">
-        <div class="side-nav">
-            <h4 class="heading"><?= __('Actions') ?></h4>
-            <?= $this->Html->link(__('Edit Order'), ['action' => 'edit', $order->id], ['class' => 'side-nav-item']) ?>
-            <?= $this->Form->postLink(__('Delete Order'), ['action' => 'delete', $order->id], ['confirm' => __('Are you sure you want to delete # {0}?', $order->id), 'class' => 'side-nav-item']) ?>
-            <?= $this->Html->link(__('List Orders'), ['action' => 'index'], ['class' => 'side-nav-item']) ?>
-            <?= $this->Html->link(__('New Order'), ['action' => 'add'], ['class' => 'side-nav-item']) ?>
-        </div>
-    </aside>
-    <div class="column column-80">
-        <div class="orders view content">
-            <h3><?= h($order->status) ?></h3>
-            <table>
+
+<div class="container mt-4">
+    <div class="row">
+        <h2> Order Details</h2>
+
+        
+        <div class="col-md-9">
+            <div class="customers view content">
+            <br>
+
+            <h4><?= __('Order Information') ?></h4>
+            
+            <table class="table table-striped">
                 <tr>
                     <th><?= __('Customer') ?></th>
                     <td><?= $order->hasValue('customer') ? $this->Html->link($order->customer->first_name, ['controller' => 'Customers', 'action' => 'view', $order->customer->id]) : '' ?></td>
@@ -38,37 +37,36 @@
                     <th><?= __('Order Date') ?></th>
                     <td><?= h($order->order_date) ?></td>
                 </tr>
+                <tr>
+                        <th><?= __('Address') ?></th>
+                        <td><?= h($order->shipping_address) ?></td>
+                    </tr>
             </table>
-            <div class="text">
-                <strong><?= __('Shipping Address') ?></strong>
-                <blockquote>
-                    <?= $this->Text->autoParagraph(h($order->shipping_address)); ?>
-                </blockquote>
-            </div>
+            
             <div class="related">
+                <br>
                 <h4><?= __('Related Order Items') ?></h4>
                 <?php if (!empty($order->order_items)) : ?>
                 <div class="table-responsive">
-                    <table>
+                    <table class="table table-striped">
                         <tr>
-                            <th><?= __('Id') ?></th>
-                            <th><?= __('Order Id') ?></th>
-                            <th><?= __('Product Id') ?></th>
-                            <th><?= __('Quantity') ?></th>
-                            <th><?= __('Price') ?></th>
-                            <th class="actions"><?= __('Actions') ?></th>
+                            <th scope="col"><?= __('Id') ?></th>
+                            <th scope="col"><?= __('Order Id') ?></th>
+                            <th scope="col"><?= __('Product Id') ?></th>
+                            <th scope="col"><?= __('Quantity') ?></th>
+                            <th scope="col"><?= __('Price') ?></th>
+                            <th scope="col" class="actions"><?= __('Actions') ?></th>
                         </tr>
                         <?php foreach ($order->order_items as $orderItem) : ?>
                         <tr>
-                            <td><?= h($orderItem->id) ?></td>
-                            <td><?= h($orderItem->order_id) ?></td>
-                            <td><?= h($orderItem->product_id) ?></td>
-                            <td><?= h($orderItem->quantity) ?></td>
-                            <td><?= h($orderItem->price) ?></td>
-                            <td class="actions">
-                                <?= $this->Html->link(__('View'), ['controller' => 'OrderItems', 'action' => 'view', $orderItem->id]) ?>
-                                <?= $this->Html->link(__('Edit'), ['controller' => 'OrderItems', 'action' => 'edit', $orderItem->id]) ?>
-                                <?= $this->Form->postLink(__('Delete'), ['controller' => 'OrderItems', 'action' => 'delete', $orderItem->id], ['confirm' => __('Are you sure you want to delete # {0}?', $orderItem->id)]) ?>
+                            <th scope="row"><?= h($orderItem->id) ?></td>
+                            <td scope="row"><?= h($orderItem->order_id) ?></td>
+                            <td scope="row"><?= h($orderItem->product_id) ?></td>
+                            <td scope="row"><?= h($orderItem->quantity) ?></td>
+                            <td scope="row"><?= h($orderItem->price) ?></td>
+                            <td scope="row" class="actions">
+                                <?= $this->Html->link(__('View'), ['controller' => 'OrderItems', 'action' => 'view', $orderItem->id], ['class' => 'btn btn-primary']) ?>
+
                             </td>
                         </tr>
                         <?php endforeach; ?>
@@ -77,32 +75,28 @@
                 <?php endif; ?>
             </div>
             <div class="related">
+                <br>
                 <h4><?= __('Related Payments') ?></h4>
                 <?php if (!empty($order->payments)) : ?>
                 <div class="table-responsive">
-                    <table>
+                    <table class="table table-striped">
                         <tr>
-                            <th><?= __('Id') ?></th>
-                            <th><?= __('Order Id') ?></th>
-                            <th><?= __('Customer Id') ?></th>
-                            <th><?= __('Total Price') ?></th>
-                            <th><?= __('Payment Method') ?></th>
-                            <th><?= __('Status') ?></th>
-                            <th class="actions"><?= __('Actions') ?></th>
+                            <th scope="col"><?= __('Id') ?></th>
+                            <th scope="col"><?= __('Order Id') ?></th>
+                            <th scope="col"><?= __('Customer Id') ?></th>
+                            <th scope="col"><?= __('Total Price') ?></th>
+                            <th scope="col"><?= __('Payment Method') ?></th>
+                            <th scope="col"><?= __('Status') ?></th>
                         </tr>
                         <?php foreach ($order->payments as $payment) : ?>
                         <tr>
-                            <td><?= h($payment->id) ?></td>
-                            <td><?= h($payment->order_id) ?></td>
-                            <td><?= h($payment->customer_id) ?></td>
-                            <td><?= h($payment->total_price) ?></td>
-                            <td><?= h($payment->payment_method) ?></td>
-                            <td><?= h($payment->status) ?></td>
-                            <td class="actions">
-                                <?= $this->Html->link(__('View'), ['controller' => 'Payments', 'action' => 'view', $payment->id]) ?>
-                                <?= $this->Html->link(__('Edit'), ['controller' => 'Payments', 'action' => 'edit', $payment->id]) ?>
-                                <?= $this->Form->postLink(__('Delete'), ['controller' => 'Payments', 'action' => 'delete', $payment->id], ['confirm' => __('Are you sure you want to delete # {0}?', $payment->id)]) ?>
-                            </td>
+                            <td scope="row"><?= h($payment->id) ?></td>
+                            <td scope="row"><?= h($payment->order_id) ?></td>
+                            <td scope="row"><?= h($payment->customer_id) ?></td>
+                            <td scope="row"><?= h($payment->total_price) ?></td>
+                            <td scope="row"><?= h($payment->payment_method) ?></td>
+                            <td scope="row"><?= h($payment->status) ?></td>
+                            
                         </tr>
                         <?php endforeach; ?>
                     </table>
@@ -112,3 +106,5 @@
         </div>
     </div>
 </div>
+
+

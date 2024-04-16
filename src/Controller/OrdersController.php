@@ -36,6 +36,17 @@ class OrdersController extends AppController
         $this->set(compact('orders'));
     }
 
+    public function updates()
+    {
+        $this->viewBuilder()->setLayout('admin_layout');
+
+        $query = $this->Orders->find()
+            ->contain(['Customers']);
+        $orders = $this->paginate($query);
+
+        $this->set(compact('orders'));
+    }
+
     public function deletepage()
     {
         $this->viewBuilder()->setLayout('admin_layout');
@@ -56,6 +67,9 @@ class OrdersController extends AppController
      */
     public function view($id = null)
     {
+        $this->viewBuilder()->setLayout('admin_layout');
+
+        
         $order = $this->Orders->get($id, contain: ['Customers', 'OrderItems', 'Payments']);
         $this->set(compact('order'));
     }
@@ -90,13 +104,16 @@ class OrdersController extends AppController
      */
     public function edit($id = null)
     {
+
+        $this->viewBuilder()->setLayout('admin_layout');
+
         $order = $this->Orders->get($id, contain: []);
         if ($this->request->is(['patch', 'post', 'put'])) {
             $order = $this->Orders->patchEntity($order, $this->request->getData());
             if ($this->Orders->save($order)) {
                 $this->Flash->success(__('The order has been saved.'));
 
-                return $this->redirect(['action' => 'index']);
+                return $this->redirect(['action' => 'alldata']);
             }
             $this->Flash->error(__('The order could not be saved. Please, try again.'));
         }

@@ -5,11 +5,11 @@
 <table id="example" class="table table-striped" style="width:100%">
 <thead>
                 <tr>
-                    <th><?= $this->Paginator->sort('id') ?></th>
-                    <th><?= $this->Paginator->sort('customer_id') ?></th>
-                    <th><?= $this->Paginator->sort('status') ?></th>
-                    <th><?= $this->Paginator->sort('total_price') ?></th>
-                    <th><?= $this->Paginator->sort('order_date') ?></th>
+                    <th>ID</th>
+                    <th>Customer</th>
+                    <th>status</th>
+                    <th>Total Price</th>
+                    <th>Order Date</th>
                     <th class="actions"><?= __('Actions') ?></th>
                 </tr>
             </thead>

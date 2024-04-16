@@ -23,7 +23,7 @@ class ProductsControllerTest extends TestCase
      */
     protected array $fixtures = [
         'app.Products',
-        'app.AdminActivities',
+        'app.Carts',
         'app.OrderItems',
         'app.ProductImages',
     ];

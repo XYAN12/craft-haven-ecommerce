@@ -97,7 +97,7 @@ $this->loadHelper('Html');
 
                         </li>
                         <li class="sidebar-item">
-                            <a href="#" class="sidebar-link">Update Orders</a>
+                        <?= $this->Html->link('Update Orders', ['controller' => 'Orders', 'action' => 'updates'], ['class' => 'sidebar-link']) ?>
                         </li>
                         <li class="sidebar-item">
                         <?= $this->Html->link('Delete Order', ['controller' => 'Orders', 'action' => 'deletepage'], ['class' => 'sidebar-link']) ?>
@@ -117,7 +117,7 @@ $this->loadHelper('Html');
                         <?= $this->Html->link('View All Customers', ['controller' => 'Customers', 'action' => 'alldata'], ['class' => 'sidebar-link']) ?>
                         </li>
                         <li class="sidebar-item">
-                            <a href="#" class="sidebar-link">Update customers</a>
+                        <?= $this->Html->link('Update Customers', ['controller' => 'Customers', 'action' => 'updates'], ['class' => 'sidebar-link']) ?>
                         </li>
                     </ul>
                 </li>
