@@ -4,33 +4,25 @@
  * @var \App\Model\Entity\Product $product
  */
 ?>
-<div class="row">
-    <aside class="column">
-        <div class="side-nav">
-            <h4 class="heading"><?= __('Actions') ?></h4>
-            <?= $this->Form->postLink(
-                __('Delete'),
-                ['action' => 'delete', $product->id],
-                ['confirm' => __('Are you sure you want to delete # {0}?', $product->id), 'class' => 'side-nav-item']
-            ) ?>
-            <?= $this->Html->link(__('List Products'), ['action' => 'index'], ['class' => 'side-nav-item']) ?>
-        </div>
-    </aside>
-    <div class="column column-80">
-        <div class="products form content">
-            <?= $this->Form->create($product) ?>
-            <fieldset>
-                <legend><?= __('Edit Product') ?></legend>
-                <?php
-                    echo $this->Form->control('name');
-                    echo $this->Form->control('description');
-                    echo $this->Form->control('price');
-                    echo $this->Form->control('stock');
-                    echo $this->Form->control('image1');
-                ?>
-            </fieldset>
-            <?= $this->Form->button(__('Submit')) ?>
-            <?= $this->Form->end() ?>
+
+<section class="vh-100">
+    <div class="container-fluid h-custom">
+        <div>
+            
+            <div class="col-md-8 col-lg-6 col-xl-4 mx-auto">
+                <?= $this->Form->create($product, ['class' => 'form']) ?>
+                <fieldset>
+                    <legend><?= __('Update Product') ?></legend>
+                    <?= $this->Form->control('name', ['class' => 'form-control']) ?>
+                    <?= $this->Form->control('description', ['class' => 'form-control']) ?>
+                    <?= $this->Form->control('price', ['class' => 'form-control']) ?>
+                    <?= $this->Form->control('stock', ['class' => 'form-control']) ?>
+                </fieldset>
+                <div class="text-center text-lg-start mt-4 pt-2">
+                    <?= $this->Form->button(__('Submit'), ['class' => 'btn btn-primary']) ?>
+                </div>
+                <?= $this->Form->end() ?>
+            </div>
         </div>
     </div>
-</div>
+</section>

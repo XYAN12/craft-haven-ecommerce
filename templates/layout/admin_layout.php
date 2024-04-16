@@ -75,7 +75,7 @@ $this->loadHelper('Html');
                         </li>
                         
                         <li class="sidebar-item">
-                            <a href="#" class="sidebar-link">Update Products</a>
+                        <?= $this->Html->link('Update Products', ['controller' => 'Products', 'action' => 'updates'], ['class' => 'sidebar-link']) ?>
                         </li>
                         <li class="sidebar-item">
                         <?= $this->Html->link('Delete Product', ['controller' => 'Products', 'action' => 'deletepage'], ['class' => 'sidebar-link']) ?>

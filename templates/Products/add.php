@@ -49,7 +49,8 @@
                     ]) ?>
 
                     <!-- Image Uploads -->
-                    <?= $this->Form->control('image1', ['type' => 'file', 'label' => 'Image 1']) ?>
+                    <?= $this->Form->control('image1', ['type' => 'file', 'class' => 'form-control', 'label' => 'Image 1']) ?>
+
 
                 </fieldset>
 

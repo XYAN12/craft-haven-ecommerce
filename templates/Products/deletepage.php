@@ -9,16 +9,21 @@
             <th>Name</th>
             <th>Price</th>
             <th>Stock Quantity</th>
+            <th>Image</th>
             <th class="actions"><?= __('Actions') ?></th>
         </tr>
     </thead>
     <tbody>
         <?php foreach ($products as $product): ?>
-        <tr>
+            <tr>
             <td><?= $this->Number->format($product->id) ?></td>
             <td><?= h($product->name) ?></td>
             <td><?= h($product->price) ?></td>
-            <td><?= h($product->stock_quantity) ?></td>
+            <td><?= h($product->stock) ?></td>
+            <td>            
+            <?= $this->Html->image('product-img/' . h($product->image1), ['alt' => 'Product Image', 'width' => '100', 'height' => '100']) ?>
+
+        </td>
             <td class="actions">
             <?= $this->Form->postLink(
                 __('Delete'), 

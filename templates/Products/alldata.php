@@ -21,11 +21,11 @@
             <td><?= h($product->price) ?></td>
             <td><?= h($product->stock) ?></td>
             <td>            
-            <?= $this->Html->image('product-img/' . h($product->image1), ['alt' => 'Product Image', 'width' => '200', 'height' => '200']) ?>
+            <?= $this->Html->image('product-img/' . h($product->image1), ['alt' => 'Product Image', 'width' => '100', 'height' => '100']) ?>
 
         </td>
             <td class="actions">
-                <?= $this->Html->link(__('View Details'), ['action' => 'view', $product->id], ['class' => 'btn btn-primary']) ?>
+                <?= $this->Html->link(__('Preview'), ['action' => 'view', $product->id], ['class' => 'btn btn-primary']) ?>
 
             </td>
 

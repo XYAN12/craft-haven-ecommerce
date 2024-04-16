@@ -44,6 +44,16 @@ class ProductsController extends AppController
         $this->set(compact('products'));
     }
 
+    public function updates()
+    {
+        $this->viewBuilder()->setLayout('admin_layout');
+
+        $query = $this->Products->find();
+        $products = $this->paginate($query);
+
+        $this->set(compact('products'));
+    }
+
     /**
      * View method
      *
@@ -102,18 +112,23 @@ class ProductsController extends AppController
      */
     public function edit($id = null)
     {
+        $this->viewBuilder()->setLayout('admin_layout');
+
         $product = $this->Products->get($id, contain: []);
         if ($this->request->is(['patch', 'post', 'put'])) {
             $product = $this->Products->patchEntity($product, $this->request->getData());
             if ($this->Products->save($product)) {
                 $this->Flash->success(__('The product has been saved.'));
 
-                return $this->redirect(['action' => 'index']);
+                return $this->redirect(['action' => 'alldata']);
             }
             $this->Flash->error(__('The product could not be saved. Please, try again.'));
         }
         $this->set(compact('product'));
     }
+    
+
+
 
     /**
      * Delete method
