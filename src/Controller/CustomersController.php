@@ -154,9 +154,13 @@ class CustomersController extends AppController
 {
     if ($this->request->is('post')) {
         $data = $this->request->getData();
-        $customer = $this->Customers->find('all', [
-            'conditions' => ['email' => $data['email']]
-        ])->first();
+        // $customer = $this->Customers->find('all', [
+        //     'conditions' => ['email' => $data['email']]
+        // ])->first();
+        $customer = $this->Customers->find('all')
+    ->where(['email' => $data['email']])
+    ->first();
+
 
         if ($customer) {
             // Check if the password field is not null
