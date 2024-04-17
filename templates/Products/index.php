@@ -69,7 +69,12 @@
                 <div class="col mb-4">
                     <div class="card product-card h-100">
                         <!-- Product image-->
-                        <img class="card-img-top product-image" src="<?= h($product->image1) ?>" alt="<?= h($product->name) ?>">
+                        <?= $this->Html->image('product-img/' . h($product->image1), [
+                            'alt' => h($product->name),
+                            'class' => 'card-img-top product-image',
+                            'width' => '100',
+                            'height' => '100'
+                        ]) ?>
                         <!-- Product details-->
                         <div class="product-details">
                             <div class="text-center">
