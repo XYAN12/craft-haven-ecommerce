@@ -18,11 +18,32 @@ class AdministrationsController extends AppController
      */
     public function index()
     { 
+        $this->viewBuilder()->setLayout('admin_layout');
 
         $query = $this->Administrations->find();
         $administrations = $this->paginate($query);
 
         $this->set(compact('administrations'));
+    }
+
+    public function updates(){
+        $this->viewBuilder()->setLayout('admin_layout');
+
+        $query = $this->Administrations->find();
+        $administrations = $this->paginate($query);
+
+        $this->set(compact('administrations'));
+
+    }
+
+    public function deletepage(){
+        $this->viewBuilder()->setLayout('admin_layout');
+
+        $query = $this->Administrations->find();
+        $administrations = $this->paginate($query);
+
+        $this->set(compact('administrations'));
+
     }
 
     /**
@@ -70,6 +91,8 @@ class AdministrationsController extends AppController
 
         public function add()
         {
+            $this->viewBuilder()->setLayout('admin_layout');
+
 
             $administration = $this->Administrations->newEmptyEntity();
             if ($this->request->is('post')) {
@@ -89,7 +112,7 @@ class AdministrationsController extends AppController
                     $administration = $this->Administrations->patchEntity($administration, $data);
                     if ($this->Administrations->save($administration)) {
                         $this->Flash->success(__('The administration has been saved.'));
-                        return $this->redirect(['action' => 'login']);
+                        return $this->redirect(['action' => 'index']);
                     }
                     $this->Flash->error(__('The administration could not be saved. Please, try again.'));
                 }
@@ -109,6 +132,9 @@ class AdministrationsController extends AppController
      */
     public function edit($id = null)
     {
+        $this->viewBuilder()->setLayout('admin_layout');
+
+
         $administration = $this->Administrations->get($id, contain: []);
         if ($this->request->is(['patch', 'post', 'put'])) {
             $administration = $this->Administrations->patchEntity($administration, $this->request->getData());

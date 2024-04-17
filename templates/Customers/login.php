@@ -3,16 +3,7 @@
  * @var \App\View\AppView $this
  */
 ?>
-<nav class="navbar navbar-expand-lg navbar-light bg-light">
-    <div class="container-fluid">
-        <!-- Administrator Login Button -->
-        <?= $this->Html->link('Administrator Login', ['controller' => 'Administrations', 'action' => 'login'], ['class' => 'btn btn-outline-primary me-2']) ?>
-        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
-                aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
-            <span class="navbar-toggler-icon"></span>
-        </button>
-    </div>
-</nav>
+
 
 <section class="vh-100">
     <div class="container-fluid h-custom">
@@ -49,6 +40,9 @@
                     <?= $this->Form->button(__('Login'), ['class' => 'btn btn-primary btn-lg', 'style' => 'padding-left: 2.5rem; padding-right: 2.5rem;']) ?>
                     <p class="small fw-bold mt-2 pt-1 mb-0">
                         Don't have an account? <?= $this->Html->link(__('Register'), ['controller' => 'Customers', 'action' => 'add'], ['class' => 'link-danger']) ?>
+                    </p>
+                    <p class="small fw-bold mt-2 pt-1 mb-0">
+                        Admins please login here: <?= $this->Html->link(__('Admin Login'), ['controller' => 'Administrations', 'action' => 'login'], ['class' => 'link-danger']) ?>
                     </p>
                 </div>
                 <?= $this->Form->end() ?>

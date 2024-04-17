@@ -40,7 +40,7 @@
                 <div class="text-center text-lg-start mt-4 pt-2">
                     <?= $this->Form->button(__('Login'), ['class' => 'btn btn-primary btn-lg', 'style' => 'padding-left: 2.5rem; padding-right: 2.5rem;']) ?>
                     <p class="small fw-bold mt-2 pt-1 mb-0">
-                        Don't have an account? <?= $this->Html->link(__('Register'), ['controller' => 'Administrations', 'action' => 'add'], ['class' => 'link-danger']) ?>
+                        Customers please login here: <?= $this->Html->link(__('Customer Login'), ['controller' => 'Customers', 'action' => 'login'], ['class' => 'link-danger']) ?>
                     </p>
                 </div>
                 <?= $this->Form->end() ?>
