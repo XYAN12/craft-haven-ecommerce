@@ -63,7 +63,7 @@
                 </form>
             </div>
         </div>
-        <!-- End of Search and Sort Options -->
+        <!-- End of Search and Sort Options. -->
         <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 row-cols-xl-4">
             <?php foreach ($products as $product): ?>
                 <div class="col mb-4">
@@ -72,9 +72,9 @@
                         <?= $this->Html->image('product-img/' . h($product->image1), [
                             'alt' => h($product->name),
                             'class' => 'card-img-top product-image',
-                            
+
                         ]) ?>
-                        <!-- Product details-->
+                        <!-- Product details edit-->
                         <div class="product-details">
                             <div class="text-center">
                                 <!-- Product name-->
@@ -82,7 +82,9 @@
                                 <!-- Product price-->
                                 <span class="product-price">$<?= $this->Number->format($product->price) ?></span>
                                 <!-- View options button-->
-                                <a class="btn btn-outline-dark mt-3 view-options-btn" href="#">View product</a>
+                                ...
+                                <!-- View options button-->
+                                <a class="btn btn-outline-dark mt-3 view-options-btn" href="<?= $this->Url->build(['controller' => 'Products', 'action' => 'productdetails', $product->id]) ?>">View product</a>
                                 <!-- Add to cart button-->
                                 <a class="btn btn-outline-dark mt-3 view-options-btn" href="#">Add to cart</a>
                             </div>

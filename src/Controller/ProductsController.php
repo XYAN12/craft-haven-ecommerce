@@ -4,7 +4,7 @@ declare(strict_types=1);
 namespace App\Controller;
 
 /**
- * Products Controller
+ * Products Controller edit.
  *
  * @property \App\Model\Table\ProductsTable $Products
  */
@@ -213,5 +213,10 @@ class ProductsController extends AppController
 
     }
 
+    public function productdetails($id = null)
+    {
+        $product = $this->Products->get($id);
+        $this->set(compact('product'));
+    }
 
 }
