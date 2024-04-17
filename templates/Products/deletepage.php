@@ -9,7 +9,9 @@
             <th>Name</th>
             <th>Price</th>
             <th>Stock Quantity</th>
-            <th>Image</th>
+            <th>Image1</th>
+            <th>Image2</th>
+            <th>Image3</th>
             <th class="actions"><?= __('Actions') ?></th>
         </tr>
     </thead>
@@ -22,8 +24,13 @@
             <td><?= h($product->stock) ?></td>
             <td>            
             <?= $this->Html->image('product-img/' . h($product->image1), ['alt' => 'Product Image', 'width' => '100', 'height' => '100']) ?>
-
-        </td>
+             </td>
+             <td>            
+            <?= $this->Html->image('product-img/' . h($product->image2), ['alt' => 'Product Image', 'width' => '100', 'height' => '100']) ?>
+             </td>
+             <td>            
+            <?= $this->Html->image('product-img/' . h($product->image3), ['alt' => 'Product Image', 'width' => '100', 'height' => '100']) ?>
+             </td>
             <td class="actions">
             <?= $this->Form->postLink(
                 __('Delete'), 

@@ -5,13 +5,11 @@
 ?>
 <section class="vh-100">
     <div class="container-fluid h-custom">
-        <div class="row d-flex justify-content-center align-items-center h-100">
+        <div>
 
-            <div class="col-md-9 col-lg-6 col-xl-5">
-                <?= $this->Html->image('admin_account_image.jpg', ['alt' => 'admin login and register image']) ?>
-            </div>
+            
 
-            <div class="col-md-8 col-lg-6 col-xl-4 offset-xl-1">
+            <div class="col-md-8 col-lg-6 col-xl-4 mx-auto">
                 <?= $this->Form->create(null, ['class' => 'form']) ?>
                 <fieldset>
                     <h1><legend><?= __('Admin Login') ?></legend></h1>

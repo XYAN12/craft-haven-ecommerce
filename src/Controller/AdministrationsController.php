@@ -70,6 +70,7 @@ class AdministrationsController extends AppController
 
         public function add()
         {
+
             $administration = $this->Administrations->newEmptyEntity();
             if ($this->request->is('post')) {
                 $data = $this->request->getData();
@@ -144,6 +145,7 @@ class AdministrationsController extends AppController
     
     public function login()
 {
+
     if ($this->request->is('post')) {
         $data = $this->request->getData();
         $administration = $this->Administrations->find('all', [
