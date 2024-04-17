@@ -23,9 +23,12 @@ $this->loadHelper('Html');
         body {
             display: flex;
             flex-direction: column; /* Stacks the content vertically */
+            overflow: auto; /* Adds scrollbars if content overflows */
         }
         .main {
             flex: 1; /* Allows the main content area to grow and shrink as needed */
+            margin-bottom: 250px; /* Adjust based on the footer's height */
+
         }
         footer {
             flex-shrink: 0; /* Prevents the footer from shrinking */
