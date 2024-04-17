@@ -169,7 +169,7 @@ class CustomersController extends AppController
                 $this->request->getSession()->write('Auth.User', $customer);
 
                 // Redirect to intended page after successful login
-                return $this->redirect(['controller' => 'Customers', 'action' => 'index', '']);
+                return $this->redirect(['controller' => 'products', 'action' => 'home', '']);
             } else {
                 $this->Flash->error(__('Invalid password, try again.'));
             }
