@@ -83,7 +83,9 @@
                                 <!-- Product price-->
                                 <span class="product-price"><?= $this->Number->format($product->price) ?></span>
                                 <!-- View options button-->
-                                <a class="btn btn-outline-dark mt-3 view-options-btn" href="#">View product</a>
+                                ...
+                                <!-- View options button-->
+                                <a class="btn btn-outline-dark mt-3 view-options-btn" href="<?= $this->Url->build(['controller' => 'Products', 'action' => 'productdetails', $product->id]) ?>">View product</a>
                                 <!-- Add to cart button-->
                                 <a class="btn btn-outline-dark mt-3 view-options-btn" href="#">Add to cart</a>
                             </div>

@@ -213,5 +213,10 @@ class ProductsController extends AppController
 
     }
 
+    public function productdetails($id = null)
+    {
+        $product = $this->Products->get($id);
+        $this->set(compact('product'));
+    }
 
 }
