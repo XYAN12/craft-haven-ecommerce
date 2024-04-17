@@ -72,8 +72,7 @@
                         <?= $this->Html->image('product-img/' . h($product->image1), [
                             'alt' => h($product->name),
                             'class' => 'card-img-top product-image',
-                            'width' => '100',
-                            'height' => '100'
+                            
                         ]) ?>
                         <!-- Product details-->
                         <div class="product-details">
