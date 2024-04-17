@@ -72,9 +72,9 @@
                         <?= $this->Html->image('product-img/' . h($product->image1), [
                             'alt' => h($product->name),
                             'class' => 'card-img-top product-image',
-                            
+
                         ]) ?>
-                        <!-- Product details-->
+                        <!-- Product details edit-->
                         <div class="product-details">
                             <div class="text-center">
                                 <!-- Product name-->
