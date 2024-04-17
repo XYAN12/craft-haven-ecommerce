@@ -11,7 +11,7 @@ namespace App\Controller;
 class ProductsController extends AppController
 {
     /**
-     * Index method
+     * Index method edit
      *
      * @return \Cake\Http\Response|null|void Renders view
      */

@@ -9,7 +9,7 @@
         }
         .product-image {
             height: 200px; /* Set a fixed height for product images */
-            object-fit: cover; /* Ensure images maintain aspect ratio */
+            object-fit: cover; /* Ensure images maintain aspect ratio */ edit
         }
         .product-details {
             height: 100%; /* Make product details container fill the card height */
