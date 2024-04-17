@@ -80,7 +80,7 @@
                                 <!-- Product name-->
                                 <h5 class="fw-bolder product-name"><?= h($product->name) ?></h5>
                                 <!-- Product price-->
-                                <span class="product-price"><?= $this->Number->format($product->price) ?></span>
+                                <span class="product-price">$<?= $this->Number->format($product->price) ?></span>
                                 <!-- View options button-->
                                 <a class="btn btn-outline-dark mt-3 view-options-btn" href="#">View product</a>
                                 <!-- Add to cart button-->
