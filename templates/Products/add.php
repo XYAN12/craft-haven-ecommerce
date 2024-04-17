@@ -50,6 +50,10 @@
 
                     <!-- Image Uploads -->
                     <?= $this->Form->control('image1', ['type' => 'file', 'class' => 'form-control', 'label' => 'Image 1']) ?>
+                    <!-- Image Uploads -->
+                    <?= $this->Form->control('image2', ['type' => 'file', 'class' => 'form-control', 'label' => 'Image 2']) ?>
+                    <!-- Image Uploads -->
+                    <?= $this->Form->control('image3', ['type' => 'file', 'class' => 'form-control', 'label' => 'Image 3']) ?>
 
 
                 </fieldset>

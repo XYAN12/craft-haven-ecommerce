@@ -81,16 +81,50 @@ class ProductsController extends AppController
             $product = $this->Products->patchEntity($product, $this->request->getData());
 
             if(!$product->getErrors){
+
+                // image 1
                 $image1 = $this->request->getData('image1');
 
                 $name1  = $image1->getClientFilename();
-
-                $targetPath = WWW_ROOT.'img'.DS.'product-img'.DS.$name1;
+                
+                $targetPath1 = WWW_ROOT.'img'.DS.'product-img'.DS.$name1;
 
                 if($name1)
-                $image1->moveTo($targetPath);
-
+                $image1->moveTo($targetPath1);
+                
                 $product->image1 = $name1;
+
+
+                // image 2
+                $image2 = $this->request->getData('image2');
+
+                $name2  = $image2->getClientFilename();
+                
+                $targetPath2 = WWW_ROOT.'img'.DS.'product-img'.DS.$name2;
+
+                if($name2)
+                $image2->moveTo($targetPath2);
+                
+                $product->image2 = $name2;
+
+
+                // image 3
+                $image3 = $this->request->getData('image3');
+
+                $name3  = $image3->getClientFilename();
+                
+                $targetPath3 = WWW_ROOT.'img'.DS.'product-img'.DS.$name3;
+
+                if($name3)
+                $image3->moveTo($targetPath3);
+                
+                $product->image3 = $name3;
+
+
+
+
+
+
             }
 
             if ($this->Products->save($product)) {
@@ -126,7 +160,7 @@ class ProductsController extends AppController
         }
         $this->set(compact('product'));
     }
-
+    
 
 
 
@@ -152,10 +186,6 @@ class ProductsController extends AppController
 
 
     public function aboutus(){
-
-    }
-
-    public function home(){
-
+        
     }
 }
