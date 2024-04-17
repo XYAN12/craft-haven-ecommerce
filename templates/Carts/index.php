@@ -72,7 +72,7 @@
                                     <h3 class="fw-bold mb-5 mt-2 pt-1">Summary</h3>
                                     <hr class="my-4">
 
-                                    <!-- Summary content goes here -->
+                                    <!-- Summary content goes here. -->
                                     <p>Summary content goes here...</p>
 
                                 </div>

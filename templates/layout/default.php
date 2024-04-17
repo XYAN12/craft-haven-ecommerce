@@ -85,7 +85,7 @@ $this->loadHelper('Html');
 <div class="main p-3">
     <div class="container pt-5">
         <?= $this->fetch('content') ?>
-        <!-- This is where the content of your views will be rendered -->
+        <!-- This is where the content of your views will be rendered. -->
     </div>
 </div>
 
