@@ -15,7 +15,7 @@
         <p class="lead mb-4"><?= h($product->description) ?></p> <!-- Adjusted spacing here -->
         <div class="d-flex mb-4"> <!-- Adjusted spacing here -->
             <form action="your_form_action_url" method="post"> <!-- Change "your_form_action_url" to your actual form action URL -->
-                <!-- Add your HTML form fields here edit-->
+                <!-- Add your HTML form fields here edit.-->
                 <div class="mb-3">
                     <label for="inputQuantity" class="form-label">Quantity:</label>
                     <input class="form-control text-center" id="inputQuantity" name="inputQuantity" type="number" value="1" style="max-width: 3rem">

@@ -4,7 +4,7 @@ declare(strict_types=1);
 namespace App\Controller;
 
 /**
- * Products Controller edit
+ * Products Controller edit.
  *
  * @property \App\Model\Table\ProductsTable $Products
  */

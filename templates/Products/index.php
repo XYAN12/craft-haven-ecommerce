@@ -63,7 +63,7 @@
                 </form>
             </div>
         </div>
-        <!-- End of Search and Sort Options -->
+        <!-- End of Search and Sort Options. -->
         <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 row-cols-xl-4">
             <?php foreach ($products as $product): ?>
                 <div class="col mb-4">
