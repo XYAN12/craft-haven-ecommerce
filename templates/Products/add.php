@@ -11,7 +11,7 @@
     <div class="container-fluid h-custom">
         <div>
 
-           
+
 
             <div class="col-md-8 col-lg-6 col-xl-4 mx-auto">
                 <?= $this->Form->create($product, ['class' => 'form', 'type' => 'file']) ?>
@@ -25,12 +25,14 @@
                         'required' => true
                     ]) ?>
 
-                    <!-- Product Description -->
+                    <!-- Product Description. -->
                     <?= $this->Form->control('description', [
                         'label' => ['class' => 'form-label', 'text' => 'Product Description'],
-                        'class' => 'form-control form-control-lg',
+                        'class' => 'form-control form-control-sm', // Adjusted class for smaller size
+                        'style' => 'resize: vertical;', // Allow vertical resizing
                         'required' => true
                     ]) ?>
+
 
                     <!-- Product Price -->
                     <?= $this->Form->control('price', [
