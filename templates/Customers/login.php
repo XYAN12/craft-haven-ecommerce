@@ -3,10 +3,20 @@
  * @var \App\View\AppView $this
  */
 ?>
+<nav class="navbar navbar-expand-lg navbar-light bg-light">
+    <div class="container-fluid">
+        <!-- Administrator Login Button -->
+        <?= $this->Html->link('Administrator Login', ['controller' => 'Administrations', 'action' => 'login'], ['class' => 'btn btn-outline-primary me-2']) ?>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+                aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+    </div>
+</nav>
+
 <section class="vh-100">
     <div class="container-fluid h-custom">
         <div>
-
             <div class="col-md-8 col-lg-6 col-xl-4 mx-auto">
                 <?= $this->Form->create(null, ['class' => 'form']) ?>
                 <fieldset>

@@ -15,7 +15,7 @@
 <link href="//maxcdn.bootstrapcdn.com/font-awesome/4.1.0/css/font-awesome.min.css" rel="stylesheet">
 <link href='https://fonts.googleapis.com/css?family=Roboto' rel='stylesheet'>
 
-<div class="image-aboutus-banner" style="margin-top:70px">
+<div class="image-aboutus-banner" style="margin-top:0px">
    <div class="container">
     <div class="row">
         <div class="col-md-12">
@@ -35,14 +35,14 @@
                     </div>
                     <div class="col-md-6">
                     	<p>
-                            Founded by Sarah Thompson, Craft Haven has become a beloved staple in the Brooksdale community, celebrated for 
-                            our unique, handmade creations that bring a touch of artistry to everyday life. Each piece we offer tells a story, crafted with 
-                            care and imbued with tradition. 
+                            Founded by Sarah Thompson, Craft Haven has become a beloved staple in the Brooksdale community, celebrated for
+                            our unique, handmade creations that bring a touch of artistry to everyday life. Each piece we offer tells a story, crafted with
+                            care and imbued with tradition.
                         </p>
 
                         <p>
                         As we transition to the digital realm, our goal remains steadfast: to connect more deeply with you by making
-                             our products more accessible and enriching your shopping experience. Discover the passion and craftsmanship behind each of our pieces, and bring 
+                             our products more accessible and enriching your shopping experience. Discover the passion and craftsmanship behind each of our pieces, and bring
                              home not just a product, but a piece of our heart and heritage. Join us in keeping the spirit of traditional crafting alive and flourishing.
 
 </p>
@@ -60,7 +60,7 @@
                             ensuring that each creation not only embodies the spirit of traditional craftsmanship <br>
                             but also brings a unique touch of beauty to your everyday life. </p>
                             <br><br>
-						
+
 					</div>
 
 
@@ -68,7 +68,7 @@
 						<h3>Our Products</h3>
                         <div class="border"></div>
                         <div class="site-heading text-center">
-    
+
     <div class="product-container">
         <div class="product">
         <?= $this->Html->image('jewellery.jpg', ['alt' => 'Exquisite Jewelry']); ?>
@@ -87,10 +87,10 @@
 
 </div>
 
-	
-	    
-	
-	    
+
+
+
+
 </div>
 
 <div class="mt-5"></div>

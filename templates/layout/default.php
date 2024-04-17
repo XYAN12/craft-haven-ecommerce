@@ -53,7 +53,7 @@ $this->loadHelper('Html');
         </li>
 
       <li class="nav-item">
-    <?= $this->Html->link('All Products', ['controller' => 'Customers', 'action' => 'login'], ['class' => 'nav-link']) ?>
+    <?= $this->Html->link('All Products', ['controller' => 'Products', 'action' => 'index'], ['class' => 'nav-link']) ?>
 </li>
 
       <li class="nav-item">
