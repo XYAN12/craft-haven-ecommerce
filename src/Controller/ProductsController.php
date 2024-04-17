@@ -84,12 +84,12 @@ class ProductsController extends AppController
                 $image1 = $this->request->getData('image1');
 
                 $name1  = $image1->getClientFilename();
-                
+
                 $targetPath = WWW_ROOT.'img'.DS.'product-img'.DS.$name1;
 
                 if($name1)
                 $image1->moveTo($targetPath);
-                
+
                 $product->image1 = $name1;
             }
 
@@ -126,7 +126,7 @@ class ProductsController extends AppController
         }
         $this->set(compact('product'));
     }
-    
+
 
 
 
@@ -152,6 +152,10 @@ class ProductsController extends AppController
 
 
     public function aboutus(){
-        
+
+    }
+
+    public function home(){
+
     }
 }
