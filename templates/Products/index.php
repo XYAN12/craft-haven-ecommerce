@@ -34,12 +34,10 @@
 <body>
 
 <!-- Header -->
-<header class="bg-dark py-5">
-    <div class="container px-4 px-lg-5 my-5">
-        <div class="text-center text-white">
-            <h1 class="display-4 fw-bolder">Shop in style with Craft Haven</h1>
-            <p class="lead fw-normal text-white-50 mb-0">High quality jewelry and home decor</p>
-        </div>
+<header class="py-3 bg-image-full" style="background-image: url('https://source.unsplash.com/wfh8dDlNFOk/1600x900')">
+    <div class="text-center my-5">
+        <h1 class="text-white fs-3 fw-bolder">Craft Haven</h1>
+        <p class="text-white-50 mb-0">Exquisite Handcrafted Jewelry and Home Decor</p>
     </div>
 </header>
 
@@ -82,7 +80,7 @@
                                 <!-- Product price-->
                                 <span class="product-price">$<?= $this->Number->format($product->price) ?></span>
                                 <!-- View options button-->
-                                
+
                                 <!-- View options button-->
                                 <a class="btn btn-outline-dark mt-3 view-options-btn" href="<?= $this->Url->build(['controller' => 'Products', 'action' => 'productdetails', $product->id]) ?>">View product</a>
                                 <!-- Add to cart button-->

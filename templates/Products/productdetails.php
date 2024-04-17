@@ -21,7 +21,7 @@
                     <input class="form-control text-center" id="inputQuantity" name="inputQuantity" type="number" value="1" style="max-width: 3rem">
                 </div>
                 <!-- Add submit button -->
-                <button type="submit" class="btn btn-primary">Submit</button>
+                <button type="submit" class="btn btn-primary">Add to Cart</button>
             </form>
         </div>
     </div>

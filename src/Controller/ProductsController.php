@@ -219,4 +219,5 @@ class ProductsController extends AppController
         $this->set(compact('product'));
     }
 
+
 }
