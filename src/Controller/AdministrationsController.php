@@ -174,9 +174,13 @@ class AdministrationsController extends AppController
 
     if ($this->request->is('post')) {
         $data = $this->request->getData();
-        $administration = $this->Administrations->find('all', [
-            'conditions' => ['email' => $data['email']]
-        ])->first();
+        // $administration = $this->Administrations->find('all', [
+        //     'conditions' => ['email' => $data['email']]
+        // ])->first();
+        $administration = $this->Administrations->find('all')
+    ->where(['email' => $data['email']])
+    ->first();
+
 
         if ($administration) {
             // Check if the password field is not null
