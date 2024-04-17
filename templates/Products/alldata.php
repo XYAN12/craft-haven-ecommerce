@@ -39,7 +39,7 @@
             <?= $this->Html->image('product-img/' . h($product->image3), ['alt' => 'Product Image', 'width' => '100', 'height' => '100']) ?>
              </td>
             <td class="actions">
-                <?= $this->Html->link(__('Preview'), ['action' => 'view', $product->id], ['class' => 'btn btn-primary']) ?>
+                <?= $this->Html->link(__('Preview'), ['action' => 'productdetails', $product->id], ['class' => 'btn btn-primary']) ?>
 
             </td>
 
