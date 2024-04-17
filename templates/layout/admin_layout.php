@@ -40,7 +40,7 @@ $this->loadHelper('Html');
                     <i class="lni lni-grid-alt"></i>
                 </button>
                 <div class="sidebar-logo">
-                    <a href="#">Craft Haven</a>
+                    <?= $this->Html->link('Craft Haven', ['controller' => 'Products', 'action' => 'home'], ['class' => 'sidebar-link', 'style' => 'font-size: 22px;']) ?>
                 </div>
             </div>
             <ul class="sidebar-nav">
@@ -118,6 +118,28 @@ $this->loadHelper('Html');
                         </li>
                         <li class="sidebar-item">
                         <?= $this->Html->link('Update Customers', ['controller' => 'Customers', 'action' => 'updates'], ['class' => 'sidebar-link']) ?>
+                        </li>
+                    </ul>
+                </li>
+
+                <li class="sidebar-item">
+                    <a href="#" class="sidebar-link collapsed has-dropdown" data-bs-toggle="collapse"
+                        data-bs-target="#Admin" aria-expanded="false" aria-controls="Admin">
+                        <i class="lni lni-cog"></i>
+                        <span>Admin Settings</span>
+                    </a>
+                    <ul id="Admin" class="sidebar-dropdown list-unstyled collapse" data-bs-parent="#sidebar">
+                        <li class="sidebar-item">
+                        <?= $this->Html->link('View All Admins', ['controller' => 'Administrations', 'action' => 'index'], ['class' => 'sidebar-link']) ?>
+                        </li>
+                        <li class="sidebar-item">
+                        <?= $this->Html->link('Add New Admin', ['controller' => 'Administrations', 'action' => 'add'], ['class' => 'sidebar-link']) ?>
+                        </li>
+                        <li class="sidebar-item">
+                        <?= $this->Html->link('Update Admins', ['controller' => 'Administrations', 'action' => 'updates'], ['class' => 'sidebar-link']) ?>
+                        </li>
+                        <li class="sidebar-item">
+                        <?= $this->Html->link('Delete Admins', ['controller' => 'Administrations', 'action' => 'deletepage'], ['class' => 'sidebar-link']) ?>
                         </li>
                     </ul>
                 </li>

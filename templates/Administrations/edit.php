@@ -4,31 +4,24 @@
  * @var \App\Model\Entity\Administration $administration
  */
 ?>
-<div class="row">
-    <aside class="column">
-        <div class="side-nav">
-            <h4 class="heading"><?= __('Actions') ?></h4>
-            <?= $this->Form->postLink(
-                __('Delete'),
-                ['action' => 'delete', $administration->id],
-                ['confirm' => __('Are you sure you want to delete # {0}?', $administration->id), 'class' => 'side-nav-item']
-            ) ?>
-            <?= $this->Html->link(__('List Administrations'), ['action' => 'index'], ['class' => 'side-nav-item']) ?>
-        </div>
-    </aside>
-    <div class="column column-80">
-        <div class="administrations form content">
-            <?= $this->Form->create($administration) ?>
+<section class="vh-100">
+    <div class="container-fluid h-custom">
+        <div>
+            
+            <div class="col-md-8 col-lg-6 col-xl-4 mx-auto">
+                <?= $this->Form->create($administration, ['class' => 'form']) ?>
             <fieldset>
-                <legend><?= __('Edit Administration') ?></legend>
+                <legend><?= __('Update Administration') ?></legend>
                 <?php
-                    echo $this->Form->control('first_name');
-                    echo $this->Form->control('last_name');
-                    echo $this->Form->control('admin_password');
-                    echo $this->Form->control('email');
+                    echo $this->Form->control('first_name', ['class' => 'form-control']);
+                    echo $this->Form->control('last_name', ['class' => 'form-control']);
+                    echo $this->Form->control('admin_password', ['class' => 'form-control']);
+                    echo $this->Form->control('email', ['class' => 'form-control']);
                 ?>
             </fieldset>
-            <?= $this->Form->button(__('Submit')) ?>
+            <div class="text-center text-lg-start mt-4 pt-2">
+                    <?= $this->Form->button(__('Submit'), ['class' => 'btn btn-primary']) ?>
+                </div>
             <?= $this->Form->end() ?>
         </div>
     </div>
