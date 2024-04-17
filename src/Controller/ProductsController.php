@@ -86,12 +86,12 @@ class ProductsController extends AppController
                 $image1 = $this->request->getData('image1');
 
                 $name1  = $image1->getClientFilename();
-                
+
                 $targetPath1 = WWW_ROOT.'img'.DS.'product-img'.DS.$name1;
 
                 if($name1)
                 $image1->moveTo($targetPath1);
-                
+
                 $product->image1 = $name1;
 
 
@@ -99,12 +99,12 @@ class ProductsController extends AppController
                 $image2 = $this->request->getData('image2');
 
                 $name2  = $image2->getClientFilename();
-                
+
                 $targetPath2 = WWW_ROOT.'img'.DS.'product-img'.DS.$name2;
 
                 if($name2)
                 $image2->moveTo($targetPath2);
-                
+
                 $product->image2 = $name2;
 
 
@@ -112,12 +112,12 @@ class ProductsController extends AppController
                 $image3 = $this->request->getData('image3');
 
                 $name3  = $image3->getClientFilename();
-                
+
                 $targetPath3 = WWW_ROOT.'img'.DS.'product-img'.DS.$name3;
 
                 if($name3)
                 $image3->moveTo($targetPath3);
-                
+
                 $product->image3 = $name3;
 
 
@@ -160,7 +160,7 @@ class ProductsController extends AppController
         }
         $this->set(compact('product'));
     }
-    
+
 
 
 
@@ -186,6 +186,10 @@ class ProductsController extends AppController
 
 
     public function aboutus(){
-        
+
+    }
+
+    public function home(){
+
     }
 }
