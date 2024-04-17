@@ -21,6 +21,26 @@ class ProductsController extends AppController
         $products = $this->paginate($query);
 
         $this->set(compact('products'));
+
+        $query = $this->Products->find();
+
+        // Handle keyword search
+        $keyword = $this->request->getQuery('keyword');
+        if ($keyword) {
+            $query->where(['name LIKE' => '%' . $keyword . '%']);
+        }
+
+        // Handle sorting
+        $sort = $this->request->getQuery('sort');
+        if ($sort === 'asc') {
+            $query->orderAsc('price');
+        } elseif ($sort === 'desc') {
+            $query->orderDesc('price');
+        }
+
+        $products = $this->paginate($query);
+
+        $this->set(compact('products'));
     }
 
     public function alldata()
@@ -192,4 +212,6 @@ class ProductsController extends AppController
     public function home(){
 
     }
+
+
 }

@@ -1,50 +1,97 @@
-<?php
-/**
- * @var \App\View\AppView $this
- * @var iterable<\App\Model\Entity\Product> $products
- */
-?>
-<div class="products index content">
-    <?= $this->Html->link(__('New Product'), ['action' => 'add'], ['class' => 'button float-right']) ?>
-    <h3><?= __('Products') ?></h3>
-    <div class="table-responsive">
-        <table>
-            <thead>
-                <tr>
-                    <th><?= $this->Paginator->sort('id') ?></th>
-                    <th><?= $this->Paginator->sort('name') ?></th>
-                    <th><?= $this->Paginator->sort('price') ?></th>
-                    <th><?= $this->Paginator->sort('stock') ?></th>
-                    <th><?= $this->Paginator->sort('image1') ?></th>
-                    <th class="actions"><?= __('Actions') ?></th>
-                </tr>
-            </thead>
-            <tbody>
-                <?php foreach ($products as $product): ?>
-                <tr>
-                    <td><?= $this->Number->format($product->id) ?></td>
-                    <td><?= h($product->name) ?></td>
-                    <td><?= $this->Number->format($product->price) ?></td>
-                    <td><?= $product->stock === null ? '' : $this->Number->format($product->stock) ?></td>
-                    <td><?= h($product->image1) ?></td>
-                    <td class="actions">
-                        <?= $this->Html->link(__('View'), ['action' => 'view', $product->id]) ?>
-                        <?= $this->Html->link(__('Edit'), ['action' => 'edit', $product->id]) ?>
-                        <?= $this->Form->postLink(__('Delete'), ['action' => 'delete', $product->id], ['confirm' => __('Are you sure you want to delete # {0}?', $product->id)]) ?>
-                    </td>
-                </tr>
-                <?php endforeach; ?>
-            </tbody>
-        </table>
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Products</title>
+    <!-- Include necessary CSS and JS files -->
+    <style>
+        .product-card {
+            margin-bottom: 30px; /* Adjust vertical spacing between products */
+        }
+        .product-image {
+            height: 200px; /* Set a fixed height for product images */
+            object-fit: cover; /* Ensure images maintain aspect ratio */
+        }
+        .product-details {
+            height: 100%; /* Make product details container fill the card height */
+            display: flex; /* Use flexbox for vertical centering */
+            flex-direction: column; /* Align items vertically */
+            justify-content: center; /* Center items vertically */
+            padding: 20px; /* Add padding for better spacing */
+        }
+        .product-name {
+            margin-bottom: 10px; /* Add margin below product name */
+        }
+        .product-price {
+            font-weight: bold; /* Make price bold for emphasis */
+            font-size: 18px; /* Increase font size for better visibility */
+            color: #333; /* Set color for better contrast */
+        }
+        .view-options-btn {
+            width: 100%; /* Make button fill its container */
+        }
+    </style>
+</head>
+<body>
+
+<!-- Header -->
+<header class="bg-dark py-5">
+    <div class="container px-4 px-lg-5 my-5">
+        <div class="text-center text-white">
+            <h1 class="display-4 fw-bolder">Shop in style with Craft Haven</h1>
+            <p class="lead fw-normal text-white-50 mb-0">High quality jewelry and home decor</p>
+        </div>
     </div>
-    <div class="paginator">
-        <ul class="pagination">
-            <?= $this->Paginator->first('<< ' . __('first')) ?>
-            <?= $this->Paginator->prev('< ' . __('previous')) ?>
-            <?= $this->Paginator->numbers() ?>
-            <?= $this->Paginator->next(__('next') . ' >') ?>
-            <?= $this->Paginator->last(__('last') . ' >>') ?>
-        </ul>
-        <p><?= $this->Paginator->counter(__('Page {{page}} of {{pages}}, showing {{current}} record(s) out of {{count}} total')) ?></p>
+</header>
+
+<section class="py-5">
+    <div class="container">
+        <!-- Search and Sort Options -->
+        <div class="row mb-4">
+            <div class="col">
+                <form action="" method="get" class="form-inline">
+                    <div class="form-group mr-2">
+                        <input type="text" name="keyword" class="form-control" placeholder="Search by keyword">
+                    </div>
+                    <div class="form-group mr-2">
+                        <select name="sort" class="form-control">
+                            <option value="">Sort by price</option>
+                            <option value="asc">Low to High</option>
+                            <option value="desc">High to Low</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Search & Sort</button>
+                </form>
+            </div>
+        </div>
+        <!-- End of Search and Sort Options -->
+        <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 row-cols-xl-4">
+            <?php foreach ($products as $product): ?>
+                <div class="col mb-4">
+                    <div class="card product-card h-100">
+                        <!-- Product image-->
+                        <img class="card-img-top product-image" src="<?= h($product->image1) ?>" alt="<?= h($product->name) ?>">
+                        <!-- Product details-->
+                        <div class="product-details">
+                            <div class="text-center">
+                                <!-- Product name-->
+                                <h5 class="fw-bolder product-name"><?= h($product->name) ?></h5>
+                                <!-- Product price-->
+                                <span class="product-price"><?= $this->Number->format($product->price) ?></span>
+                                <!-- View options button-->
+                                <a class="btn btn-outline-dark mt-3 view-options-btn" href="#">View product</a>
+                                <!-- Add to cart button-->
+                                <a class="btn btn-outline-dark mt-3 view-options-btn" href="#">Add to cart</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            <?php endforeach; ?>
+        </div>
     </div>
-</div>
+</section>
+
+</body>
+</html>
+
+
+
