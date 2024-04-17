@@ -1,4 +1,5 @@
-<html lang="en"><head>
+<html lang="en">
+<head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
     <meta name="description" content="">
@@ -14,7 +15,7 @@
 
 
 <!-- Page Content-->
-<section style="margin-top: -90px;">
+<section style="margin-top: -90px; margin-bottom: 50px;"> <!-- Added margin-bottom here -->
     <div class="container px-4 px-lg-5">
         <div class="row gx-4 gx-lg-5">
             <div class="col-lg-6">
@@ -35,4 +36,9 @@
 <script src="js/scripts.js"></script>
 
 
-</body></html>
+<footer class="py-5 bg-dark">
+    <div class="container"><p class="m-0 text-center text-white">Copyright &copy; Craft Haven 2024</p></div>
+</footer>
+</body>
+</html>
+
