@@ -75,9 +75,10 @@ $this->loadHelper('Html');
         <!-- Button for the cart -->
         <button class="btn btn-outline-dark ml-auto" type="submit">
             <i class="bi-cart-fill me-1"></i>
-            Cart
+            <?= $this->Html->link('Cart', ['controller' => 'Carts', 'action' => 'index'], ['class' => 'text-decoration-none text-dark']) ?>
             <span class="badge bg-dark text-white ms-1 rounded-pill">0</span>
         </button>
+
     </div>
 </nav>
 

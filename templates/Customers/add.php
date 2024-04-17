@@ -67,7 +67,7 @@
                             'required' => true
                         ]) ?>
                     </div>
-                    
+
 
                     <!-- Password -->
                     <div class="form-outline mb-3">
@@ -92,7 +92,7 @@
                     </div>
 
 
-                    
+
                 </fieldset>
 
                 <div class="text-center text-lg-start mt-4 pt-2">
@@ -100,7 +100,7 @@
                     <p class="small fw-bold mt-2 pt-1 mb-0">
                         Already have an account? <?= $this->Html->link(__('Login'), ['action' => 'login'], ['class' => 'link-danger']) ?>
                     </p>
-                
+
                 </div>
                 <?= $this->Form->end() ?>
             </div>

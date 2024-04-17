@@ -7,7 +7,7 @@
     <div class="container-fluid h-custom">
         <div>
 
-            
+
 
             <div class="col-md-8 col-lg-6 col-xl-4 mx-auto">
                 <?= $this->Form->create(null, ['class' => 'form']) ?>
@@ -46,5 +46,8 @@
                 <?= $this->Form->end() ?>
             </div>
         </div>
+        <footer class="py-5 bg-dark">
+            <div class="container"><p class="m-0 text-center text-white">Copyright &copy; Craft Haven 2024</p></div>
+        </footer>
     </div>
 </section>
