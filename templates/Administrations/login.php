@@ -33,8 +33,6 @@
                             'class' => 'form-control form-control-lg',
                             'placeholder' => 'Enter password',
                             'required' => true,
-                            'pattern' => '^(?=.*\d)(?=.*[a-zA-Z]).{8,}$',  // Regex pattern for at least 8 characters with numbers and letters
-                            'title' => 'Password must contain at least 8 characters including numbers and letters.'
                         ]) ?>
 
                     </div>
