@@ -72,7 +72,7 @@ $this->loadHelper('Html');
             </li>
         </ul>
 
-        <!-- Removed the button for the cart -->
+        <!-- Removed the button for the cart. -->
 
     </div>
 </nav>

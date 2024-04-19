@@ -12,6 +12,6 @@
             <span class="text-decoration-line-through"><?= h($product->old_price) ?></span>
             <span><?= h($product->price) ?></span>
         </div>
-        <p class="lead mb-4"><?= h($product->description) ?></p> <!-- Adjusted spacing here -->
+        <p class="lead mb-4"><?= h($product->description) ?></p> <!-- Adjusted spacing here. -->
     </div>
 </div>
