@@ -9,7 +9,7 @@
         }
         .product-image {
             height: 200px; /* Set a fixed height for product images */
-            object-fit: cover; /* Ensure images maintain aspect ratio */ edit
+            object-fit: cover; /* Ensure images maintain aspect ratio */
         }
         .product-details {
             height: 100%; /* Make product details container fill the card height */
@@ -72,7 +72,7 @@
                             'class' => 'card-img-top product-image',
 
                         ]) ?>
-                        <!-- Product details edit-->
+                        <!-- Product details -->
                         <div class="product-details">
                             <div class="text-center">
                                 <!-- Product name-->
@@ -80,11 +80,7 @@
                                 <!-- Product price-->
                                 <span class="product-price">$<?= $this->Number->format($product->price) ?></span>
                                 <!-- View options button-->
-
-                                <!-- View options button-->
                                 <a class="btn btn-outline-dark mt-3 view-options-btn" href="<?= $this->Url->build(['controller' => 'Products', 'action' => 'productdetails', $product->id]) ?>">View product</a>
-                                <!-- Add to cart button-->
-                                <a class="btn btn-outline-dark mt-3 view-options-btn" href="#">Add to cart</a>
                             </div>
                         </div>
                     </div>
@@ -92,13 +88,13 @@
             <?php endforeach; ?>
         </div>
     </div>
-    <footer class="py-5 bg-dark">
-        <div class="container"><p class="m-0 text-center text-white">Copyright &copy; Craft Haven 2024</p></div>
-    </footer>
 </section>
+
+<footer class="py-5 bg-dark">
+    <div class="container"><p class="m-0 text-center text-white">Copyright &copy; Craft Haven 2024</p></div>
+</footer>
 
 </body>
 </html>
-
 
 

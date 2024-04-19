@@ -17,10 +17,10 @@
 <!-- Page Content-->
 <section style="margin-top: -90px; margin-bottom: 50px;"> <!-- Added margin-bottom here -->
     <div class="container px-4 px-lg-5">
-        <div class="row gx-4 gx-lg-5">
+        <div class="row gx-4 gx-lg-5 justify-content-center"> <!-- Center aligning the content -->
             <div class="col-lg-6">
-                <h1 class="mt-5">Welcome to Craft Haven</h1>
-                <p>Discover the allure of artisanal craftsmanship and timeless elegance with Craft Haven. Nestled within our virtual emporium, you'll find a curated collection of exquisite jewelry pieces and home decor meticulously crafted to captivate and inspire.</p>
+                <h1 class="mt-5 text-center">Welcome to Craft Haven</h1> <!-- Center aligning the title -->
+                <p class="text-center">Discover the allure of artisanal craftsmanship and timeless elegance with Craft Haven. Nestled within our virtual emporium, you'll find a curated collection of exquisite jewelry pieces and home decor meticulously crafted to captivate and inspire.</p> <!-- Center aligning the paragraph -->
             </div>
         </div>
     </div>
@@ -41,4 +41,5 @@
 </footer>
 </body>
 </html>
+
 
