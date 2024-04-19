@@ -87,7 +87,8 @@
                         'type' => 'password',
                         'label' => 'Confirm Password',
                         'required' => true,
-                        'class' => 'form-control'
+                        'placeholder' => 'Enter password',
+                        'class' => 'form-control form-control-lg'
                     ]) ?>
                     </div>
 
