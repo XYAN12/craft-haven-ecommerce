@@ -219,5 +219,12 @@ class ProductsController extends AppController
         $this->set(compact('product'));
     }
 
+    public function beforeRender(\Cake\Event\EventInterface $event)
+    {
+        parent::beforeRender($event);
+
+        $user = $this->request->getSession()->read('Auth.User');
+        $this->set(compact('user'));
+    }
 
 }

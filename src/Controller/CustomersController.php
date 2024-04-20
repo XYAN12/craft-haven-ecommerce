@@ -2,6 +2,10 @@
 declare(strict_types=1);
 
 namespace App\Controller;
+use Cake\I18n\Time;
+use Cake\Routing\Router;
+
+
 
 /**
  * Customers Controller
@@ -53,7 +57,7 @@ class CustomersController extends AppController
     public function view($id = null)
     {
         $this->viewBuilder()->setLayout('admin_layout');
-        
+
         $customer = $this->Customers->get($id, contain: ['Orders', 'Payments']);
         $this->set(compact('customer'));
     }
@@ -115,7 +119,7 @@ class CustomersController extends AppController
     public function adminupdate($id = null)
     {
         $this->viewBuilder()->setLayout('admin_layout');
-        
+
         $customer = $this->Customers->get($id, contain: []);
         if ($this->request->is(['patch', 'post', 'put'])) {
             $customer = $this->Customers->patchEntity($customer, $this->request->getData());
@@ -151,37 +155,64 @@ class CustomersController extends AppController
 
 
     public function login()
-{
-    if ($this->request->is('post')) {
-        $data = $this->request->getData();
-        // $customer = $this->Customers->find('all', [
-        //     'conditions' => ['email' => $data['email']]
-        // ])->first();
-        $customer = $this->Customers->find('all')
-    ->where(['email' => $data['email']])
-    ->first();
+    {
+        if ($this->request->is('post')) {
+            $data = $this->request->getData();
+            $customer = $this->Customers->find()
+                ->where(['email' => $data['email']])
+                ->first();
 
-
-        if ($customer) {
-            // Check if the password field is not null
-            if (!empty($customer->customer_password) && password_verify($data['password'], $customer->customer_password)) {
-                // Assuming you set the user's session data manually or using some other method
+            if ($customer && password_verify($data['password'], $customer->customer_password)) {
+                // Set user session data
+                $this->request->getSession()->write('Auth.User', $customer);
 
                 $this->Flash->success(__('Login successful!'));
 
-                // Store customer data in session
-                $this->request->getSession()->write('Auth.User', $customer);
-
-                // Redirect to intended page after successful login
-                return $this->redirect(['controller' => 'products', 'action' => 'home', '']);
+                return $this->redirect(['controller' => 'products', 'action' => 'home']);
             } else {
-                $this->Flash->error(__('Invalid password, try again.'));
+                $this->Flash->error(__('Invalid email or password, try again.'));
             }
-        } else {
-            $this->Flash->error(__('No user found with that email address.'));
+        }
+    }
+
+    public function forgetpassword()
+    {
+        if ($this->request->is('post')) {
+            $data = $this->request->getData();
+            $customer = $this->Customers->findByEmail($data['email'])->first();
+
+            if ($customer) {
+                $this->set(compact('customer'));
+            } else {
+                $this->Flash->error(__('No user found with that email address.'));
+            }
+        }
+    }
+
+    public function resetPassword()
+    {
+        if ($this->request->is(['patch', 'post', 'put'])) {
+            $data = $this->request->getData();
+            $customer = $this->Customers->findByEmail($data['email'])->first();
+
+            if ($customer) {
+                if ($data['new_password'] === $data['confirm_password']) {
+                    // Update the password
+                    $customer->customer_password = password_hash($data['new_password'], PASSWORD_DEFAULT);
+                    if ($this->Customers->save($customer)) {
+                        $this->Flash->success(__('Password reset successful. Please login with your new password.'));
+                        return $this->redirect(['action' => 'login']);
+                    } else {
+                        $this->Flash->error(__('Failed to reset password. Please try again.'));
+                    }
+                } else {
+                    $this->Flash->error(__('Passwords do not match. Please try again.'));
+                }
+            } else {
+                $this->Flash->error(__('No user found with that email address.'));
+            }
         }
 
+        return $this->redirect(['action' => 'forgetpassword']);
     }
-}
-
 }

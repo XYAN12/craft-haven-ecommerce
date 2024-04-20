@@ -71,13 +71,14 @@ $this->loadHelper('Html');
                 <?= $this->Html->link('Login', ['controller' => 'Customers', 'action' => 'login'], ['class' => 'nav-link']) ?>
             </li>
         </ul>
+        <?php
+        $user = $this->request->getSession()->read('Auth.User');
+        if ($user) {
+            echo '<span class="navbar-text">Welcome ' . h($user->customer_name) . '</span>';
+        }
+        ?>
 
-        <!-- Button for the cart -->
-        <button class="btn btn-outline-dark ml-auto" type="submit">
-            <i class="bi-cart-fill me-1"></i>
-            <?= $this->Html->link('Cart', ['controller' => 'Carts', 'action' => 'index'], ['class' => 'text-decoration-none text-dark']) ?>
-            <span class="badge bg-dark text-white ms-1 rounded-pill">0</span>
-        </button>
+
 
     </div>
 </nav>

@@ -39,6 +39,7 @@
                 <div class="text-center text-lg-start mt-4 pt-2">
                     <?= $this->Form->button(__('Login'), ['class' => 'btn btn-primary btn-lg', 'style' => 'padding-left: 2.5rem; padding-right: 2.5rem;']) ?>
                     <p class="small fw-bold mt-2 pt-1 mb-0">
+                        <?= $this->Html->link(__('Forgot Password?'), ['action' => 'forgetpassword'], ['class' => 'link-danger']) ?> <br>
                         Don't have an account? <?= $this->Html->link(__('Register'), ['controller' => 'Customers', 'action' => 'add'], ['class' => 'link-danger']) ?>
                     </p>
                     <p class="small fw-bold mt-2 pt-1 mb-0">
