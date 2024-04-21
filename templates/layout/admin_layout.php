@@ -1,195 +1,270 @@
-<?= $this->Html->css('https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css') ?>
-
-<?= $this->Html->css('https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/4.5.2/css/bootstrap.css') ?>
-<?= $this->Html->css('https://cdn.datatables.net/2.0.3/css/dataTables.bootstrap4.css') ?>
-
-<?= $this->Html->script('https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js') ?>
-
 <?= $this->Html->script('https://code.jquery.com/jquery-3.7.1.js') ?>
 <?= $this->Html->script('https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.3/umd/popper.min.js') ?>
 <?= $this->Html->script('https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/4.5.2/js/bootstrap.min.js') ?>
 <?= $this->Html->script('https://cdn.datatables.net/2.0.3/js/dataTables.js') ?>
 <?= $this->Html->script('https://cdn.datatables.net/2.0.3/js/dataTables.bootstrap4.js') ?>
 
-<?php
-
-$this->loadHelper('Html');
-
-?>
 
 <!DOCTYPE html>
 <html lang="en">
 
 <head>
-    <meta charset="UTF-8">
+
+    <?= $this->Html->charset() ?>
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Haven Craft Admin Panel</title>
-    <link href="https://cdn.lineicons.com/4.0/lineicons.css" rel="stylesheet" />
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha3/dist/css/bootstrap.min.css" rel="stylesheet"
-        integrity="sha384-KK94CHFLLe+nY2dmCWGMq91rCGa5gtU4mk92HdvYe+M/SXH301p5ILy+dN9+nJOZ" crossorigin="anonymous">
-    <?= $this->Html->css('admin') ?>
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <meta name="description" content="">
+    <meta name="author" content="">
+
+    <title>
+        Craft Haven Admin Panel
+    </title>
+    <?= $this->Html->meta('icon') ?>
+
+    <!-- Custom fonts for this template-->
+    <?= $this->Html->css('/vendor/fontawesome-free/css/all.min.css') ?>
+    <link
+        href="https://fonts.googleapis.com/css?family=Nunito:200,200i,300,300i,400,400i,600,600i,700,700i,800,800i,900,900i"
+        rel="stylesheet">
+
+    <!-- Custom styles for this template-->
     
+  
+    <?= $this->Html->css('sb-admin-2.min.css') ?>
+
+    <?= $this->fetch('meta') ?>
+    <?= $this->fetch('css') ?>
+    <?= $this->fetch('script') ?>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+    <?= $this->Html->css('dataTables.bootstrap4.min.css') ?>
+
+
 </head>
 
-<body>
-    <div class="wrapper">
-        <aside id="sidebar">
-            <div class="d-flex">
-                <button class="toggle-btn" type="button">
-                    <i class="lni lni-grid-alt"></i>
-                </button>
-                <div class="sidebar-logo">
-                    <?= $this->Html->link('Craft Haven', ['controller' => 'Products', 'action' => 'home'], ['class' => 'sidebar-link', 'style' => 'font-size: 22px;']) ?>
+<body id="page-top">
+
+    <!-- Page Wrapper -->
+    <div id="wrapper">
+
+        <!-- Sidebar -->
+        <ul class="navbar-nav bg-gradient-primary sidebar sidebar-dark accordion" id="accordionSidebar">
+
+            <!-- Sidebar - Brand -->
+            <?= $this->Html->link(
+                '<div class="sidebar-brand-icon rotate-n-15">
+                    <i class="fas fa-laugh-wink"></i>
                 </div>
-            </div>
-            <ul class="sidebar-nav">
+                <div class="sidebar-brand-text mx-3">Craft Haven</div>', // Replace this with your logo or brand mark if you have one
+                ['controller' => 'Products', 'action' => 'home'],
+                ['escape' => false, 'class' => 'sidebar-brand d-flex align-items-center justify-content-center']
+            ) ?>
+            
+            <!-- Divider -->
+            <hr class="sidebar-divider my-0">
+
+            <!-- Nav Item - Dashboard -->
 
             <!--
-                <li class="sidebar-item">
-                    <a href="#" class="sidebar-link">
-                        <i class="lni lni-user"></i>
-                        <span>dashboard</span>
-                    </a>
-                </li>
-                <li class="sidebar-item">
-                    <a href="#" class="sidebar-link">
-                        <i class="lni lni-agenda"></i>
-                        <span>Products</span>
-                    </a>
-                </li>
+            <li class="nav-item">
+                <?= $this->Html->link(
+                    $this->Html->tag('i', '', ['class' => 'fas fa-fw fa-tachometer-alt']) . ' ' .
+                    $this->Html->tag('span', 'Dashboard'),
+                    ['controller' => 'Users', 'action' => 'dashboard'],
+                    ['class' => 'nav-link', 'escape' => false]
+                ) ?>
+            </li>
+                -->
 
--->
-                <li class="sidebar-item">
-                    <a href="#" class="sidebar-link collapsed has-dropdown" data-bs-toggle="collapse"
-                        data-bs-target="#auth" aria-expanded="false" aria-controls="auth">
-                        <i class="lni lni-agenda"></i>
-                        <span>Products</span>
-                    </a>
-                    <ul id="auth" class="sidebar-dropdown list-unstyled collapse" data-bs-parent="#sidebar">
-                    <li class="sidebar-item">
-                            <?= $this->Html->link('View All Products', ['controller' => 'Products', 'action' => 'alldata'], ['class' => 'sidebar-link']) ?>
-                        </li>
-                    <li class="sidebar-item">
-                            <?= $this->Html->link('Add New Product', ['controller' => 'Products', 'action' => 'add'], ['class' => 'sidebar-link']) ?>
-                        </li>
+            <!-- Divider -->
+            <hr class="sidebar-divider">
+
+            
+
+            <!-- Heading -->
+            <div class="sidebar-heading">
+            Manage Products
+            </div>
+
+            <!-- Nav Item - view all products -->
+            <li class="nav-item">
+                <?= $this->Html->link(
+                    $this->Html->tag('i', '', ['class' => 'fas fa-fw fa-table']) . ' ' .
+                    $this->Html->tag('span', 'View All Products'),
+                    ['controller' => 'Products', 'action' => 'alldata'],
+                    ['class' => 'nav-link', 'escape' => false]
+                ) ?>
+            </li>
+
+            
+                <!-- Nav Item - view all products -->
+            <li class="nav-item">
+                <?= $this->Html->link(
+                    $this->Html->tag('i', '', ['class' => 'fas fa-pencil-alt']) . ' ' .
+                    $this->Html->tag('span', 'Add New Products'),
+                    ['controller' => 'Products', 'action' => 'add'],
+                    ['class' => 'nav-link', 'escape' => false]
+                ) ?>
+            </li>
+
+            <!-- Divider -->
+            <hr class="sidebar-divider d-none d-md-block">
+            
+            
+            
+            <!-- Heading -->
+            <div class="sidebar-heading">
+            Manage Admins
+            </div>
+
+            <!-- Nav Item - view all products -->
+            <li class="nav-item">
+                <?= $this->Html->link(
+                    $this->Html->tag('i', '', ['class' => 'fas fa-users-cog']) . ' ' .
+                    $this->Html->tag('span', 'View All Admin Account'),
+                    ['controller' => 'Users', 'action' => 'alladmin'],
+                    ['class' => 'nav-link', 'escape' => false]
+                ) ?>
+            </li>
+
+            
+                <!-- Nav Item - view all products -->
+            <li class="nav-item">
+                <?= $this->Html->link(
+                    $this->Html->tag('i', '', ['class' => 'fas fa-pencil-alt']) . ' ' .
+                    $this->Html->tag('span', 'Add New Admin'),
+                    ['controller' => 'Users', 'action' => 'registeradmin'],
+                    ['class' => 'nav-link', 'escape' => false]
+                ) ?>
+            </li>
+
+            <!-- Divider -->
+            <hr class="sidebar-divider d-none d-md-block">
+
+            <!-- Heading -->
+            <div class="sidebar-heading">
+            Manage Customers
+            </div>
+
+            <!-- Nav Item - view all products -->
+            <li class="nav-item">
+                <?= $this->Html->link(
+                    $this->Html->tag('i', '', ['class' => 'fas fa-users']) . ' ' .
+                    $this->Html->tag('span', 'View All Customers'),
+                    ['controller' => 'Users', 'action' => 'allcustomers'],
+                    ['class' => 'nav-link', 'escape' => false]
+                ) ?>
+            </li>
+
+
+            <!-- Divider -->
+            <hr class="sidebar-divider d-none d-md-block">
+
+        </ul>
+        <!-- End of Sidebar -->
+
+        <!-- Content Wrapper -->
+        <div id="content-wrapper" class="d-flex flex-column">
+
+            <!-- Main Content -->
+            <div id="content">
+
+                <!-- Topbar -->
+                <nav class="navbar navbar-expand navbar-light bg-light-green topbar mb-4 static-top shadow">
+
+                <h3>Craft Haven Admin Panel</h3>
+
+                    <!-- Sidebar Toggle (Topbar) -->
+                    <button id="sidebarToggleTop" class="btn btn-link d-md-none rounded-circle mr-3">
+                        <i class="fa fa-bars"></i>
+                    </button>
+
+                    
+
+                    <!-- Topbar Navbar -->
+                    <ul class="navbar-nav ml-auto">
+
                         
-                        <li class="sidebar-item">
-                        <?= $this->Html->link('Update Products', ['controller' => 'Products', 'action' => 'updates'], ['class' => 'sidebar-link']) ?>
+
+
+                        <!-- Nav Item - User Information -->
+                        <li class="nav-item">
+                            <div class="nav-link">
+                                
+                                <span class="mr-2 d-none d-lg-inline text-gray-600 small">
+                                    <?= h($_SESSION['Auth']->first_name) ?> <?= h($_SESSION['Auth']->last_name) ?>
+                                </span>
+                            </div>
                         </li>
-                        <li class="sidebar-item">
-                        <?= $this->Html->link('Delete Product', ['controller' => 'Products', 'action' => 'deletepage'], ['class' => 'sidebar-link']) ?>
+
+                        <div class="topbar-divider d-none d-sm-block"></div>
+
+
+                        <li class="nav-item">
+                            <div class="nav-link">
+                                
+                            <span class="mr-2 d-none d-lg-inline text-gray-600 small">
+                                <?= $this->Html->link(
+                                    $this->Html->tag('i', '', ['class' => 'fas fa-sign-out-alt']) . ' Logout',
+                                    ['controller' => 'Users', 'action' => 'logout'],
+                                    ['escape' => false, 'class' => 'logout-link']  // Ensure HTML within the link is not escaped
+                                ) ?>
+                            </span>
+                            </div>
                         </li>
+
+                        
+
                     </ul>
-                </li>
 
+                </nav>
+                <!-- End of Topbar -->
 
-                <li class="sidebar-item">
-                    <a href="#" class="sidebar-link collapsed has-dropdown" data-bs-toggle="collapse"
-                        data-bs-target="#orders" aria-expanded="false" aria-controls="orders">
-                        <i class="lni lni-layout"></i>
-                        <span>Orders</span>
-                    </a>
-                    <ul id="orders" class="sidebar-dropdown list-unstyled collapse" data-bs-parent="#sidebar">
-                        <li class="sidebar-item">
-                        <?= $this->Html->link('View All Orders', ['controller' => 'Orders', 'action' => 'alldata'], ['class' => 'sidebar-link']) ?>
+                <div class="container-fluid">
+                    
+                        <?= $this->Flash->render() ?>
+                        <?= $this->fetch('content') ?>
+                    
+                </div>
 
+            <!-- Footer 
+            <footer class="sticky-footer bg-white">
+                <div class="container my-auto">
+                    <div class="copyright text-center my-auto">
+                        <span>Copyright &copy; Your Website 2021</span>
+                    </div>
+                </div>
+            </footer>
+             End of Footer -->
 
-                        </li>
-                        <li class="sidebar-item">
-                        <?= $this->Html->link('Update Orders', ['controller' => 'Orders', 'action' => 'updates'], ['class' => 'sidebar-link']) ?>
-                        </li>
-                        <li class="sidebar-item">
-                        <?= $this->Html->link('Delete Order', ['controller' => 'Orders', 'action' => 'deletepage'], ['class' => 'sidebar-link']) ?>
-                        </li>
-                    </ul>
-                </li>
-
-
-                <li class="sidebar-item">
-                    <a href="#" class="sidebar-link collapsed has-dropdown" data-bs-toggle="collapse"
-                        data-bs-target="#customers" aria-expanded="false" aria-controls="customers">
-                        <i class="lni lni-user"></i>
-                        <span>Customers</span>
-                    </a>
-                    <ul id="customers" class="sidebar-dropdown list-unstyled collapse" data-bs-parent="#sidebar">
-                        <li class="sidebar-item">
-                        <?= $this->Html->link('View All Customers', ['controller' => 'Customers', 'action' => 'alldata'], ['class' => 'sidebar-link']) ?>
-                        </li>
-                        <li class="sidebar-item">
-                        <?= $this->Html->link('Update Customers', ['controller' => 'Customers', 'action' => 'updates'], ['class' => 'sidebar-link']) ?>
-                        </li>
-                    </ul>
-                </li>
-
-                <li class="sidebar-item">
-                    <a href="#" class="sidebar-link collapsed has-dropdown" data-bs-toggle="collapse"
-                        data-bs-target="#Admin" aria-expanded="false" aria-controls="Admin">
-                        <i class="lni lni-cog"></i>
-                        <span>Admin Settings</span>
-                    </a>
-                    <ul id="Admin" class="sidebar-dropdown list-unstyled collapse" data-bs-parent="#sidebar">
-                        <li class="sidebar-item">
-                        <?= $this->Html->link('View All Admins', ['controller' => 'Administrations', 'action' => 'index'], ['class' => 'sidebar-link']) ?>
-                        </li>
-                        <li class="sidebar-item">
-                        <?= $this->Html->link('Add New Admin', ['controller' => 'Administrations', 'action' => 'add'], ['class' => 'sidebar-link']) ?>
-                        </li>
-                        <li class="sidebar-item">
-                        <?= $this->Html->link('Update Admins', ['controller' => 'Administrations', 'action' => 'updates'], ['class' => 'sidebar-link']) ?>
-                        </li>
-                        <li class="sidebar-item">
-                        <?= $this->Html->link('Delete Admins', ['controller' => 'Administrations', 'action' => 'deletepage'], ['class' => 'sidebar-link']) ?>
-                        </li>
-                    </ul>
-                </li>
-
-
-<!--
-                <li class="sidebar-item">
-                    <a href="#" class="sidebar-link">
-                        <i class="lni lni-popup"></i>
-                        <span>Notification</span>
-                    </a>
-                </li>
-                <li class="sidebar-item">
-                    <a href="#" class="sidebar-link">
-                        <i class="lni lni-cog"></i>
-                        <span>Setting</span>
-                    </a>
-                </li>
-
--->
-            </ul>
-            <div class="sidebar-footer">
-                <a class="sidebar-link">
-                    <?= $this->Html->link(
-                        '<i class="lni lni-exit"></i><span>Logout</span>',
-                        ['controller' => 'Administrations', 'action' => 'login'],
-                        ['escape' => false, 'class' => 'sidebar-link']
-                    ) ?>
-                </a>
-            </div>
-        </aside>
-        <div class="main p-3">
-            <div class="container pt-5">
-                <?= $this->fetch('content') ?>  <!-- This is where the content of your views will be rendered -->
-            </div>
         </div>
+        <!-- End of Content Wrapper -->
+
     </div>
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha3/dist/js/bootstrap.bundle.min.js"
-        integrity="sha384-ENjdO4Dr2bkBIFxQpeoTz1HIcje39Wm4jDKdf19U8gI4ddQ3GYNS7NTKfAdVQSZe"
-        crossorigin="anonymous"></script>
-    <!-- Inline JavaScript -->
-    <script>
-        const hamBurger = document.querySelector(".toggle-btn");
+    <!-- End of Page Wrapper -->
 
-        hamBurger.addEventListener("click", function () {
-            document.querySelector("#sidebar").classList.toggle("expand");
-        });
-    </script>
+   
 
-    <script>new DataTable('#example');</script>
+    
+
+    <!-- Bootstrap core JavaScript-->
+    
+    <?= $this->Html->script('jquery.min') ?>
+
+    <?= $this->Html->script('bootstrap.bundle.min') ?>
+    <?= $this->Html->script('jquery.easing.min') ?>
+    <?= $this->Html->script('sb-admin-2.min') ?>
+
+
+    <?= $this->Html->script('jquery.dataTables.min') ?>
+    <?= $this->Html->script('dataTables.bootstrap4.min') ?>
+    <?= $this->Html->script('datatables-demo') ?>
+
+
+ 
+
+     
+
 </body>
+
 
 </html>

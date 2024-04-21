@@ -4,18 +4,19 @@ declare(strict_types=1);
 namespace App\Controller;
 
 /**
- * Products Controller edit.
+ * Products Controller
  *
  * @property \App\Model\Table\ProductsTable $Products
  */
 class ProductsController extends AppController
 {
     /**
-     * Index method edit
+     * Index method
      *
      * @return \Cake\Http\Response|null|void Renders view
      */
-    public function index()
+   
+        public function index()
     {
         $query = $this->Products->find();
         $products = $this->paginate($query);
@@ -43,36 +44,7 @@ class ProductsController extends AppController
         $this->set(compact('products'));
     }
 
-    public function alldata()
-    {
-        $this->viewBuilder()->setLayout('admin_layout');
 
-
-        $query = $this->Products->find();
-        $products = $this->paginate($query);
-
-        $this->set(compact('products'));
-    }
-
-    public function deletepage()
-    {
-        $this->viewBuilder()->setLayout('admin_layout');
-
-        $query = $this->Products->find();
-        $products = $this->paginate($query);
-
-        $this->set(compact('products'));
-    }
-
-    public function updates()
-    {
-        $this->viewBuilder()->setLayout('admin_layout');
-
-        $query = $this->Products->find();
-        $products = $this->paginate($query);
-
-        $this->set(compact('products'));
-    }
 
     /**
      * View method
@@ -83,23 +55,42 @@ class ProductsController extends AppController
      */
     public function view($id = null)
     {
-        $product = $this->Products->get($id, contain: ['Carts', 'OrderItems']);
+        //$this->Authorization->skipAuthorization();
+
+        $product = $this->Products->get($id, contain: ['CartItems', 'OrderItems']);
         $this->set(compact('product'));
     }
 
+    
     /**
      * Add method
      *
      * @return \Cake\Http\Response|null|void Redirects on successful add, renders view otherwise.
      */
     public function add()
-    {
+    {        
+        if($_SESSION['Auth']->role!='admin'){
+            $this->Flash->error(__('Sorry, you do not have access.'));
+            return $this->redirect(['action' => 'index']);
+        }
+
         $this->viewBuilder()->setLayout('admin_layout');
 
         $product = $this->Products->newEmptyEntity();
         if ($this->request->is('post')) {
             $product = $this->Products->patchEntity($product, $this->request->getData());
+            $this->removeSpecificValidationErrors($product, ['image1', 'image2', 'image3']);
 
+
+            // Check if there are any validation errors
+        if ($product->getErrors()) {
+            // If errors exist, display them via Flash
+            foreach ($product->getErrors() as $field => $errors) {
+                foreach ($errors as $error) {
+                    $this->Flash->error(__($error));
+                }
+            }
+        }
             if(!$product->getErrors){
 
                 // image 1
@@ -152,10 +143,27 @@ class ProductsController extends AppController
 
                 return $this->redirect(['action' => 'alldata']);
             }
-            $this->Flash->error(__('The product could not be saved. Please, try again.'));
+        
+            else{
+                //If the user could not be saved, flash the validation errors
+               foreach ($product->getErrors() as $field => $errors) {
+               foreach ($errors as $error) {
+                   $this->Flash->error(__($error));
+               }
+             $this->Flash->error(__('The product could not be saved. Please, try again.'));
+           }
+           }
+           //$this->Flash->error(__('The user could not be saved. Please, try again.'));
         }
         $this->set(compact('product'));
     }
+
+    private function removeSpecificValidationErrors($entity, $fields) {
+        foreach ($fields as $field) {
+            $entity->unset($field);
+        }
+    }
+
 
     /**
      * Edit method
@@ -166,6 +174,11 @@ class ProductsController extends AppController
      */
     public function edit($id = null)
     {
+        if($_SESSION['Auth']->role!='admin'){
+            $this->Flash->error(__('Sorry, you do not have access.'));
+            return $this->redirect(['action' => 'index']);
+        }
+
         $this->viewBuilder()->setLayout('admin_layout');
 
         $product = $this->Products->get($id, contain: []);
@@ -176,13 +189,18 @@ class ProductsController extends AppController
 
                 return $this->redirect(['action' => 'alldata']);
             }
-            $this->Flash->error(__('The product could not be saved. Please, try again.'));
+            else{
+                 // If the user could not be saved, flash the validation errors
+                foreach ($product->getErrors() as $field => $errors) {
+                foreach ($errors as $error) {
+                    $this->Flash->error(__($error));
+                }
+            }
+            }
+            //$this->Flash->error(__('The user could not be saved. Please, try again.'));
         }
         $this->set(compact('product'));
     }
-
-
-
 
     /**
      * Delete method
@@ -193,6 +211,11 @@ class ProductsController extends AppController
      */
     public function delete($id = null)
     {
+        if($_SESSION['Auth']->role!='admin'){
+            $this->Flash->error(__('Sorry, you do not have access.'));
+            return $this->redirect(['action' => 'index']);
+        }
+
         $this->request->allowMethod(['post', 'delete']);
         $product = $this->Products->get($id);
         if ($this->Products->delete($product)) {
@@ -205,19 +228,38 @@ class ProductsController extends AppController
     }
 
 
-    public function aboutus(){
+    public function alldata()
+    {
+        if($_SESSION['Auth']->role!='admin'){
+            $this->Flash->error(__('Sorry, you do not have access.'));
+            return $this->redirect(['action' => 'index']);
+        }
+        
+        // if($role !='admin'){
+        //     $this->Flash->error(__('Sorry, you have no access.'));
+        //     return $this->redirect(['controller' => 'Products', 'action' => 'index']);
+        // } 
 
+        //$this->Authorization->authorize($user);
+
+        $this->viewBuilder()->setLayout('admin_layout');
+
+
+        $query = $this->Products->find();
+        $products = $this->paginate($query);
+
+        $this->set(compact('products'));
+    }
+
+    public function aboutus(){
+        
     }
 
     public function home(){
+        $products = $this->Products->find()
+        ->limit(3);  // Fetches only the first three products
+
+        $this->set(compact('products'));  // Passes the products to the view
 
     }
-
-    public function productdetails($id = null)
-    {
-        $product = $this->Products->get($id);
-        $this->set(compact('product'));
-    }
-
-
 }

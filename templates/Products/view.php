@@ -4,112 +4,154 @@
  * @var \App\Model\Entity\Product $product
  */
 ?>
-<div class="row">
-    <aside class="column">
-        <div class="side-nav">
-            <h4 class="heading"><?= __('Actions') ?></h4>
-            <?= $this->Html->link(__('Edit Product'), ['action' => 'edit', $product->id], ['class' => 'side-nav-item']) ?>
-            <?= $this->Form->postLink(__('Delete Product'), ['action' => 'delete', $product->id], ['confirm' => __('Are you sure you want to delete # {0}?', $product->id), 'class' => 'side-nav-item']) ?>
-            <?= $this->Html->link(__('List Products'), ['action' => 'index'], ['class' => 'side-nav-item']) ?>
-            <?= $this->Html->link(__('New Product'), ['action' => 'add'], ['class' => 'side-nav-item']) ?>
-        </div>
-    </aside>
-    <div class="column column-80">
-        <div class="products view content">
-            <h3><?= h($product->name) ?></h3>
-            <table>
-                <tr>
-                    <th><?= __('Name') ?></th>
-                    <td><?= h($product->name) ?></td>
-                </tr>
-                <tr>
-                    <th><?= __('Image1') ?></th>
-                    <td>
-                    <?= $this->Html->image('product-img/' . h($product->image1), ['alt' => 'Product Image', 'width' => '200', 'height' => '200']) ?>
 
-                    </td>
-                </tr>
-                <tr>
-                    <th><?= __('Id') ?></th>
-                    <td><?= $this->Number->format($product->id) ?></td>
-                </tr>
-                <tr>
-                    <th><?= __('Price') ?></th>
-                    <td><?= $this->Number->format($product->price) ?></td>
-                </tr>
-                <tr>
-                    <th><?= __('Stock') ?></th>
-                    <td><?= $product->stock === null ? '' : $this->Number->format($product->stock) ?></td>
-                </tr>
-            </table>
-            <div class="text">
-                <strong><?= __('Description') ?></strong>
-                <blockquote>
-                    <?= $this->Text->autoParagraph(h($product->description)); ?>
-                </blockquote>
-            </div>
-            <div class="related">
-                <h4><?= __('Related Carts') ?></h4>
-                <?php if (!empty($product->carts)) : ?>
-                <div class="table-responsive">
-                    <table>
-                        <tr>
-                            <th><?= __('Id') ?></th>
-                            <th><?= __('User Id') ?></th>
-                            <th><?= __('Product Id') ?></th>
-                            <th><?= __('Price') ?></th>
-                            <th><?= __('Quantity') ?></th>
-                            <th class="actions"><?= __('Actions') ?></th>
-                        </tr>
-                        <?php foreach ($product->carts as $cart) : ?>
-                        <tr>
-                            <td><?= h($cart->id) ?></td>
-                            <td><?= h($cart->user_id) ?></td>
-                            <td><?= h($cart->product_id) ?></td>
-                            <td><?= h($cart->price) ?></td>
-                            <td><?= h($cart->quantity) ?></td>
-                            <td class="actions">
-                                <?= $this->Html->link(__('View'), ['controller' => 'Carts', 'action' => 'view', $cart->id]) ?>
-                                <?= $this->Html->link(__('Edit'), ['controller' => 'Carts', 'action' => 'edit', $cart->id]) ?>
-                                <?= $this->Form->postLink(__('Delete'), ['controller' => 'Carts', 'action' => 'delete', $cart->id], ['confirm' => __('Are you sure you want to delete # {0}?', $cart->id)]) ?>
-                            </td>
-                        </tr>
-                        <?php endforeach; ?>
-                    </table>
+<!-- Include Bootstrap CSS for styling -->
+<?= $this->Html->css('https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css') ?>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+
+<style>
+#features-benefits .card {
+    margin-top: 20px;
+    padding: 20px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+#features-benefits i {
+    color: #007bff; /* Primary color for icons */
+    margin-bottom: 20px;
+}
+
+#features-benefits .card-title {
+    color: #333; /* Dark grey or black for readability */
+}
+
+#features-benefits .card-text {
+    font-size: 14px;
+}
+
+#features-benefits i {
+    color: #6c757d; /* Bootstrap's gray color, you can use any gray shade you prefer */
+    margin-bottom: 20px;
+}
+
+.divider {
+    height: 1px; /* The thickness of the divider */
+    background-color: #d3d3d3; /* Light gray color */
+    width: 100%; /* Ensures it stretches across the container */
+    margin: 20px 0; /* Space above and below the divider */
+}
+
+
+</style>
+
+
+
+<div class="container mt-5">
+    <div class="row">
+        <!-- Column for Image Slider -->
+        <div class="col-md-6">
+            <!-- Image slider for product images -->
+            <div id="carouselExampleIndicators" class="carousel slide" data-ride="carousel" data-interval="5000">
+                <ol class="carousel-indicators">
+                    <li data-target="#carouselExampleIndicators" data-slide-to="0" class="active"></li>
+                    <li data-target="#carouselExampleIndicators" data-slide-to="1"></li>
+                    <li data-target="#carouselExampleIndicators" data-slide-to="2"></li>
+                </ol>
+                <div class="carousel-inner">
+                    <div class="carousel-item active">
+                        <?= $this->Html->image('product-img/' . h($product->image1), ['alt' => 'Product Image', 'class' => 'd-block w-100']) ?>
+                    </div>
+                    <div class="carousel-item">
+                        <?= $this->Html->image('product-img/' . h($product->image2), ['alt' => 'Product Image', 'class' => 'd-block w-100']) ?>
+                    </div>
+                    <div class="carousel-item">
+                        <?= $this->Html->image('product-img/' . h($product->image3), ['alt' => 'Product Image', 'class' => 'd-block w-100']) ?>
+                    </div>
                 </div>
-                <?php endif; ?>
+                <a class="carousel-control-prev" href="#carouselExampleIndicators" role="button" data-slide="prev">
+                    <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                    <span class="sr-only">Previous</span>
+                </a>
+                <a class="carousel-control-next" href="#carouselExampleIndicators" role="button" data-slide="next">
+                    <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                    <span class="sr-only">Next</span>
+                </a>
             </div>
-            <div class="related">
-                <h4><?= __('Related Order Items') ?></h4>
-                <?php if (!empty($product->order_items)) : ?>
-                <div class="table-responsive">
-                    <table>
-                        <tr>
-                            <th><?= __('Id') ?></th>
-                            <th><?= __('Order Id') ?></th>
-                            <th><?= __('Product Id') ?></th>
-                            <th><?= __('Quantity') ?></th>
-                            <th><?= __('Price') ?></th>
-                            <th class="actions"><?= __('Actions') ?></th>
-                        </tr>
-                        <?php foreach ($product->order_items as $orderItem) : ?>
-                        <tr>
-                            <td><?= h($orderItem->id) ?></td>
-                            <td><?= h($orderItem->order_id) ?></td>
-                            <td><?= h($orderItem->product_id) ?></td>
-                            <td><?= h($orderItem->quantity) ?></td>
-                            <td><?= h($orderItem->price) ?></td>
-                            <td class="actions">
-                                <?= $this->Html->link(__('View'), ['controller' => 'OrderItems', 'action' => 'view', $orderItem->id]) ?>
-                                <?= $this->Html->link(__('Edit'), ['controller' => 'OrderItems', 'action' => 'edit', $orderItem->id]) ?>
-                                <?= $this->Form->postLink(__('Delete'), ['controller' => 'OrderItems', 'action' => 'delete', $orderItem->id], ['confirm' => __('Are you sure you want to delete # {0}?', $orderItem->id)]) ?>
-                            </td>
-                        </tr>
-                        <?php endforeach; ?>
-                    </table>
-                </div>
-                <?php endif; ?>
+        </div>
+        <!-- Column for Product Details (Name, Price, Stock) -->
+        <div class="col-md-6">
+            <h3><?= h($product->name) ?></h3>
+            <br><br>
+            <p><strong>Price:</strong> <?= $this->Number->currency($product->price) ?></p>
+            <p><strong>Availability</strong> <?= $product->stock > 0 ? '<i class="fas fa-check" style="color: #63E6BE;"></i> In Stock' : '<i class="fas fa-times" style="color: #e23636;"></i> Out of Stock' ?></p>
+        </div>
+    </div>
+    <!-- Separate Row for Product Description -->
+    <br>
+<div class="divider"></div> <!-- Light gray divider -->
+
+<br>
+    <div class="row mt-4">
+        <div class="col-12">
+            <div class="description">
+                <h4><strong>Description:</strong></h4>
+                <p><?= $this->Text->autoParagraph(h($product->description)); ?></p>
             </div>
         </div>
     </div>
 </div>
+
+<!-- Divider - choose the method you prefer -->
+<br>
+<div class="divider"></div> <!-- Light gray divider -->
+
+<br>
+
+<section id="features-benefits" class="section" >
+    <div class="container">
+        <div class="row">
+            <!-- Free Shipping Card -->
+            <div class="col-md-4">
+                <div class="card text-center">
+                    <div class="card-body">
+                        <i class="fas fa-shipping-fast fa-3x"></i> <!-- FontAwesome icon -->
+                        <h4 class="card-title">Free Shipping</h4>
+                        <p class="card-text">Enjoy free shipping on all orders over $200.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 30-Day Returns Card -->
+            <div class="col-md-4">
+                <div class="card text-center">
+                    <div class="card-body">
+                        <i class="fas fa-undo-alt fa-3x"></i> <!-- FontAwesome icon -->
+                        <h4 class="card-title">30-Day Returns</h4>
+                        <p class="card-text">Shop with confidence with our 30-day return policy. Shop risk-free.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Additional Benefit Card -->
+            <div class="col-md-4">
+                <div class="card text-center">
+                    <div class="card-body">
+                    <i class="fas fa-shield-alt fa-3x"></i>
+                        <h4 class="card-title">Quality Guarantee</h4>
+                        <p class="card-text">All our products come with a quality guarantee to ensure your satisfaction.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <br><br>
+</section>
+
+<hr>
+
+
+
+
+<!-- Include Bootstrap and jQuery -->
+<?= $this->Html->script('https://code.jquery.com/jquery-3.3.1.slim.min.js') ?>
+<?= $this->Html->script('https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/js/bootstrap.bundle.min.js') ?>

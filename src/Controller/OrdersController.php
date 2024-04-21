@@ -18,41 +18,7 @@ class OrdersController extends AppController
     public function index()
     {
         $query = $this->Orders->find()
-            ->contain(['Customers']);
-        $orders = $this->paginate($query);
-
-        $this->set(compact('orders'));
-    }
-
-
-    public function alldata()
-    {
-        $this->viewBuilder()->setLayout('admin_layout');
-
-        $query = $this->Orders->find()
-            ->contain(['Customers']);
-        $orders = $this->paginate($query);
-
-        $this->set(compact('orders'));
-    }
-
-    public function updates()
-    {
-        $this->viewBuilder()->setLayout('admin_layout');
-
-        $query = $this->Orders->find()
-            ->contain(['Customers']);
-        $orders = $this->paginate($query);
-
-        $this->set(compact('orders'));
-    }
-
-    public function deletepage()
-    {
-        $this->viewBuilder()->setLayout('admin_layout');
-        
-        $query = $this->Orders->find()
-            ->contain(['Customers']);
+            ->contain(['Users']);
         $orders = $this->paginate($query);
 
         $this->set(compact('orders'));
@@ -67,10 +33,7 @@ class OrdersController extends AppController
      */
     public function view($id = null)
     {
-        $this->viewBuilder()->setLayout('admin_layout');
-
-        
-        $order = $this->Orders->get($id, contain: ['Customers', 'OrderItems', 'Payments']);
+        $order = $this->Orders->get($id, contain: ['Users', 'OrderItems']);
         $this->set(compact('order'));
     }
 
@@ -91,8 +54,8 @@ class OrdersController extends AppController
             }
             $this->Flash->error(__('The order could not be saved. Please, try again.'));
         }
-        $customers = $this->Orders->Customers->find('list', limit: 200)->all();
-        $this->set(compact('order', 'customers'));
+        $users = $this->Orders->Users->find('list', limit: 200)->all();
+        $this->set(compact('order', 'users'));
     }
 
     /**
@@ -104,21 +67,18 @@ class OrdersController extends AppController
      */
     public function edit($id = null)
     {
-
-        $this->viewBuilder()->setLayout('admin_layout');
-
         $order = $this->Orders->get($id, contain: []);
         if ($this->request->is(['patch', 'post', 'put'])) {
             $order = $this->Orders->patchEntity($order, $this->request->getData());
             if ($this->Orders->save($order)) {
                 $this->Flash->success(__('The order has been saved.'));
 
-                return $this->redirect(['action' => 'alldata']);
+                return $this->redirect(['action' => 'index']);
             }
             $this->Flash->error(__('The order could not be saved. Please, try again.'));
         }
-        $customers = $this->Orders->Customers->find('list', limit: 200)->all();
-        $this->set(compact('order', 'customers'));
+        $users = $this->Orders->Users->find('list', limit: 200)->all();
+        $this->set(compact('order', 'users'));
     }
 
     /**
@@ -138,6 +98,6 @@ class OrdersController extends AppController
             $this->Flash->error(__('The order could not be deleted. Please, try again.'));
         }
 
-        return $this->redirect(['action' => 'deletepage']);
+        return $this->redirect(['action' => 'index']);
     }
 }

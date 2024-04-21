@@ -12,9 +12,9 @@
             <thead>
                 <tr>
                     <th><?= $this->Paginator->sort('id') ?></th>
-                    <th><?= $this->Paginator->sort('customer_id') ?></th>
-                    <th><?= $this->Paginator->sort('status') ?></th>
+                    <th><?= $this->Paginator->sort('user_id') ?></th>
                     <th><?= $this->Paginator->sort('total_price') ?></th>
+                    <th><?= $this->Paginator->sort('status') ?></th>
                     <th><?= $this->Paginator->sort('order_date') ?></th>
                     <th class="actions"><?= __('Actions') ?></th>
                 </tr>
@@ -23,9 +23,9 @@
                 <?php foreach ($orders as $order): ?>
                 <tr>
                     <td><?= $this->Number->format($order->id) ?></td>
-                    <td><?= $order->hasValue('customer') ? $this->Html->link($order->customer->first_name, ['controller' => 'Customers', 'action' => 'view', $order->customer->id]) : '' ?></td>
-                    <td><?= h($order->status) ?></td>
+                    <td><?= $order->hasValue('user') ? $this->Html->link($order->user->first_name, ['controller' => 'Users', 'action' => 'view', $order->user->id]) : '' ?></td>
                     <td><?= $this->Number->format($order->total_price) ?></td>
+                    <td><?= h($order->status) ?></td>
                     <td><?= h($order->order_date) ?></td>
                     <td class="actions">
                         <?= $this->Html->link(__('View'), ['action' => 'view', $order->id]) ?>

@@ -23,8 +23,8 @@ class CartsControllerTest extends TestCase
      */
     protected array $fixtures = [
         'app.Carts',
-        'app.Customers',
-        'app.Products',
+        'app.Users',
+        'app.CartItems',
     ];
 
     /**

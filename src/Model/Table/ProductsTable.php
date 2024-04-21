@@ -11,7 +11,7 @@ use Cake\Validation\Validator;
 /**
  * Products Model
  *
- * @property \App\Model\Table\CartsTable&\Cake\ORM\Association\HasMany $Carts
+ * @property \App\Model\Table\CartItemsTable&\Cake\ORM\Association\HasMany $CartItems
  * @property \App\Model\Table\OrderItemsTable&\Cake\ORM\Association\HasMany $OrderItems
  *
  * @method \App\Model\Entity\Product newEmptyEntity()
@@ -44,7 +44,7 @@ class ProductsTable extends Table
         $this->setDisplayField('name');
         $this->setPrimaryKey('id');
 
-        $this->hasMany('Carts', [
+        $this->hasMany('CartItems', [
             'foreignKey' => 'product_id',
         ]);
         $this->hasMany('OrderItems', [
@@ -63,7 +63,8 @@ class ProductsTable extends Table
         $validator
             ->scalar('name')
             ->maxLength('name', 255)
-            ->allowEmptyString('name');
+            ->requirePresence('name', 'create')
+            ->notEmptyString('name');
 
         $validator
             ->scalar('description')
@@ -72,11 +73,19 @@ class ProductsTable extends Table
         $validator
             ->decimal('price')
             ->requirePresence('price', 'create')
-            ->notEmptyString('price');
+            ->notEmptyString('price')
+            ->add('price', 'range', [
+                'rule' => ['range', 0, 1000],
+                'message' => 'Please enter a price between $0.00 and $1000.00'
+            ]);
 
         $validator
             ->integer('stock')
-            ->allowEmptyString('stock');
+            ->allowEmptyString('stock')
+            ->add('stock', 'range', [
+                'rule' => ['range', 0, 200],
+                'message' => 'Please make sure stock should be between 0 and 200'
+            ]);
 
         $validator
             ->scalar('image1')
@@ -93,6 +102,15 @@ class ProductsTable extends Table
             ->maxLength('image3', 255)
             ->allowEmptyString('image3');
 
+        $validator
+            ->scalar('description')
+            ->maxLength('description', 500, 'The description must not be greater than 200 characters.');
+
+        
+
+
         return $validator;
     }
+
+
 }

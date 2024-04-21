@@ -2,7 +2,7 @@
 /**
  * @var \App\View\AppView $this
  * @var \App\Model\Entity\Order $order
- * @var \Cake\Collection\CollectionInterface|string[] $customers
+ * @var \Cake\Collection\CollectionInterface|string[] $users
  */
 ?>
 <div class="row">
@@ -18,9 +18,9 @@
             <fieldset>
                 <legend><?= __('Add Order') ?></legend>
                 <?php
-                    echo $this->Form->control('customer_id', ['options' => $customers]);
-                    echo $this->Form->control('status');
+                    echo $this->Form->control('user_id', ['options' => $users]);
                     echo $this->Form->control('total_price');
+                    echo $this->Form->control('status');
                     echo $this->Form->control('order_date');
                     echo $this->Form->control('shipping_address');
                 ?>

@@ -57,7 +57,7 @@
                             <option value="desc">High to Low</option>
                         </select>
                     </div>
-                    <button type="submit" class="btn btn-primary">Search & Sort</button>
+                    <button type="submit" class="btn" style="background-color: #cce581; border-color: #cce581; color: black;">Search & Sort</button>
                 </form>
             </div>
         </div>
@@ -80,7 +80,7 @@
                                 <!-- Product price.-->
                                 <span class="product-price">$<?= $this->Number->format($product->price) ?></span>
                                 <!-- View options button-->
-                                <a class="btn btn-outline-dark mt-3 view-options-btn" href="<?= $this->Url->build(['controller' => 'Products', 'action' => 'productdetails', $product->id]) ?>">View product</a>
+                                <a class="btn btn-outline-dark mt-3 view-options-btn" href="<?= $this->Url->build(['controller' => 'Products', 'action' => 'view', $product->id]) ?>">View product</a>
                             </div>
                         </div>
                     </div>
@@ -90,9 +90,7 @@
     </div>
 </section>
 
-<footer class="py-5 bg-dark">
-    <div class="container"><p class="m-0 text-center text-white">Copyright &copy; Craft Haven 2024</p></div>
-</footer>
+
 
 </body>
 </html>

@@ -9,13 +9,10 @@ use Cake\ORM\Entity;
  * Cart Entity
  *
  * @property int $id
- * @property int|null $user_id
- * @property int|null $product_id
- * @property string|null $price
- * @property int|null $quantity
+ * @property int $user_id
  *
- * @property \App\Model\Entity\Customer $customer
- * @property \App\Model\Entity\Product $product
+ * @property \App\Model\Entity\User $user
+ * @property \App\Model\Entity\CartItem[] $cart_items
  */
 class Cart extends Entity
 {
@@ -30,10 +27,7 @@ class Cart extends Entity
      */
     protected array $_accessible = [
         'user_id' => true,
-        'product_id' => true,
-        'price' => true,
-        'quantity' => true,
-        'customer' => true,
-        'product' => true,
+        'user' => true,
+        'cart_items' => true,
     ];
 }

@@ -13,9 +13,6 @@
                 <tr>
                     <th><?= $this->Paginator->sort('id') ?></th>
                     <th><?= $this->Paginator->sort('user_id') ?></th>
-                    <th><?= $this->Paginator->sort('product_id') ?></th>
-                    <th><?= $this->Paginator->sort('price') ?></th>
-                    <th><?= $this->Paginator->sort('quantity') ?></th>
                     <th class="actions"><?= __('Actions') ?></th>
                 </tr>
             </thead>
@@ -23,10 +20,7 @@
                 <?php foreach ($carts as $cart): ?>
                 <tr>
                     <td><?= $this->Number->format($cart->id) ?></td>
-                    <td><?= $cart->hasValue('customer') ? $this->Html->link($cart->customer->first_name, ['controller' => 'Customers', 'action' => 'view', $cart->customer->id]) : '' ?></td>
-                    <td><?= $cart->hasValue('product') ? $this->Html->link($cart->product->name, ['controller' => 'Products', 'action' => 'view', $cart->product->id]) : '' ?></td>
-                    <td><?= $cart->price === null ? '' : $this->Number->format($cart->price) ?></td>
-                    <td><?= $cart->quantity === null ? '' : $this->Number->format($cart->quantity) ?></td>
+                    <td><?= $cart->hasValue('user') ? $this->Html->link($cart->user->first_name, ['controller' => 'Users', 'action' => 'view', $cart->user->id]) : '' ?></td>
                     <td class="actions">
                         <?= $this->Html->link(__('View'), ['action' => 'view', $cart->id]) ?>
                         <?= $this->Html->link(__('Edit'), ['action' => 'edit', $cart->id]) ?>

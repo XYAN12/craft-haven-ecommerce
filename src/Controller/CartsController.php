@@ -18,7 +18,7 @@ class CartsController extends AppController
     public function index()
     {
         $query = $this->Carts->find()
-            ->contain(['Customers', 'Products']);
+            ->contain(['Users']);
         $carts = $this->paginate($query);
 
         $this->set(compact('carts'));
@@ -33,7 +33,7 @@ class CartsController extends AppController
      */
     public function view($id = null)
     {
-        $cart = $this->Carts->get($id, contain: ['Customers', 'Products']);
+        $cart = $this->Carts->get($id, contain: ['Users', 'CartItems']);
         $this->set(compact('cart'));
     }
 
@@ -54,9 +54,8 @@ class CartsController extends AppController
             }
             $this->Flash->error(__('The cart could not be saved. Please, try again.'));
         }
-        $customers = $this->Carts->Customers->find('list', limit: 200)->all();
-        $products = $this->Carts->Products->find('list', limit: 200)->all();
-        $this->set(compact('cart', 'customers', 'products'));
+        $users = $this->Carts->Users->find('list', limit: 200)->all();
+        $this->set(compact('cart', 'users'));
     }
 
     /**
@@ -78,9 +77,8 @@ class CartsController extends AppController
             }
             $this->Flash->error(__('The cart could not be saved. Please, try again.'));
         }
-        $customers = $this->Carts->Customers->find('list', limit: 200)->all();
-        $products = $this->Carts->Products->find('list', limit: 200)->all();
-        $this->set(compact('cart', 'customers', 'products'));
+        $users = $this->Carts->Users->find('list', limit: 200)->all();
+        $this->set(compact('cart', 'users'));
     }
 
     /**

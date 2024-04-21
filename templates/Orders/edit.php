@@ -2,48 +2,36 @@
 /**
  * @var \App\View\AppView $this
  * @var \App\Model\Entity\Order $order
- * @var string[]|\Cake\Collection\CollectionInterface $customers
+ * @var string[]|\Cake\Collection\CollectionInterface $users
  */
 ?>
-
-<section class="vh-100">
-    <div class="container-fluid h-custom">
-        <div>
-            <div class="col-md-8 col-lg-6 col-xl-4 mx-auto">
-                <?= $this->Form->create($order, ['class' => 'form']) ?>
-                <fieldset>
-                    <legend><?= __('Edit Order') ?></legend>
-                    
-
-                    <?= $this->Form->control('status', [
-    'type' => 'select',
-    'options' => [
-        'pending' => 'Pending',
-        'completed' => 'Completed',
-        'shipped' => 'Shipped'
-    ],
-    'class' => 'form-control',
-    'empty' => 'Select status', // Optionally add a prompt
-    'label' => 'Order Status' // Optionally add a label
-]) ?>
-
-
-                    <?= $this->Form->control('total_price', [
-                        'class' => 'form-control',
-                        'type' => 'number',
-                        'step' => '0.01'  // Allows decimal values for prices
-                    ]) ?>
-                    <?= $this->Form->control('order_date', [
-                        'class' => 'form-control',
-                        
-                    ]) ?>
-                    <?= $this->Form->control('shipping_address', ['class' => 'form-control']) ?>
-                </fieldset>
-                <div class="text-center text-lg-start mt-4 pt-2">
-                    <?= $this->Form->button(__('Submit'), ['class' => 'btn btn-primary']) ?>
-                </div>
-                <?= $this->Form->end() ?>
-            </div>
+<div class="row">
+    <aside class="column">
+        <div class="side-nav">
+            <h4 class="heading"><?= __('Actions') ?></h4>
+            <?= $this->Form->postLink(
+                __('Delete'),
+                ['action' => 'delete', $order->id],
+                ['confirm' => __('Are you sure you want to delete # {0}?', $order->id), 'class' => 'side-nav-item']
+            ) ?>
+            <?= $this->Html->link(__('List Orders'), ['action' => 'index'], ['class' => 'side-nav-item']) ?>
+        </div>
+    </aside>
+    <div class="column column-80">
+        <div class="orders form content">
+            <?= $this->Form->create($order) ?>
+            <fieldset>
+                <legend><?= __('Edit Order') ?></legend>
+                <?php
+                    echo $this->Form->control('user_id', ['options' => $users]);
+                    echo $this->Form->control('total_price');
+                    echo $this->Form->control('status');
+                    echo $this->Form->control('order_date');
+                    echo $this->Form->control('shipping_address');
+                ?>
+            </fieldset>
+            <?= $this->Form->button(__('Submit')) ?>
+            <?= $this->Form->end() ?>
         </div>
     </div>
-</section>
+</div>

@@ -9,15 +9,14 @@ use Cake\ORM\Entity;
  * Order Entity
  *
  * @property int $id
- * @property int $customer_id
- * @property string $status
+ * @property int $user_id
  * @property string $total_price
+ * @property string $status
  * @property \Cake\I18n\DateTime $order_date
  * @property string $shipping_address
  *
- * @property \App\Model\Entity\Customer $customer
+ * @property \App\Model\Entity\User $user
  * @property \App\Model\Entity\OrderItem[] $order_items
- * @property \App\Model\Entity\Payment[] $payments
  */
 class Order extends Entity
 {
@@ -31,13 +30,12 @@ class Order extends Entity
      * @var array<string, bool>
      */
     protected array $_accessible = [
-        'customer_id' => true,
-        'status' => true,
+        'user_id' => true,
         'total_price' => true,
+        'status' => true,
         'order_date' => true,
         'shipping_address' => true,
-        'customer' => true,
+        'user' => true,
         'order_items' => true,
-        'payments' => true,
     ];
 }

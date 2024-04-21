@@ -11,8 +11,8 @@ use Cake\Validation\Validator;
 /**
  * Carts Model
  *
- * @property \App\Model\Table\CustomersTable&\Cake\ORM\Association\BelongsTo $Customers
- * @property \App\Model\Table\ProductsTable&\Cake\ORM\Association\BelongsTo $Products
+ * @property \App\Model\Table\UsersTable&\Cake\ORM\Association\BelongsTo $Users
+ * @property \App\Model\Table\CartItemsTable&\Cake\ORM\Association\HasMany $CartItems
  *
  * @method \App\Model\Entity\Cart newEmptyEntity()
  * @method \App\Model\Entity\Cart newEntity(array $data, array $options = [])
@@ -44,11 +44,12 @@ class CartsTable extends Table
         $this->setDisplayField('id');
         $this->setPrimaryKey('id');
 
-        $this->belongsTo('Customers', [
+        $this->belongsTo('Users', [
             'foreignKey' => 'user_id',
+            'joinType' => 'INNER',
         ]);
-        $this->belongsTo('Products', [
-            'foreignKey' => 'product_id',
+        $this->hasMany('CartItems', [
+            'foreignKey' => 'cart_id',
         ]);
     }
 
@@ -61,20 +62,8 @@ class CartsTable extends Table
     public function validationDefault(Validator $validator): Validator
     {
         $validator
-            ->nonNegativeInteger('user_id')
-            ->allowEmptyString('user_id');
-
-        $validator
-            ->nonNegativeInteger('product_id')
-            ->allowEmptyString('product_id');
-
-        $validator
-            ->decimal('price')
-            ->allowEmptyString('price');
-
-        $validator
-            ->nonNegativeInteger('quantity')
-            ->allowEmptyString('quantity');
+            ->integer('user_id')
+            ->notEmptyString('user_id');
 
         return $validator;
     }
@@ -88,8 +77,7 @@ class CartsTable extends Table
      */
     public function buildRules(RulesChecker $rules): RulesChecker
     {
-        $rules->add($rules->existsIn(['user_id'], 'Customers'), ['errorField' => 'user_id']);
-        $rules->add($rules->existsIn(['product_id'], 'Products'), ['errorField' => 'product_id']);
+        $rules->add($rules->existsIn(['user_id'], 'Users'), ['errorField' => 'user_id']);
 
         return $rules;
     }

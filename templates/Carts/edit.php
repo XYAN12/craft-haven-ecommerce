@@ -2,8 +2,7 @@
 /**
  * @var \App\View\AppView $this
  * @var \App\Model\Entity\Cart $cart
- * @var string[]|\Cake\Collection\CollectionInterface $customers
- * @var string[]|\Cake\Collection\CollectionInterface $products
+ * @var string[]|\Cake\Collection\CollectionInterface $users
  */
 ?>
 <div class="row">
@@ -24,10 +23,7 @@
             <fieldset>
                 <legend><?= __('Edit Cart') ?></legend>
                 <?php
-                    echo $this->Form->control('user_id', ['options' => $customers, 'empty' => true]);
-                    echo $this->Form->control('product_id', ['options' => $products, 'empty' => true]);
-                    echo $this->Form->control('price');
-                    echo $this->Form->control('quantity');
+                    echo $this->Form->control('user_id', ['options' => $users]);
                 ?>
             </fieldset>
             <?= $this->Form->button(__('Submit')) ?>

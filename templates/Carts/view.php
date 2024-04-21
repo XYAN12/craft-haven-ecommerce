@@ -19,26 +19,45 @@
             <h3><?= h($cart->id) ?></h3>
             <table>
                 <tr>
-                    <th><?= __('Customer') ?></th>
-                    <td><?= $cart->hasValue('customer') ? $this->Html->link($cart->customer->first_name, ['controller' => 'Customers', 'action' => 'view', $cart->customer->id]) : '' ?></td>
-                </tr>
-                <tr>
-                    <th><?= __('Product') ?></th>
-                    <td><?= $cart->hasValue('product') ? $this->Html->link($cart->product->name, ['controller' => 'Products', 'action' => 'view', $cart->product->id]) : '' ?></td>
+                    <th><?= __('User') ?></th>
+                    <td><?= $cart->hasValue('user') ? $this->Html->link($cart->user->first_name, ['controller' => 'Users', 'action' => 'view', $cart->user->id]) : '' ?></td>
                 </tr>
                 <tr>
                     <th><?= __('Id') ?></th>
                     <td><?= $this->Number->format($cart->id) ?></td>
                 </tr>
-                <tr>
-                    <th><?= __('Price') ?></th>
-                    <td><?= $cart->price === null ? '' : $this->Number->format($cart->price) ?></td>
-                </tr>
-                <tr>
-                    <th><?= __('Quantity') ?></th>
-                    <td><?= $cart->quantity === null ? '' : $this->Number->format($cart->quantity) ?></td>
-                </tr>
             </table>
+            <div class="related">
+                <h4><?= __('Related Cart Items') ?></h4>
+                <?php if (!empty($cart->cart_items)) : ?>
+                <div class="table-responsive">
+                    <table>
+                        <tr>
+                            <th><?= __('Id') ?></th>
+                            <th><?= __('Cart Id') ?></th>
+                            <th><?= __('Product Id') ?></th>
+                            <th><?= __('Quantity') ?></th>
+                            <th><?= __('Price') ?></th>
+                            <th class="actions"><?= __('Actions') ?></th>
+                        </tr>
+                        <?php foreach ($cart->cart_items as $cartItem) : ?>
+                        <tr>
+                            <td><?= h($cartItem->id) ?></td>
+                            <td><?= h($cartItem->cart_id) ?></td>
+                            <td><?= h($cartItem->product_id) ?></td>
+                            <td><?= h($cartItem->quantity) ?></td>
+                            <td><?= h($cartItem->price) ?></td>
+                            <td class="actions">
+                                <?= $this->Html->link(__('View'), ['controller' => 'CartItems', 'action' => 'view', $cartItem->id]) ?>
+                                <?= $this->Html->link(__('Edit'), ['controller' => 'CartItems', 'action' => 'edit', $cartItem->id]) ?>
+                                <?= $this->Form->postLink(__('Delete'), ['controller' => 'CartItems', 'action' => 'delete', $cartItem->id], ['confirm' => __('Are you sure you want to delete # {0}?', $cartItem->id)]) ?>
+                            </td>
+                        </tr>
+                        <?php endforeach; ?>
+                    </table>
+                </div>
+                <?php endif; ?>
+            </div>
         </div>
     </div>
 </div>

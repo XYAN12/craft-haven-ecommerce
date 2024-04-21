@@ -9,7 +9,7 @@ use Cake\ORM\Entity;
  * Product Entity
  *
  * @property int $id
- * @property string|null $name
+ * @property string $name
  * @property string|null $description
  * @property string $price
  * @property int|null $stock
@@ -17,7 +17,7 @@ use Cake\ORM\Entity;
  * @property string|null $image2
  * @property string|null $image3
  *
- * @property \App\Model\Entity\Cart[] $carts
+ * @property \App\Model\Entity\CartItem[] $cart_items
  * @property \App\Model\Entity\OrderItem[] $order_items
  */
 class Product extends Entity
@@ -39,7 +39,7 @@ class Product extends Entity
         'image1' => true,
         'image2' => true,
         'image3' => true,
-        'carts' => true,
+        'cart_items' => true,
         'order_items' => true,
     ];
 }
