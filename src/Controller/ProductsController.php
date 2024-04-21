@@ -1,0 +1,283 @@
+<?php
+declare(strict_types=1);
+
+namespace App\Controller;
+
+/**
+ * Products Controller
+ *
+ * @property \App\Model\Table\ProductsTable $Products
+ */
+class ProductsController extends AppController
+{
+    /**
+     * Index method
+     *
+     * @return \Cake\Http\Response|null|void Renders view
+     */
+   
+        public function index()
+    {
+        $query = $this->Products->find();
+        $products = $this->paginate($query);
+
+        $this->set(compact('products'));
+
+        $query = $this->Products->find();
+
+        // Handle keyword search
+        $keyword = $this->request->getQuery('keyword');
+        if ($keyword) {
+            $query->where(['name LIKE' => '%' . $keyword . '%']);
+        }
+
+        // Handle sorting
+        $sort = $this->request->getQuery('sort');
+        if ($sort === 'asc') {
+            $query->orderAsc('price');
+        } elseif ($sort === 'desc') {
+            $query->orderDesc('price');
+        }
+
+        $products = $this->paginate($query);
+
+        $this->set(compact('products'));
+    }
+
+
+
+    /**
+     * View method
+     *
+     * @param string|null $id Product id.
+     * @return \Cake\Http\Response|null|void Renders view
+     * @throws \Cake\Datasource\Exception\RecordNotFoundException When record not found.
+     */
+    public function view($id = null)
+    {
+        //$this->Authorization->skipAuthorization();
+
+        $product = $this->Products->get($id, contain: ['CartItems', 'OrderItems']);
+        $this->set(compact('product'));
+    }
+
+    
+    /**
+     * Add method
+     *
+     * @return \Cake\Http\Response|null|void Redirects on successful add, renders view otherwise.
+     */
+    public function add()
+    {        
+        if($_SESSION['Auth']->role!='admin'){
+            $this->Flash->error(__('Sorry, you do not have access.'));
+            return $this->redirect(['action' => 'index']);
+        }
+
+        $this->viewBuilder()->setLayout('admin_layout');
+
+        $product = $this->Products->newEmptyEntity();
+        if ($this->request->is('post')) {
+            $product = $this->Products->patchEntity($product, $this->request->getData());
+            $this->removeSpecificValidationErrors($product, ['image1', 'image2', 'image3']);
+
+
+            // Check if there are any validation errors
+        if ($product->getErrors()) {
+            // If errors exist, display them via Flash
+            foreach ($product->getErrors() as $field => $errors) {
+                foreach ($errors as $error) {
+                    $this->Flash->error(__($error));
+                }
+            }
+        }
+            if(!$product->getErrors){
+
+                // image 1
+                $image1 = $this->request->getData('image1');
+
+                $name1  = $image1->getClientFilename();
+
+                $targetPath1 = WWW_ROOT.'img'.DS.'product-img'.DS.$name1;
+
+                if($name1)
+                $image1->moveTo($targetPath1);
+
+                $product->image1 = $name1;
+
+
+                // image 2
+                $image2 = $this->request->getData('image2');
+
+                $name2  = $image2->getClientFilename();
+
+                $targetPath2 = WWW_ROOT.'img'.DS.'product-img'.DS.$name2;
+
+                if($name2)
+                $image2->moveTo($targetPath2);
+
+                $product->image2 = $name2;
+
+
+                // image 3
+                $image3 = $this->request->getData('image3');
+
+                $name3  = $image3->getClientFilename();
+
+                $targetPath3 = WWW_ROOT.'img'.DS.'product-img'.DS.$name3;
+
+                if($name3)
+                $image3->moveTo($targetPath3);
+
+                $product->image3 = $name3;
+
+
+
+
+
+
+            }
+
+            if ($this->Products->save($product)) {
+                $this->Flash->success(__('The product has been saved.'));
+
+                return $this->redirect(['action' => 'alldata']);
+            }
+        
+            else{
+                //If the user could not be saved, flash the validation errors
+               foreach ($product->getErrors() as $field => $errors) {
+               foreach ($errors as $error) {
+                   $this->Flash->error(__($error));
+               }
+             $this->Flash->error(__('The product could not be saved. Please, try again.'));
+           }
+           }
+           //$this->Flash->error(__('The user could not be saved. Please, try again.'));
+        }
+        $this->set(compact('product'));
+    }
+
+    private function removeSpecificValidationErrors($entity, $fields) {
+        foreach ($fields as $field) {
+            $entity->unset($field);
+        }
+    }
+
+
+    /**
+     * Edit method
+     *
+     * @param string|null $id Product id.
+     * @return \Cake\Http\Response|null|void Redirects on successful edit, renders view otherwise.
+     * @throws \Cake\Datasource\Exception\RecordNotFoundException When record not found.
+     */
+    public function edit($id = null)
+    {
+        if($_SESSION['Auth']->role!='admin'){
+            $this->Flash->error(__('Sorry, you do not have access.'));
+            return $this->redirect(['action' => 'index']);
+        }
+
+        $this->viewBuilder()->setLayout('admin_layout');
+
+        $product = $this->Products->get($id, contain: []);
+        if ($this->request->is(['patch', 'post', 'put'])) {
+            $product = $this->Products->patchEntity($product, $this->request->getData());
+            if ($this->Products->save($product)) {
+                $this->Flash->success(__('The product has been saved.'));
+
+                return $this->redirect(['action' => 'alldata']);
+            }
+            else{
+                 // If the user could not be saved, flash the validation errors
+                foreach ($product->getErrors() as $field => $errors) {
+                foreach ($errors as $error) {
+                    $this->Flash->error(__($error));
+                }
+            }
+            }
+            //$this->Flash->error(__('The user could not be saved. Please, try again.'));
+        }
+        $this->set(compact('product'));
+    }
+
+    /**
+     * Delete method
+     *
+     * @param string|null $id Product id.
+     * @return \Cake\Http\Response|null Redirects to index.
+     * @throws \Cake\Datasource\Exception\RecordNotFoundException When record not found.
+     */
+    public function delete($id = null)
+    {
+        if($_SESSION['Auth']->role!='admin'){
+            $this->Flash->error(__('Sorry, you do not have access.'));
+            return $this->redirect(['action' => 'index']);
+        }
+
+        $this->request->allowMethod(['post', 'delete']);
+        $product = $this->Products->get($id);
+        if ($this->Products->delete($product)) {
+            $this->Flash->success(__('The product has been deleted.'));
+        } else {
+            $this->Flash->error(__('The product could not be deleted. Please, try again.'));
+        }
+
+        return $this->redirect(['action' => 'alldata']);
+    }
+
+
+    public function alldata()
+    {
+        if($_SESSION['Auth']->role!='admin'){
+            $this->Flash->error(__('Sorry, you do not have access.'));
+            return $this->redirect(['action' => 'index']);
+        }
+        
+        // if($role !='admin'){
+        //     $this->Flash->error(__('Sorry, you have no access.'));
+        //     return $this->redirect(['controller' => 'Products', 'action' => 'index']);
+        // } 
+
+        //$this->Authorization->authorize($user);
+
+        $this->viewBuilder()->setLayout('admin_layout');
+
+
+        $query = $this->Products->find();
+        $products = $this->paginate($query);
+
+        $this->set(compact('products'));
+    }
+
+    public function aboutus(){
+        
+    }
+
+    public function home(){
+        $products = $this->Products->find()
+        ->limit(3);  // Fetches only the first three products
+
+        $this->set(compact('products'));  // Passes the products to the view
+
+    }
+<<<<<<< HEAD
+=======
+
+    public function productdetails($id = null)
+    {
+        $product = $this->Products->get($id);
+        $this->set(compact('product'));
+    }
+
+    public function beforeRender(\Cake\Event\EventInterface $event)
+    {
+        parent::beforeRender($event);
+
+        $user = $this->request->getSession()->read('Auth.User');
+        $this->set(compact('user'));
+    }
+
+>>>>>>> adcbf3f902210aab38c844f38f26e520bb612347
+}
