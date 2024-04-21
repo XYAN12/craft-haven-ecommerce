@@ -167,7 +167,6 @@ else {
 }
 ?>
 
-<<<<<<< HEAD
 </ul>
 
 <button class="navbar-toggler pe-0" type="button" data-bs-toggle="offcanvas" 
@@ -192,20 +191,6 @@ else {
             <?= $this->fetch('content') ?>
         </div>
     </main>
-=======
-            <li class="nav-item">
-                <?= $this->Html->link('Login', ['controller' => 'Customers', 'action' => 'login'], ['class' => 'nav-link']) ?>
-            </li>
-        </ul>
-        <?php
-        $user = $this->request->getSession()->read('Auth.User');
-        if ($user) {
-            echo '<span class="navbar-text">Welcome ' . h($user->customer_name) . '</span>';
-        }
-        ?>
-
-
->>>>>>> adcbf3f902210aab38c844f38f26e520bb612347
 
     </div>
 

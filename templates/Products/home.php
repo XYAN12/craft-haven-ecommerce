@@ -157,7 +157,6 @@
     </div>
 </section>
 
-<<<<<<< HEAD
 <section id="features-benefits" class="section" >
     <div class="container">
     <h2 class="text-center text-black">Our Commitment to You</h2>
@@ -200,12 +199,6 @@
 </section>
 
 <hr>
-=======
-<!-- Bootstrap core JS-->
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script>
-<!-- Core theme JS-->
-<script src="js/scripts.js"></script>
->>>>>>> adcbf3f902210aab38c844f38f26e520bb612347
 
 
 

@@ -43,12 +43,9 @@ class AppController extends Controller
 
         $this->loadComponent('Flash');
 
-<<<<<<< HEAD
         // Add this line to check authentication result and lock your site
         $this->loadComponent('Authentication.Authentication');
 
-=======
->>>>>>> adcbf3f902210aab38c844f38f26e520bb612347
 
         /*
          * Enable the following component for recommended CakePHP form protection settings.
@@ -58,7 +55,6 @@ class AppController extends Controller
 
         //$this->loadComponent('Authorization.Authorization');
     }
-<<<<<<< HEAD
 
     public function beforeFilter(\Cake\Event\EventInterface $event)
 {
@@ -69,6 +65,4 @@ class AppController extends Controller
 
     
 }
-=======
->>>>>>> adcbf3f902210aab38c844f38f26e520bb612347
 }

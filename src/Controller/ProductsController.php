@@ -262,22 +262,4 @@ class ProductsController extends AppController
         $this->set(compact('products'));  // Passes the products to the view
 
     }
-<<<<<<< HEAD
-=======
-
-    public function productdetails($id = null)
-    {
-        $product = $this->Products->get($id);
-        $this->set(compact('product'));
-    }
-
-    public function beforeRender(\Cake\Event\EventInterface $event)
-    {
-        parent::beforeRender($event);
-
-        $user = $this->request->getSession()->read('Auth.User');
-        $this->set(compact('user'));
-    }
-
->>>>>>> adcbf3f902210aab38c844f38f26e520bb612347
 }
