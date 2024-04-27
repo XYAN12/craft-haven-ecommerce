@@ -83,9 +83,17 @@
             <h3><?= h($product->name) ?></h3>
             <br><br>
             <p><strong>Price:</strong> <?= $this->Number->currency($product->price) ?></p>
-            <p><strong>Availability</strong> <?= $product->stock > 0 ? '<i class="fas fa-check" style="color: #63E6BE;"></i> In Stock' : '<i class="fas fa-times" style="color: #e23636;"></i> Out of Stock' ?></p>
+            <p><strong>Availability:</strong>
+                <?= $product->stock > 0 ? '<i class="fas fa-check" style="color: #63E6BE;"></i> In Stock' : '<i class="fas fa-times" style="color: #e23636;"></i> Out of Stock' ?>
+            </p>
+            <!-- Add to Cart button -->
+            <form action="<?= $this->Url->build(['controller' => 'Carts', 'action' => 'add']) ?>" method="post">
+                <input type="hidden" name="product_id" value="<?= $product->id ?>">
+                <button type="submit" class="btn btn-primary" <?= $product->stock > 0 ? '' : 'disabled' ?>>
+                    <i class="fas fa-cart-plus"></i> Add to Cart
+                </button>
+            </form>
         </div>
-    </div>
     <!-- Separate Row for Product Description -->
     <br>
 <div class="divider"></div> <!-- Light gray divider -->
@@ -120,7 +128,7 @@
                     </div>
                 </div>
             </div>
-            
+
             <!-- 30-Day Returns Card -->
             <div class="col-md-4">
                 <div class="card text-center">
@@ -131,7 +139,7 @@
                     </div>
                 </div>
             </div>
-            
+
             <!-- Additional Benefit Card -->
             <div class="col-md-4">
                 <div class="card text-center">
