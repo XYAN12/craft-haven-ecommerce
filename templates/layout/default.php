@@ -31,7 +31,13 @@ $cakeDescription = 'Craft Haven';
         <?= $cakeDescription ?>:
         <?= $this->fetch('title') ?>
     </title>
+
+    <!--
     <?= $this->Html->meta('icon') ?>
+-->
+
+<?= $this->Html->meta(['link' => '/img/icon/icon.jpg', 'type' => 'image/jpeg', 'rel' => 'icon']) ?>
+
 
     <?= $this->Html->css('navbar') ?>
     <?= $this->Html->css('sb-admin-2.css') ?>
@@ -70,7 +76,9 @@ $cakeDescription = 'Craft Haven';
     <!-- Navbar -->
     <nav class="navbar navbar-expand-lg">
         <div class="container">
-            <a class="navbar-brand me-auto" href="#">Craft Haven</a>
+        <?= $this->Html->image('icon/logo.jpg', ['alt' => 'Craft Haven Icon', 'class' => 'me-2', 'style' => 'height:60px;']) ?>
+
+            
             <div class="offcanvas offcanvas-end" tabindex="-1" id="offcanvasNavbar"
                  aria-labelledby="offcanvasNavbarLabel">
                 <div class="offcanvas-header">

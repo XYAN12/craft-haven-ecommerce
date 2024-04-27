@@ -19,7 +19,8 @@
     <title>
         Craft Haven Admin Panel
     </title>
-    <?= $this->Html->meta('icon') ?>
+    <?= $this->Html->meta(['link' => '/img/icon/icon.jpg', 'type' => 'image/jpeg', 'rel' => 'icon']) ?>
+
 
     <!-- Custom fonts for this template-->
     <?= $this->Html->css('/vendor/fontawesome-free/css/all.min.css') ?>
