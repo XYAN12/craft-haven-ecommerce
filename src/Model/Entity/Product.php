@@ -16,6 +16,7 @@ use Cake\ORM\Entity;
  * @property string|null $image1
  * @property string|null $image2
  * @property string|null $image3
+ * @property int|null $subcategory_id
  *
  * @property \App\Model\Entity\CartItem[] $cart_items
  * @property \App\Model\Entity\OrderItem[] $order_items
@@ -39,6 +40,7 @@ class Product extends Entity
         'image1' => true,
         'image2' => true,
         'image3' => true,
+        'subcategory_id' => true,
         'cart_items' => true,
         'order_items' => true,
     ];

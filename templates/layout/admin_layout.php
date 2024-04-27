@@ -52,8 +52,8 @@
 
             <!-- Sidebar - Brand -->
             <?= $this->Html->link(
-                '<div class="sidebar-brand-icon rotate-n-15">
-                    <i class="fas fa-laugh-wink"></i>
+                '<div class="sidebar-brand-icon">
+                <img src="' . $this->Url->image('icon/icon.jpg') . '" alt="Craft Haven Logo" style="width: 30px; height: 30px;">
                 </div>
                 <div class="sidebar-brand-text mx-3">Craft Haven</div>', // Replace this with your logo or brand mark if you have one
                 ['controller' => 'Products', 'action' => 'home'],
@@ -259,6 +259,7 @@
     <?= $this->Html->script('jquery.dataTables.min') ?>
     <?= $this->Html->script('dataTables.bootstrap4.min') ?>
     <?= $this->Html->script('datatables-demo') ?>
+
 
 
  

@@ -27,6 +27,7 @@ class ProductsFixture extends TestFixture
                 'image1' => 'Lorem ipsum dolor sit amet',
                 'image2' => 'Lorem ipsum dolor sit amet',
                 'image3' => 'Lorem ipsum dolor sit amet',
+                'subcategory_id' => 1,
             ],
         ];
         parent::init();

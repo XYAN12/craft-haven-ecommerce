@@ -148,8 +148,12 @@ class ProductsController extends AppController
             }
             //$this->Flash->error(__('The user could not be saved. Please, try again.'));
         }
-        $this->set(compact('product'));
+       // Fetch subcategories
+    $subcategories = $this->Products->Subcategories->find('list', ['limit' => 200]);
+    $this->set(compact('product', 'subcategories'));
     }
+
+
 
     private function removeSpecificValidationErrors($entity, $fields)
     {
@@ -192,7 +196,9 @@ class ProductsController extends AppController
             }
             //$this->Flash->error(__('The user could not be saved. Please, try again.'));
         }
-        $this->set(compact('product'));
+
+        $subcategories = $this->Products->Subcategories->find('list', ['limit' => 200]);
+        $this->set(compact('product', 'subcategories'));
     }
 
     /**
@@ -240,6 +246,12 @@ class ProductsController extends AppController
 
         $query = $this->Products->find();
         $products = $this->paginate($query);
+
+        $products = $this->Products->find('all', [
+            'contain' => ['Subcategories']
+        ]);
+     
+        
 
         $this->set(compact('products'));
     }

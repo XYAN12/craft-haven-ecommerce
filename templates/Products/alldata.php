@@ -21,6 +21,7 @@
                 <tr>
                     <th>ID<i class="fas fa-sort"></i></th>
                     <th>Name<i class="fas fa-sort"></i></th>
+                    <th>Category<i class="fas fa-sort"></i></th>
                     <th>Price<i class="fas fa-sort"></i></th>
                     <th>Stock Quantity<i class="fas fa-sort"></i></th>
                     <th>Image1</th>
@@ -34,6 +35,11 @@
                 <tr>
                     <td><?= $this->Number->format($product->id) ?></td>
                     <td><?= h($product->name) ?></td>
+          
+
+                    <td><?= $product->has('subcategory') ? h($product->subcategory->name) : 'No Subcategory' ?></td>
+
+
                     <td><?= h($product->price) ?></td>
                     <td><?= h($product->stock) ?></td>
                     <td>            

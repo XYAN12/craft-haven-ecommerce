@@ -44,11 +44,19 @@ class ProductsTable extends Table
         $this->setDisplayField('name');
         $this->setPrimaryKey('id');
 
+        $this->belongsTo('Subcategories', [
+            'foreignKey' => 'subcategory_id',
+        ]);
         $this->hasMany('CartItems', [
             'foreignKey' => 'product_id',
         ]);
         $this->hasMany('OrderItems', [
             'foreignKey' => 'product_id',
+        ]);
+
+        $this->belongsTo('Subcategories', [
+            'foreignKey' => 'subcategory_id',
+            'joinType' => 'INNER'  // or 'LEFT' if a product might not have a subcategory
         ]);
     }
 
@@ -73,19 +81,11 @@ class ProductsTable extends Table
         $validator
             ->decimal('price')
             ->requirePresence('price', 'create')
-            ->notEmptyString('price')
-            ->add('price', 'range', [
-                'rule' => ['range', 0, 1000],
-                'message' => 'Please enter a price between $0.00 and $1000.00'
-            ]);
+            ->notEmptyString('price');
 
         $validator
             ->integer('stock')
-            ->allowEmptyString('stock')
-            ->add('stock', 'range', [
-                'rule' => ['range', 0, 200],
-                'message' => 'Please make sure stock should be between 0 and 200'
-            ]);
+            ->allowEmptyString('stock');
 
         $validator
             ->scalar('image1')
@@ -103,14 +103,23 @@ class ProductsTable extends Table
             ->allowEmptyString('image3');
 
         $validator
-            ->scalar('description')
-            ->maxLength('description', 500, 'The description must not be greater than 200 characters.');
-
-        
-
+            ->integer('subcategory_id')
+            ->allowEmptyString('subcategory_id');
 
         return $validator;
     }
 
+    /**
+     * Returns a rules checker object that will be used for validating
+     * application integrity.
+     *
+     * @param \Cake\ORM\RulesChecker $rules The rules object to be modified.
+     * @return \Cake\ORM\RulesChecker
+     */
+    public function buildRules(RulesChecker $rules): RulesChecker
+    {
+        $rules->add($rules->existsIn(['subcategory_id'], 'Subcategories'), ['errorField' => 'subcategory_id']);
 
+        return $rules;
+    }
 }

@@ -24,6 +24,22 @@ class SubcategoriesController extends AppController
         $this->set(compact('subcategories'));
     }
 
+    public function findSubcategories($categoryId = null)
+    {
+        $this->autoRender = false; // We don't need a view for this
+        if ($categoryId) {
+            $subcategories = $this->Subcategories->find('list', [
+                'conditions' => ['category_id' => $categoryId]
+            ])->toArray();
+            // Debug output
+            Log::debug($subcategories);
+            echo json_encode($subcategories);
+        } else {
+            echo json_encode([]);
+        }
+    }
+    
+
     /**
      * View method
      *

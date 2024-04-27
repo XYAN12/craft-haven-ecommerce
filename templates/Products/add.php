@@ -24,7 +24,7 @@
                         'class' => 'form-control form-control-lg',
                         'required' => true
                     ]) ?>
-
+<br>
                     <!-- Product Description. -->
                     <?= $this->Form->control('description', [
                         'label' => ['class' => 'form-label', 'text' => 'Product Description'],
@@ -33,7 +33,7 @@
                         'required' => true
                     ]) ?>
 
-
+<br>
                     <!-- Product Price -->
                     <?= $this->Form->control('price', [
                         'label' => ['class' => 'form-label', 'text' => 'Price'],
@@ -42,7 +42,7 @@
                         'type' => 'number',
                         'step' => '0.01'  // Allows decimal values
                     ]) ?>
-
+<br>
                     <!-- Product Stock -->
                     <?= $this->Form->control('stock', [
                         'label' => ['class' => 'form-label', 'text' => 'Stock Quantity'],
@@ -50,10 +50,22 @@
                         'required' => true
                     ]) ?>
 
+<br>
+                    <!-- Product Subcategory -->
+                    <?= $this->Form->control('subcategory_id', [
+                        'options' => $subcategories,
+                        'empty' => 'Select a Subcategory', // or simply `true` for an empty option with no text
+                        'label' => ['class' => 'form-label', 'text' => 'Subcategory'],
+                        'class' => 'form-control form-control-lg',
+                        'required' => true
+                    ]) ?>
+<br>
                     <!-- Image Uploads -->
                     <?= $this->Form->control('image1', ['type' => 'file', 'class' => 'form-control', 'label' => 'Image 1']) ?>
+                    <br>
                     <!-- Image Uploads -->
                     <?= $this->Form->control('image2', ['type' => 'file', 'class' => 'form-control', 'label' => 'Image 2']) ?>
+                    <br>
                     <!-- Image Uploads -->
                     <?= $this->Form->control('image3', ['type' => 'file', 'class' => 'form-control', 'label' => 'Image 3']) ?>
 
@@ -67,5 +79,8 @@
             </div>
         </div>
     </div>
+
 </section>
+
+
 
