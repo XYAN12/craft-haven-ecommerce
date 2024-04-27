@@ -2,6 +2,7 @@
 declare(strict_types=1);
 
 namespace App\Controller;
+use Cake\ORM\TableRegistry;
 
 /**
  * Products Controller
@@ -16,32 +17,77 @@ class ProductsController extends AppController
      * @return \Cake\Http\Response|null|void Renders view
      */
 
-    public function index()
-    {
-        $query = $this->Products->find();
-        $products = $this->paginate($query);
-
-        $this->set(compact('products'));
-
-        $query = $this->Products->find();
-
-        // Handle keyword search
-        $keyword = $this->request->getQuery('keyword');
-        if ($keyword) {
+     public function index() {
+        // Get instance of the Products table
+        $productsTable = TableRegistry::getTableLocator()->get('Products');
+    
+        // Start with all products
+        $query = $productsTable->find();
+    
+        // Handle search keyword
+        if (!empty($this->request->getQuery('keyword'))) {
+            $keyword = $this->request->getQuery('keyword');
             $query->where(['name LIKE' => '%' . $keyword . '%']);
         }
-
-        // Handle sorting
-        $sort = $this->request->getQuery('sort');
-        if ($sort === 'asc') {
-            $query->orderAsc('price');
-        } elseif ($sort === 'desc') {
-            $query->orderDesc('price');
+    
+        // Handle category and subcategory filters
+        if (!empty($this->request->getData('categories'))) {
+            $categoryIds = $this->request->getData('categories');
+            $query->matching('Categories', function ($q) use ($categoryIds) {
+                return $q->where(['Categories.id IN' => $categoryIds]);
+            });
         }
-
-        $products = $this->paginate($query);
-
+    
+        if (!empty($this->request->getData('subcategories'))) {
+            $subcategoryIds = $this->request->getData('subcategories');
+            $query->matching('Subcategories', function ($q) use ($subcategoryIds) {
+                return $q->where(['Subcategories.id IN' => $subcategoryIds]);
+            });
+        }
+    
+        // Handle price range filter
+        $minPrice = $this->request->getData('minPrice');
+        $maxPrice = $this->request->getData('maxPrice');
+        if ($minPrice !== null && $maxPrice !== null) {
+            $query->where([
+                'price >=' => $minPrice,
+                'price <=' => $maxPrice
+            ]);
+        }
+    
+        // Handle sorting
+        $sort = $this->request->getData('sort');
+        if ($sort === 'asc') {
+            $query->order(['price' => 'ASC']);
+        } else if ($sort === 'desc') {
+            $query->order(['price' => 'DESC']);
+        }
+    
+        // Execute the query and pass results to the view
+        $products = $query->all();
         $this->set(compact('products'));
+    
+        // Get instances of Categories table for filtering options
+        $categoriesTable = TableRegistry::getTableLocator()->get('Categories');
+$categories = $categoriesTable->find('all')
+    ->contain(['Subcategories' => function ($q) {
+        return $q->select([
+            'Subcategories.category_id', // Include the category_id
+            'Subcategories.id',
+            'Subcategories.name',
+            'product_count' => $q->func()->count('Products.id')
+        ])
+        ->leftJoinWith('Products') // Make sure Subcategories has a hasMany or belongsToMany relation with Products
+        ->group(['Subcategories.category_id', 'Subcategories.id']); // Group by both category_id and subcategory_id
+    }]);
+
+        $this->set(compact('categories'));
+    
+        // Determine price range dynamically
+        $priceRange = $productsTable->find()
+            ->select(['min_price' => $query->func()->min('price'), 'max_price' => $query->func()->max('price')])
+            ->first();
+        $this->set('priceRange', $priceRange);
     }
 
 
@@ -248,8 +294,8 @@ class ProductsController extends AppController
         $products = $this->paginate($query);
 
         $products = $this->Products->find('all', [
-            'contain' => ['Subcategories']
-        ]);
+    'contain' => ['Subcategories']
+]);
      
         
 
