@@ -82,7 +82,12 @@
                                 <!-- View options button-->
                                 <a class="btn btn-outline-dark mt-3 view-options-btn" href="<?= $this->Url->build(['controller' => 'Products', 'action' => 'view', $product->id]) ?>">View product</a>
                                 <!-- Add to Cart button -->
-                                <a class="btn btn-outline-primary mt-2" href="<?= $this->Url->build(['controller' => 'Carts', 'action' => 'add', $product->id]) ?>">Add to Cart</a>
+                                <form action="<?= $this->Url->build(['controller' => 'Carts', 'action' => 'add']) ?>" method="post" class="mt-3">
+                                    <input type="hidden" name="product_id" value="<?= $product->id ?>">
+                                    <button type="submit" class="btn btn-outline-primary" <?= $product->stock > 0 ? '' : 'disabled' ?>>
+                                        <i class="fas fa-cart-plus"></i> Add to Cart
+                                    </button>
+                                </form>
 
                             </div>
                         </div>
