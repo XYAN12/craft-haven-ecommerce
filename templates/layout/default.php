@@ -46,17 +46,17 @@ $cakeDescription = 'Craft Haven';
 
     <?= $this->fetch('script') ?>
 
-   
 
-  
+
+
     <!--
     <?= $this->Html->css(['normalize.min', 'milligram.min', 'fonts', 'cake']) ?>
 
-    
+
 
     <?= $this->fetch('meta') ?>
     <?= $this->fetch('css') ?>
-    
+
     <link href="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/4.5.2/css/bootstrap.css" rel="stylesheet" />
     <link href="https://cdn.datatables.net/2.0.5/css/dataTables.bootstrap4.css" rel="stylesheet" />
 
@@ -67,122 +67,133 @@ $cakeDescription = 'Craft Haven';
 <body>
 
 <header>
-<!-- Navbar -->
-<nav class="navbar navbar-expand-lg">
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg">
         <div class="container">
             <a class="navbar-brand me-auto" href="#">Craft Haven</a>
             <div class="offcanvas offcanvas-end" tabindex="-1" id="offcanvasNavbar"
-                aria-labelledby="offcanvasNavbarLabel">
+                 aria-labelledby="offcanvasNavbarLabel">
                 <div class="offcanvas-header">
                     <h5 class="offcanvas-title" id="offcanvasNavbarLabel">Craft Haven</h5>
                     <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
                 </div>
                 <div class="offcanvas-body">
-                <ul class="navbar-nav justify-content-center flex-grow-1 pe-3">
-    <li class="nav-item">
-        <?= $this->Html->link(
-            'Home',
-            ['controller' => 'Products', 'action' => 'home', 'home'],
-            [
-                'class' => 'nav-link mx-lg-2' . ($this->request->getParam('controller') === 'Products' && $this->request->getParam('action') === 'home' ? ' active' : ''),
-                'aria-current' => ($this->request->getParam('controller') === 'Products' && $this->request->getParam('action') === 'index' ? 'page' : null)
-            ]
-        ) ?>
-    </li>
-    <li class="nav-item">
-        <?= $this->Html->link(
-            'All Products',
-            ['controller' => 'Products', 'action' => 'index', 'index'],
-            [
-                'class' => 'nav-link mx-lg-2' . ($this->request->getParam('controller') === 'Products' && $this->request->getParam('action') === 'index' ? ' active' : '')
-            ]
-        ) ?>
-    </li>
-    <li class="nav-item">
-        <?= $this->Html->link(
-            'About Us',
-            ['controller' => 'Products', 'action' => 'aboutus', 'about'],
-            [
-                'class' => 'nav-link mx-lg-2' . ($this->request->getParam('controller') === 'Products' && $this->request->getParam('action') === 'aboutus' ? ' active' : '')
-            ]
-        ) ?>
-    </li>
-</ul>
+                    <ul class="navbar-nav justify-content-center flex-grow-1 pe-3">
+                        <li class="nav-item">
+                            <?= $this->Html->link(
+                                'Home',
+                                ['controller' => 'Products', 'action' => 'home', 'home'],
+                                [
+                                    'class' => 'nav-link mx-lg-2' . ($this->request->getParam('controller') === 'Products' && $this->request->getParam('action') === 'home' ? ' active' : ''),
+                                    'aria-current' => ($this->request->getParam('controller') === 'Products' && $this->request->getParam('action') === 'index' ? 'page' : null)
+                                ]
+                            ) ?>
+                        </li>
+                        <li class="nav-item">
+                            <?= $this->Html->link(
+                                'All Products',
+                                ['controller' => 'Products', 'action' => 'index', 'index'],
+                                [
+                                    'class' => 'nav-link mx-lg-2' . ($this->request->getParam('controller') === 'Products' && $this->request->getParam('action') === 'index' ? ' active' : '')
+                                ]
+                            ) ?>
+                        </li>
+                        <li class="nav-item">
+                            <?= $this->Html->link(
+                                'About Us',
+                                ['controller' => 'Products', 'action' => 'aboutus', 'about'],
+                                [
+                                    'class' => 'nav-link mx-lg-2' . ($this->request->getParam('controller') === 'Products' && $this->request->getParam('action') === 'aboutus' ? ' active' : '')
+                                ]
+                            ) ?>
+                        </li>
+                        <li class="nav-item">
+                            <?= $this->Html->link(
+                                'Contact Us',
+                                ['controller' => 'Products', 'action' => 'aboutus', 'about'],
+                                [
+                                    'class' => 'nav-link mx-lg-2' . ($this->request->getParam('controller') === 'Products' && $this->request->getParam('action') === 'aboutus' ? ' active' : '')
+                                ]
+                            ) ?>
+                        </li>
 
+                        <!-- Cart button -->
+                        <li class="nav-item" style="margin-left: 50px;"> <!-- Adjust the margin-left as needed -->
+                            <button class="btn btn-outline-dark" type="submit">
+                                <i class="bi-cart-fill me-1"></i>
+                                <?= $this->Html->link('Cart', ['controller' => 'Carts', 'action' => 'index'], ['class' => 'text-decoration-none text-dark']) ?>
+                                <span class="badge bg-dark text-white ms-1 rounded-pill">0</span>
+                            </button>
+                        </li>
 
+                    </ul>
+
+                    <!-- Login button -->
+                    <ul class="navbar-nav me-auto">
+                        <li class="nav-item">
+                            <?php
+                            $identity = $this->request->getAttribute('identity');
+                            if ($identity && $identity->role != 'admin') {
+                                echo '<li class="nav-item dropdown">';
+                                echo $this->Html->link(
+                                    h($identity->first_name) . ' ' . h($identity->last_name) . ' <i class="bi bi-chevron-down"></i>', // HTML icon
+                                    '#',
+                                    [
+                                        'id' => 'dropdownMenuLink', // Adding an ID for the link
+                                        'class' => 'nav-link dropdown-toggle',
+                                        'data-bs-toggle' => 'dropdown',
+                                        'aria-expanded' => 'false',
+                                        'escape' => false  // Allow HTML inside link text
+                                    ]
+                                );
+                                echo '<ul class="dropdown-menu" aria-labelledby="dropdownMenuLink">'; // Connect the dropdown menu with the toggle link using aria-labelledby
+                                echo '<li>' . $this->Html->link('Update Profile', ['controller' => 'Users', 'action' => 'editprofile', $identity->id], ['class' => 'dropdown-item']) . '</li>';
+                                echo '<li>' . $this->Html->link('Logout', ['controller' => 'Users', 'action' => 'logout'], ['class' => 'dropdown-item']) . '</li>';
+                                echo '</ul>';
+                                echo '</li>';
+                            } else if ($identity && $identity->role == 'admin') {
+                                echo '<li class="nav-item dropdown">';
+                                echo $this->Html->link(
+                                    h($identity->first_name) . ' ' . h($identity->last_name) . ' <i class="bi bi-chevron-down"></i>', // HTML icon
+                                    '#',
+                                    [
+                                        'id' => 'dropdownMenuLink', // Adding an ID for the link
+                                        'class' => 'nav-link dropdown-toggle',
+                                        'data-bs-toggle' => 'dropdown',
+                                        'aria-expanded' => 'false',
+                                        'escape' => false  // Allow HTML inside link text
+                                    ]
+                                );
+                                echo '<ul class="dropdown-menu" aria-labelledby="dropdownMenuLink">'; // Connect the dropdown menu with the toggle link using aria-labelledby
+                                echo '<li>' . $this->Html->link('Admin Dashboard', ['controller' => 'Products', 'action' => 'alldata'], ['class' => 'dropdown-item']) . '</li>';
+                                echo '<li>' . $this->Html->link('Logout', ['controller' => 'Users', 'action' => 'logout'], ['class' => 'dropdown-item']) . '</li>';
+                                echo '</ul>';
+                                echo '</li>';
+                            } else {
+                                // Login button remains as is
+                                echo '<li class="nav-item">';
+                                echo $this->Html->link(
+                                    'Login',
+                                    ['controller' => 'Users', 'action' => 'login'],
+                                    ['class' => 'login-button']
+                                );
+                                echo '</li>';
+                            }
+                            ?>
+                        </li>
+                    </ul>
+
+                    <!-- Toggler button for offcanvas -->
+                    <button class="navbar-toggler pe-0" type="button" data-bs-toggle="offcanvas" data-bs-target="#offcanvasNavbar" aria-controls="offcanvasNavbar" aria-label="Toggle navigation">
+                        <span class="navbar-toggler-icon"></span>
+                    </button>
                 </div>
             </div>
-
-            
-            
-            <ul class="navbar-nav">
-            <?php
-$identity = $this->request->getAttribute('identity');
-if ($identity && $identity->role != 'admin') {
-    echo '<li class="nav-item dropdown">';
-echo $this->Html->link(
-    h($identity->first_name) . ' ' . h($identity->last_name) . ' <i class="bi bi-chevron-down"></i>', // HTML icon
-    '#',
-    [
-        'id' => 'dropdownMenuLink', // Adding an ID for the link
-        'class' => 'nav-link dropdown-toggle',
-        'data-bs-toggle' => 'dropdown',
-        'aria-expanded' => 'false',
-        'escape' => false  // Allow HTML inside link text
-    ]
-);
-echo '<ul class="dropdown-menu" aria-labelledby="dropdownMenuLink">'; // Connect the dropdown menu with the toggle link using aria-labelledby
-echo '<li>' . $this->Html->link('Update Profile', ['controller' => 'Users', 'action' => 'editprofile', $identity->id], ['class' => 'dropdown-item']) . '</li>';
-echo '<li>' . $this->Html->link('Logout', ['controller' => 'Users', 'action' => 'logout'], ['class' => 'dropdown-item']) . '</li>';
-echo '</ul>';
-echo '</li>';
-} else if($identity && $identity->role == 'admin'){
-    echo '<li class="nav-item dropdown">';
-    echo $this->Html->link(
-        h($identity->first_name) . ' ' . h($identity->last_name) . ' <i class="bi bi-chevron-down"></i>', // HTML icon
-        '#',
-        [
-            'id' => 'dropdownMenuLink', // Adding an ID for the link
-            'class' => 'nav-link dropdown-toggle',
-            'data-bs-toggle' => 'dropdown',
-            'aria-expanded' => 'false',
-            'escape' => false  // Allow HTML inside link text
-        ]
-    );
-    echo '<ul class="dropdown-menu" aria-labelledby="dropdownMenuLink">'; // Connect the dropdown menu with the toggle link using aria-labelledby
-    echo '<li>' . $this->Html->link('Admin Dashboard', ['controller' => 'Products', 'action' => 'alldata'], ['class' => 'dropdown-item']) . '</li>';
-    echo '<li>' . $this->Html->link('Logout', ['controller' => 'Users', 'action' => 'logout'], ['class' => 'dropdown-item']) . '</li>';
-    echo '</ul>';
-    echo '</li>';
-}
-else {
-    // Login button remains as is
-    echo '<li class="nav-item">';
-    echo $this->Html->link(
-        'Login',
-        ['controller' => 'Users', 'action' => 'login'],
-        ['class' => 'login-button']
-    );
-    echo '</li>';
-}
-?>
-
-</ul>
-
-<button class="navbar-toggler pe-0" type="button" data-bs-toggle="offcanvas" 
-    data-bs-target="#offcanvasNavbar" aria-controls="offcanvasNavbar" 
-    aria-label="Toggle navigation">
-    <span class="navbar-toggler-icon"></span>
-</button>
-
         </div>
     </nav>
     <!-- End Navbar -->
+</header>
 
-
-
-
-    </header>
 
 
     <main class="main">
@@ -194,7 +205,7 @@ else {
 
     </div>
 
-    
+
      <!-- Footer -->
 
      <!--
