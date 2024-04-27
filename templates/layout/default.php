@@ -78,7 +78,7 @@ $cakeDescription = 'Craft Haven';
         <div class="container">
         <?= $this->Html->image('icon/logo.jpg', ['alt' => 'Craft Haven Icon', 'class' => 'me-2', 'style' => 'height:60px;']) ?>
 
-            
+
             <div class="offcanvas offcanvas-end" tabindex="-1" id="offcanvasNavbar"
                  aria-labelledby="offcanvasNavbarLabel">
                 <div class="offcanvas-header">
@@ -118,7 +118,7 @@ $cakeDescription = 'Craft Haven';
                         <li class="nav-item">
                             <?= $this->Html->link(
                                 'Contact Us',
-                                ['controller' => 'Products', 'action' => 'aboutus', 'about'],
+                                ['controller' => 'Products', 'action' => 'contactus', 'contact'],
                                 [
                                     'class' => 'nav-link mx-lg-2' . ($this->request->getParam('controller') === 'Products' && $this->request->getParam('action') === 'aboutus' ? ' active' : '')
                                 ]
