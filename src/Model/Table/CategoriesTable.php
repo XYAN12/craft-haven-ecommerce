@@ -56,11 +56,18 @@ class CategoriesTable extends Table
      */
     public function validationDefault(Validator $validator): Validator
     {
+
         $validator
             ->scalar('name')
-            ->maxLength('name', 255)
+            ->maxLength('name', 30, 'The category name must not be greater than 20 characters.')  // Set maximum length to 20
             ->requirePresence('name', 'create')
-            ->notEmptyString('name');
+            ->notEmptyString('name', 'The category name cannot be empty.')
+            ->regex('name', '/\D/', 'The category name cannot contain only numbers.')  // Ensure the name is not numeric
+            ->add('name', 'unique', [
+                'rule' => 'validateUnique',
+                'provider' => 'table',
+                'message' => 'The category name already exists.'
+            ]);
 
         return $validator;
     }

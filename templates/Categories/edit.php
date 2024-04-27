@@ -4,29 +4,22 @@
  * @var \App\Model\Entity\Category $category
  */
 ?>
-<div class="row">
-    <aside class="column">
-        <div class="side-nav">
-            <h4 class="heading"><?= __('Actions') ?></h4>
-            <?= $this->Form->postLink(
-                __('Delete'),
-                ['action' => 'delete', $category->id],
-                ['confirm' => __('Are you sure you want to delete # {0}?', $category->id), 'class' => 'side-nav-item']
-            ) ?>
-            <?= $this->Html->link(__('List Categories'), ['action' => 'index'], ['class' => 'side-nav-item']) ?>
-        </div>
-    </aside>
-    <div class="column column-80">
-        <div class="categories form content">
-            <?= $this->Form->create($category) ?>
-            <fieldset>
-                <legend><?= __('Edit Category') ?></legend>
-                <?php
-                    echo $this->Form->control('name');
-                ?>
-            </fieldset>
-            <?= $this->Form->button(__('Submit')) ?>
-            <?= $this->Form->end() ?>
+
+
+<section class="vh-100">
+    <div class="container-fluid h-custom">
+        <div>
+            <div class="col-md-8 col-lg-6 col-xl-4 mx-auto">
+                <?= $this->Form->create($category) ?>
+                <fieldset>
+                    <legend><?= __('Update Category') ?></legend>
+                    <?= $this->Form->control('name', ['label' => 'Name', 'class' => 'form-control']) ?>
+                </fieldset>
+                <div class="text-center text-lg-start mt-4 pt-2">
+                    <?= $this->Form->button(__('Submit'), ['class' => 'btn btn-primary']) ?>
+                </div>
+                <?= $this->Form->end() ?>
+            </div>
         </div>
     </div>
-</div>
+</section>

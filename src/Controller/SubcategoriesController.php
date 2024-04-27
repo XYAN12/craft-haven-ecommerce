@@ -2,6 +2,7 @@
 declare(strict_types=1);
 
 namespace App\Controller;
+use Cake\ORM\TableRegistry;
 
 /**
  * Subcategories Controller
@@ -17,6 +18,14 @@ class SubcategoriesController extends AppController
      */
     public function index()
     {
+        if ($_SESSION['Auth']->role != 'admin') {
+            $this->Flash->error(__('Sorry, you do not have access.'));
+            return $this->redirect(['controller' => 'Products', 'action' => 'index']);
+        }
+
+        $this->viewBuilder()->setLayout('admin_layout');
+
+
         $query = $this->Subcategories->find()
             ->contain(['Categories']);
         $subcategories = $this->paginate($query);
@@ -49,6 +58,15 @@ class SubcategoriesController extends AppController
      */
     public function view($id = null)
     {
+        if ($_SESSION['Auth']->role != 'admin') {
+            $this->Flash->error(__('Sorry, you do not have access.'));
+            return $this->redirect(['controller' => 'Products', 'action' => 'index']);
+        }
+
+
+        $this->viewBuilder()->setLayout('admin_layout');
+
+
         $subcategory = $this->Subcategories->get($id, contain: ['Categories', 'Products']);
         $this->set(compact('subcategory'));
     }
@@ -60,6 +78,14 @@ class SubcategoriesController extends AppController
      */
     public function add()
     {
+        if ($_SESSION['Auth']->role != 'admin') {
+            $this->Flash->error(__('Sorry, you do not have access.'));
+            return $this->redirect(['controller' => 'Products', 'action' => 'index']);
+        }
+
+        $this->viewBuilder()->setLayout('admin_layout');
+
+
         $subcategory = $this->Subcategories->newEmptyEntity();
         if ($this->request->is('post')) {
             $subcategory = $this->Subcategories->patchEntity($subcategory, $this->request->getData());
@@ -67,8 +93,15 @@ class SubcategoriesController extends AppController
                 $this->Flash->success(__('The subcategory has been saved.'));
 
                 return $this->redirect(['action' => 'index']);
+            }else{
+                //If the user could not be saved, flash the validation errors
+            foreach ($subcategory->getErrors() as $field => $errors) {
+                foreach ($errors as $error) {
+                    $this->Flash->error(__($error));
+                }
             }
-            $this->Flash->error(__('The subcategory could not be saved. Please, try again.'));
+        }
+            //$this->Flash->error(__('The subcategory could not be saved. Please, try again.'));
         }
         $categories = $this->Subcategories->Categories->find('list', limit: 200)->all();
         $this->set(compact('subcategory', 'categories'));
@@ -83,6 +116,14 @@ class SubcategoriesController extends AppController
      */
     public function edit($id = null)
     {
+        if ($_SESSION['Auth']->role != 'admin') {
+            $this->Flash->error(__('Sorry, you do not have access.'));
+            return $this->redirect(['controller' => 'Products', 'action' => 'index']);
+        }
+
+        $this->viewBuilder()->setLayout('admin_layout');
+
+
         $subcategory = $this->Subcategories->get($id, contain: []);
         if ($this->request->is(['patch', 'post', 'put'])) {
             $subcategory = $this->Subcategories->patchEntity($subcategory, $this->request->getData());
@@ -90,8 +131,15 @@ class SubcategoriesController extends AppController
                 $this->Flash->success(__('The subcategory has been saved.'));
 
                 return $this->redirect(['action' => 'index']);
+            }else{
+                //If the user could not be saved, flash the validation errors
+            foreach ($subcategory->getErrors() as $field => $errors) {
+                foreach ($errors as $error) {
+                    $this->Flash->error(__($error));
+                }
             }
-            $this->Flash->error(__('The subcategory could not be saved. Please, try again.'));
+        }
+            //$this->Flash->error(__('The subcategory could not be saved. Please, try again.'));
         }
         $categories = $this->Subcategories->Categories->find('list', limit: 200)->all();
         $this->set(compact('subcategory', 'categories'));
@@ -106,8 +154,28 @@ class SubcategoriesController extends AppController
      */
     public function delete($id = null)
     {
+        if ($_SESSION['Auth']->role != 'admin') {
+            $this->Flash->error(__('Sorry, you do not have access.'));
+            return $this->redirect(['controller' => 'Products', 'action' => 'index']);
+        }
+
+        $this->viewBuilder()->setLayout('admin_layout');
+
+
         $this->request->allowMethod(['post', 'delete']);
         $subcategory = $this->Subcategories->get($id);
+
+        // Load the Products model using TableRegistry
+    $Products = TableRegistry::getTableLocator()->get('Products');
+
+    // Check if the subcategory has linked products
+    $productCount = $Products->find()->where(['subcategory_id' => $id])->count();
+    if ($productCount > 0) {
+        $this->Flash->error(__('Sorry, you can\'t delete this subcategory because it has linked products.'));
+        return $this->redirect(['action' => 'index']);
+    }
+
+
         if ($this->Subcategories->delete($subcategory)) {
             $this->Flash->success(__('The subcategory has been deleted.'));
         } else {

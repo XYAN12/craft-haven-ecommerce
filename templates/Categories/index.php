@@ -4,15 +4,22 @@
  * @var iterable<\App\Model\Entity\Category> $categories
  */
 ?>
-<div class="categories index content">
-    <?= $this->Html->link(__('New Category'), ['action' => 'add'], ['class' => 'button float-right']) ?>
-    <h3><?= __('Categories') ?></h3>
+
+<h2>All Categories</h2>
+
+<br><br>
+<div class="card shadow mb-4">
+    <div class="card-header py-3">
+        <h6 class="m-0 font-weight-bold text-primary">All Categories Table</h6>
+        
+    </div>
+<div class="card-body">
     <div class="table-responsive">
-        <table>
+        <table class="table table-bordered" id="dataTable" width="100%" cellspacing="0">
             <thead>
                 <tr>
-                    <th><?= $this->Paginator->sort('id') ?></th>
-                    <th><?= $this->Paginator->sort('name') ?></th>
+                    <th>ID<i class="fas fa-sort"></i></th>
+                    <th>Name<i class="fas fa-sort"></i></th>
                     <th class="actions"><?= __('Actions') ?></th>
                 </tr>
             </thead>
@@ -21,10 +28,18 @@
                 <tr>
                     <td><?= $this->Number->format($category->id) ?></td>
                     <td><?= h($category->name) ?></td>
+                    
                     <td class="actions">
-                        <?= $this->Html->link(__('View'), ['action' => 'view', $category->id]) ?>
-                        <?= $this->Html->link(__('Edit'), ['action' => 'edit', $category->id]) ?>
-                        <?= $this->Form->postLink(__('Delete'), ['action' => 'delete', $category->id], ['confirm' => __('Are you sure you want to delete # {0}?', $category->id)]) ?>
+                        <?= $this->Html->link(__('View Subcategories'), ['action' => 'view', $category->id], ['class' => 'btn btn-primary']) ?>
+                        <?= $this->Html->link(__('Edit'), ['action' => 'edit', $category->id], ['class' => 'btn btn-primary']) ?>
+                        <?= $this->Form->postLink(
+                        __('Delete'), 
+                        ['action' => 'delete',  $category->id], 
+                        [
+                            'confirm' => __('Are you sure you want to delete # {0}?', $category->id),
+                            'class' => 'btn btn-danger' // Adds Bootstrap button classes for styling
+                        ]
+                    ) ?>
                     </td>
                 </tr>
                 <?php endforeach; ?>

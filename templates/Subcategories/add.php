@@ -5,25 +5,38 @@
  * @var \Cake\Collection\CollectionInterface|string[] $categories
  */
 ?>
-<div class="row">
-    <aside class="column">
-        <div class="side-nav">
-            <h4 class="heading"><?= __('Actions') ?></h4>
-            <?= $this->Html->link(__('List Subcategories'), ['action' => 'index'], ['class' => 'side-nav-item']) ?>
-        </div>
-    </aside>
-    <div class="column column-80">
-        <div class="subcategories form content">
+
+
+<section class="vh-100">
+    <div class="container-fluid h-custom">
+        <div>
+            <div class="col-md-8 col-lg-6 col-xl-4 mx-auto">
             <?= $this->Form->create($subcategory) ?>
-            <fieldset>
-                <legend><?= __('Add Subcategory') ?></legend>
-                <?php
-                    echo $this->Form->control('category_id', ['options' => $categories]);
-                    echo $this->Form->control('name');
-                ?>
-            </fieldset>
-            <?= $this->Form->button(__('Submit')) ?>
-            <?= $this->Form->end() ?>
+                <fieldset>
+                    <legend><?= __('Update Subategory') ?></legend>
+                    
+
+                    <?= $this->Form->control('category_id', [
+                        'options' => $categories,
+                        'empty' => 'Select a Subcategory', // or simply `true` for an empty option with no text
+                        'label' => ['class' => 'form-label', 'text' => 'Subcategory'],
+                        'class' => 'form-control form-control-lg',
+                        'required' => true
+                    ]) ?>
+                    <br>
+                    
+                    <?= $this->Form->control('name', [
+                        'label' => ['class' => 'form-label', 'text' => 'Name'],
+                        'class' => 'form-control form-control-lg',
+                        'required' => true
+                    ]) ?>
+
+                </fieldset>
+                <div class="text-center text-lg-start mt-4 pt-2">
+                    <?= $this->Form->button(__('Submit'), ['class' => 'btn btn-primary']) ?>
+                </div>
+                <?= $this->Form->end() ?>
+            </div>
         </div>
     </div>
-</div>
+</section>

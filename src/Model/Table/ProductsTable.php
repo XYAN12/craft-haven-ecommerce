@@ -81,11 +81,19 @@ class ProductsTable extends Table
         $validator
             ->decimal('price')
             ->requirePresence('price', 'create')
-            ->notEmptyString('price');
+            ->notEmptyString('price')
+            ->add('price', 'range', [
+                'rule' => ['range', 0, 1000],
+                'message' => 'Please enter a price between $0.00 and $1000.00'
+            ]);
 
         $validator
             ->integer('stock')
-            ->allowEmptyString('stock');
+            ->allowEmptyString('stock')
+            ->add('stock', 'range', [
+                'rule' => ['range', 0, 200],
+                'message' => 'Please make sure stock should be between 0 and 200'
+            ]);
 
         $validator
             ->scalar('image1')
@@ -103,8 +111,14 @@ class ProductsTable extends Table
             ->allowEmptyString('image3');
 
         $validator
-            ->integer('subcategory_id')
-            ->allowEmptyString('subcategory_id');
+            ->scalar('description')
+            ->maxLength('description', 500, 'The description must not be greater than 200 characters.');
+
+        $validator
+            ->integer('subcategory_id', 'The subcategory_id must be an integer.')
+            ->requirePresence('subcategory_id', 'create', 'A subcategory is required.')
+            ->notEmptyString('subcategory_id', 'Please select a subcategory.');
+    
 
         return $validator;
     }

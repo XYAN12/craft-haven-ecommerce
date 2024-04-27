@@ -107,6 +107,57 @@
                 ) ?>
             </li>
 
+             <!-- Divider -->
+             <hr class="sidebar-divider d-none d-md-block">
+
+            <!-- Heading -->
+            <div class="sidebar-heading">
+            Manage Categories
+            </div>
+
+            <!-- Nav Item - view all categories -->
+            <li class="nav-item">
+                <?= $this->Html->link(
+                    $this->Html->tag('i', '', ['class' => 'fas fa-fw fa-table']) . ' ' .
+                    $this->Html->tag('span', 'View All Categories'),
+                    ['controller' => 'Categories', 'action' => 'index'],
+                    ['class' => 'nav-link', 'escape' => false]
+                ) ?>
+            </li>
+
+            <!-- Nav Item - add newcategories -->
+            <li class="nav-item">
+                <?= $this->Html->link(
+                    $this->Html->tag('i', '', ['class' => 'fas fa-pencil-alt']) . ' ' .
+                    $this->Html->tag('span', 'Add New Category'),
+                    ['controller' => 'Categories', 'action' => 'add'],
+                    ['class' => 'nav-link', 'escape' => false]
+                ) ?>
+            </li>
+
+            <!-- Nav Item - view all categories -->
+            <li class="nav-item">
+                <?= $this->Html->link(
+                    $this->Html->tag('i', '', ['class' => 'fas fa-fw fa-table']) . ' ' .
+                    $this->Html->tag('span', 'View All Subcategories'),
+                    ['controller' => 'Subcategories', 'action' => 'index'],
+                    ['class' => 'nav-link', 'escape' => false]
+                ) ?>
+            </li>
+
+            <!-- Nav Item - add new Subcategories -->
+            <li class="nav-item">
+                <?= $this->Html->link(
+                    $this->Html->tag('i', '', ['class' => 'fas fa-pencil-alt']) . ' ' .
+                    $this->Html->tag('span', 'Add New Subcategory'),
+                    ['controller' => 'Subcategories', 'action' => 'add'],
+                    ['class' => 'nav-link', 'escape' => false]
+                ) ?>
+            </li>
+
+
+           
+
             <!-- Divider -->
             <hr class="sidebar-divider d-none d-md-block">
             
@@ -117,7 +168,7 @@
             Manage Admins
             </div>
 
-            <!-- Nav Item - view all products -->
+            <!-- Nav Item - view all admin -->
             <li class="nav-item">
                 <?= $this->Html->link(
                     $this->Html->tag('i', '', ['class' => 'fas fa-users-cog']) . ' ' .
@@ -128,7 +179,7 @@
             </li>
 
             
-                <!-- Nav Item - view all products -->
+                <!-- Nav Item - add new admin -->
             <li class="nav-item">
                 <?= $this->Html->link(
                     $this->Html->tag('i', '', ['class' => 'fas fa-pencil-alt']) . ' ' .
@@ -137,6 +188,9 @@
                     ['class' => 'nav-link', 'escape' => false]
                 ) ?>
             </li>
+
+           
+
 
             <!-- Divider -->
             <hr class="sidebar-divider d-none d-md-block">

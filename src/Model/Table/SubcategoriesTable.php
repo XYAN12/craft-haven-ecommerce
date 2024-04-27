@@ -51,6 +51,8 @@ class SubcategoriesTable extends Table
         $this->hasMany('Products', [
             'foreignKey' => 'subcategory_id',
         ]);
+
+        
     }
 
     /**
@@ -67,9 +69,20 @@ class SubcategoriesTable extends Table
 
         $validator
             ->scalar('name')
-            ->maxLength('name', 255)
+            ->maxLength('name', 30, 'The subcategory name must not be greater than 20 characters.')  // Set maximum length to 20
             ->requirePresence('name', 'create')
-            ->notEmptyString('name');
+            ->notEmptyString('name', 'The subcategory name cannot be empty.')
+            ->regex('name', '/\D/', 'The subcategory name cannot contain only numbers.') // Ensure the name is not numeric
+            ->add('name', 'unique', [
+                'rule' => function ($value, $context) {
+                    $conditions = ['name' => $value];
+                    if (!empty($context['data']['id'])) {
+                        $conditions['id !='] = $context['data']['id'];
+                    }
+                    return $this->find()->where($conditions)->count() === 0;
+                },
+                'message' => 'This subcategory name already exists.',
+            ]);
 
         return $validator;
     }
@@ -84,6 +97,7 @@ class SubcategoriesTable extends Table
     public function buildRules(RulesChecker $rules): RulesChecker
     {
         $rules->add($rules->existsIn(['category_id'], 'Categories'), ['errorField' => 'category_id']);
+        
 
         return $rules;
     }
