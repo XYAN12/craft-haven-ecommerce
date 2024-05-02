@@ -187,7 +187,7 @@ hr {
            <!-- Sidebar for category filters -->
             <div class="col-md-3">
                 
-            <form action="/team051-app_fit3047/products/index/index">
+            <form action="/team051-app_fit3047/products/index">
                 <h3>Categories</h3>
                     <?php foreach ($categories as $category): ?>
                     

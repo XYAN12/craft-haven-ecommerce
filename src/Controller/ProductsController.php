@@ -84,7 +84,7 @@ $categories = $categoriesTable->find('all')
             'Subcategories.name',
             'product_count' => $q->func()->count('Products.id')
         ])
-        ->leftJoinWith('Products') // Make sure Subcategories has a hasMany or belongsToMany relation with Products
+        ->leftJoinWith('Products') 
         ->group(['Subcategories.category_id', 'Subcategories.id']); // Group by both category_id and subcategory_id
     }]);
 
@@ -92,8 +92,16 @@ $categories = $categoriesTable->find('all')
     
         // Determine price range dynamically
         $priceRange = $productsTable->find()
-            ->select(['min_price' => $query->func()->min('price'), 'max_price' => $query->func()->max('price')])
+            ->select(['min_price' => $query->func()->min('price'),
+                     'max_price' => $query->func()->max('price')])
             ->first();
+        
+            if ($priceRange) {
+                $priceRange->min_price -= 1;  
+                $priceRange->max_price += 1;  
+            }
+
+            
         $this->set('priceRange', $priceRange);
     }
 

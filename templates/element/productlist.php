@@ -16,7 +16,7 @@
         ]) ?>
         <div class="product-details">
             <h5 class="fw-bolder product-name"><?= h($product->name) ?></h5>
-            <button class="btn btn-outline-primary add-to-cart-btn">Add to Cart</button>
+            <button class="btn btn-outline-primary add-to-cart-btn" <?= $product->stock > 0 ? '' : 'disabled' ?>>Add to Cart</button>
             <span class="product-price align-price">$<?= $this->Number->format($product->price) ?></span>
         </div>
     </div>
