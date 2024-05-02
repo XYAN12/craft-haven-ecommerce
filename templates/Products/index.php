@@ -50,6 +50,24 @@ hr {
     transition: opacity 0.3s ease-in-out;
 }
 
+.product-card {
+    margin-bottom: 30px;
+    transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+    cursor: pointer;
+    position: relative; /* Ensures proper stacking context */
+    z-index: 0; /* Default stacking order */
+}
+
+.product-card:hover {
+    transform: scale(1.05); /* Enlarges the card by 5% */
+    z-index: 1; /* Ensures the card is above others */
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2); /* Enhance shadow to give depth */
+}
+
+.product-card:hover .add-to-cart-btn {
+    display: block; /* Show button on hover */
+}
+
 .product-details {
     height: 100%;
     display: flex;
