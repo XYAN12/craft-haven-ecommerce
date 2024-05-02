@@ -1,4 +1,15 @@
 <?= $this->Html->css('https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css', ['integrity' => 'sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH', 'crossorigin' => 'anonymous']) ?>
+<style>
+    .my-class {
+          /* Sets the width of the div to 80% of its parent's width */
+    margin: 0 auto;   /* Centers the div horizontally within its parent */
+    /* Optional: sets a maximum width to ensure the div does not become too wide on larger screens */
+    max-width: 1200px; /* Adjust this value based on your design preferences */
+}
+
+    </style>
+
+
 
 <?php
 /**
@@ -243,10 +254,10 @@ $cakeDescription = 'Craft Haven';
 
 
     <main class="main">
-        <div class="container">
+        <div class="my-class"> 
             <?= $this->Flash->render() ?>
             <?= $this->fetch('content') ?>
-        </div>
+        </div> 
     </main>
 
     </div>

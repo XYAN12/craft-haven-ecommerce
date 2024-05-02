@@ -7,38 +7,13 @@
     <title>Products</title>
     <link rel="stylesheet" href="/css/bootstrap.min.css"> <!-- Assuming you are using Bootstrap -->
     <style>
-        .product-card {
-            margin-bottom: 30px;
-        }
-        .product-image {
-            height: 200px;
-            object-fit: cover;
-        }
-        .product-details {
-            height: 100%;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            padding: 20px;
-        }
-        .product-name {
-            margin-bottom: 10px;
-        }
-        .product-price {
-            font-weight: bold;
-            font-size: 18px;
-            color: #333;
-        }
-        .view-options-btn {
-            width: 100%;
-        }
-        .category .form-check-label {
+           .category .form-check-label {
     font-weight: bold;
     font-size: 16px;  /* Adjust size as needed */
 }
 
 .subcategories {
-    margin-left: 20px;  /* Adjust indentation as needed */
+    margin-left: 40px;  /* Adjust indentation as needed */
 }
 
 .subcategories .form-check-label {
@@ -59,10 +34,112 @@ hr {
     font-weight: bold;
 }
 
+       .product-card {
+    margin-bottom: 30px;
+    transition: box-shadow 0.3s ease-in-out;
+    cursor: pointer;
+}
+
+.product-card:hover {
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+}
+
+.product-image {
+    height: 200px;
+    object-fit: cover;
+    transition: opacity 0.3s ease-in-out;
+}
+
+.product-details {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 20px;
+    position: relative;  /* Set the position context for absolute positioning of the button */
+    text-align: center;
+}
+
+.product-name, .product-price {
+    display: block;
+    margin: 0 auto;
+}
+
+.product-price {
+    font-weight: bold;
+    font-size: 18px;
+    color: #333;
+}
+
+.add-to-cart-btn {
+    position: absolute;
+    bottom: 20px;  /* Positioned at the bottom of the product-details */
+    left: 50%;
+    transform: translateX(-50%);  /* Center the button */
+    width: 90%;  /* Button width slightly less than container for padding */
+    display: none;  /* Hidden by default */
+    background-color: #edf6d2;
+    border: none;
+    color: black;
+    padding: 10px 20px;
+    text-align: center;
+    text-decoration: none;
+    font-size: 16px;
+    cursor: pointer;
+    border-radius: 5px;  /* Rounded corners */
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);  /* Subtle shadow for depth */
+    transition: background-color 0.3s ease;  /* Smooth transition for hover */
+}
+
+.product-card:hover .add-to-cart-btn {
+    display: block;  /* Show button on hover */
+}
+
+.align-price {
+    min-height: 40px; /* Ensuring prices align horizontally */
+}
+
+.product-image {
+    height: 200px;
+    object-fit: cover;
+    transition: opacity 0.3s ease-in-out;
+}
+
+.primary-image {
+    position: relative;
+}
+
+.hover-image {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    opacity: 0;  // Initially hidden
+}
+
+.product-card:hover .hover-image {
+    opacity: 1;  // Show on hover
+}
+
+.product-card:hover .primary-image {
+    opacity: 0;  // Hide on hover
+}
+
+.add-to-cart-btn:hover {
+    background-color: #367B37;  /* Darker green on hover for interactive feedback */
+}
+
+
 
 
 
     </style>
+
+
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
 </head>
 <body>
     <header class="py-3 bg-image-full" style="background-image: url('https://source.unsplash.com/wfh8dDlNFOk/1600x900')">
@@ -74,6 +151,7 @@ hr {
 
     <br><br>
      <!-- Search and Sort Options -->
+     
  <div class="row mb-4">
     <div class="col d-flex justify-content-end">
         <form action="" method="get" class="form-inline">
@@ -91,12 +169,12 @@ hr {
            <!-- Sidebar for category filters -->
             <div class="col-md-3">
                 
-            <form>
+            <form action="/team051-app_fit3047/products/index/index">
                 <h3>Categories</h3>
                     <?php foreach ($categories as $category): ?>
                     
                         <div class="form-check category">
-                            <input class="form-check-input" type="checkbox" name="categories[]" value="<?= $category->id ?>">
+                            
                             <label class="form-check-label">
                                 <?= h($category->name) ?>
                             </label>
@@ -136,7 +214,7 @@ hr {
 
             <!-- price slider -->
 
-            <label class="form-check-label">Select Price Range</label>
+            
             <div id="priceSlider" class="slider"></div>
             <p>Price range: <span id="minPriceDisplay"></span> - <span id="maxPriceDisplay"></span></p>
             <input type="hidden" id="minPrice" name="minPrice">
@@ -152,27 +230,8 @@ hr {
 
 
                 <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 row-cols-xl-4">
-                    <?php foreach ($products as $product): ?>
-                        <div class="col mb-4">
-                            <div class="card product-card h-100">
-                                <?= $this->Html->image('product-img/' . h($product->image1), [
-                                    'alt' => h($product->name),
-                                    'class' => 'card-img-top product-image',
-                                ]) ?>
-                                <div class="product-details text-center">
-                                    <h5 class="fw-bolder product-name"><?= h($product->name) ?></h5>
-                                    <span class="product-price">$<?= $this->Number->format($product->price) ?></span>
-                                    <a class="btn btn-outline-dark mt-3 view-options-btn" href="<?= $this->Url->build(['controller' => 'Products', 'action' => 'view', $product->id]) ?>">View product</a>
-                                    <form action="<?= $this->Url->build(['controller' => 'Carts', 'action' => 'add']) ?>" method="post" class="mt-3">
-                                        <input type="hidden" name="product_id" value="<?= $product->id ?>">
-                                        <button type="submit" class="btn btn-outline-primary" <?= $product->stock > 0 ? '' : 'disabled' ?>>
-                                            <i class="fas fa-cart-plus"></i> Add to Cart
-                                        </button>
-                                    </form>
-                                </div>
-                            </div>
-                        </div>
-                    <?php endforeach; ?>
+                   <!--  my content here ------------------>
+                   <?= $this->element('productlist', ['products' => $products]) ?>
                 </div>
             </div>
         </div>
@@ -212,7 +271,38 @@ hr {
             document.getElementById('minPrice').value = value;
         }
     });
+
+    document.querySelectorAll('.product-card').forEach(card => {
+    card.addEventListener('mouseenter', function() {
+        this.querySelector('.product-image:nth-child(2)').style.opacity = 1;
+    });
+    card.addEventListener('mouseleave', function() {
+        this.querySelector('.product-image:nth-child(2)').style.opacity = 0;
+    });
+});
+
 </script>
+
+
+<script>
+/*$(document).ready(function() {
+    $('form').on('submit', function(e) {
+        e.preventDefault();
+        $.ajax({
+            url: this.action,
+            type: this.method,
+            data: $(this).serialize(),
+            success: function(response) {
+                // Assuming response contains the HTML of updated products
+                $('.row-cols-1').html(response);
+            }
+        });
+    });
+});*/
+</script>
+
+
+
 
 
 

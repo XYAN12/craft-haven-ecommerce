@@ -19,7 +19,7 @@
         <table class="table table-bordered" id="dataTable" width="100%" cellspacing="0">
             <thead>
                 <tr>
-                    <th>ID<i class="fas fa-sort"></i></th>
+                    
                     <th>Name<i class="fas fa-sort"></i></th>
                     <th>Category<i class="fas fa-sort"></i></th>
                     <th>Price<i class="fas fa-sort"></i></th>
@@ -33,7 +33,7 @@
             <tbody>
                 <?php foreach ($products as $product): ?>
                 <tr>
-                    <td><?= $this->Number->format($product->id) ?></td>
+                    
                     <td><?= h($product->name) ?></td>
           
 
@@ -52,9 +52,9 @@
                     <?= $this->Html->image('product-img/' . h($product->image3), ['alt' => 'Product Image', 'width' => '100', 'height' => '100']) ?>
                     </td>
                     <td class="actions">
-                        <?= $this->Html->link(__('View on website'), ['action' => 'view', $product->id], ['class' => 'btn btn-primary']) ?>
-                        <?= $this->Html->link(__('Update'), ['action' => 'edit', $product->id], ['class' => 'btn btn-primary']) ?>
-                        <?= $this->Form->postLink(
+                        <?= $this->Html->link(__('View'), ['action' => 'view', $product->id], ['class' => 'btn btn-primary']) ?>
+                        <p></p><?= $this->Html->link(__('Update'), ['action' => 'edit', $product->id], ['class' => 'btn btn-primary']) ?>
+                        <p></p><?= $this->Form->postLink(
                         __('Delete'), 
                         ['action' => 'delete', $product->id], 
                         [

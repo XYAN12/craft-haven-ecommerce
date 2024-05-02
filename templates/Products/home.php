@@ -83,6 +83,7 @@
 <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css" rel="stylesheet">
 
 
+<div class="container">
 <!-- Wide Image Slider -->
 <div id="mainSlider" class="carousel slide" data-ride="carousel">
     <div class="carousel-inner">
@@ -197,6 +198,7 @@
         </div>
     </div>
 </section>
+</div
 
 <hr>
 

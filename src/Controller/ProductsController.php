@@ -2,7 +2,12 @@
 declare(strict_types=1);
 
 namespace App\Controller;
+
+use Cake\Controller\Controller;
+use Cake\ORM\Locator\LocatorAwareTrait;
+
 use Cake\ORM\TableRegistry;
+
 
 /**
  * Products Controller
@@ -16,8 +21,7 @@ class ProductsController extends AppController
      *
      * @return \Cake\Http\Response|null|void Renders view
      */
-
-     public function index() {
+    public function index() {
         // Get instance of the Products table
         $productsTable = TableRegistry::getTableLocator()->get('Products');
     
@@ -31,24 +35,26 @@ class ProductsController extends AppController
         }
     
         // Handle category and subcategory filters
-        if (!empty($this->request->getData('categories'))) {
-            $categoryIds = $this->request->getData('categories');
+
+
+        if (!empty($this->request->getQuery('categories'))) {
+            $categoryIds = $this->request->getQuery('categories');
             $query->matching('Categories', function ($q) use ($categoryIds) {
                 return $q->where(['Categories.id IN' => $categoryIds]);
             });
         }
     
-        if (!empty($this->request->getData('subcategories'))) {
-            $subcategoryIds = $this->request->getData('subcategories');
+        if (!empty($this->request->getQuery('subcategories'))) {
+            $subcategoryIds =$this->request->getQuery('subcategories');
             $query->matching('Subcategories', function ($q) use ($subcategoryIds) {
                 return $q->where(['Subcategories.id IN' => $subcategoryIds]);
             });
         }
     
         // Handle price range filter
-        $minPrice = $this->request->getData('minPrice');
-        $maxPrice = $this->request->getData('maxPrice');
-        if ($minPrice !== null && $maxPrice !== null) {
+        $minPrice =$this->request->getQuery('minPrice');
+        $maxPrice = $this->request->getQuery('maxPrice');
+        if ($minPrice ||  $maxPrice) {
             $query->where([
                 'price >=' => $minPrice,
                 'price <=' => $maxPrice
@@ -56,7 +62,7 @@ class ProductsController extends AppController
         }
     
         // Handle sorting
-        $sort = $this->request->getData('sort');
+        $sort = $this->request->getQuery('sort');
         if ($sort === 'asc') {
             $query->order(['price' => 'ASC']);
         } else if ($sort === 'desc') {
@@ -65,6 +71,7 @@ class ProductsController extends AppController
     
         // Execute the query and pass results to the view
         $products = $query->all();
+        //var_dump($products);
         $this->set(compact('products'));
     
         // Get instances of Categories table for filtering options
@@ -89,6 +96,8 @@ $categories = $categoriesTable->find('all')
             ->first();
         $this->set('priceRange', $priceRange);
     }
+
+     
 
 
     /**
