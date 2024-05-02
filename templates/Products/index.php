@@ -52,30 +52,36 @@ hr {
 
 .product-card {
     margin-bottom: 30px;
-    transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+    transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out, z-index 0.3s;
     cursor: pointer;
-    position: relative; /* Ensures proper stacking context */
+    position: relative; 
     z-index: 0; /* Default stacking order */
+    overflow: hidden;
 }
 
 .product-card:hover {
-    transform: scale(1.05); /* Enlarges the card by 5% */
-    z-index: 1; /* Ensures the card is above others */
-    box-shadow: 0 4px 8px rgba(0,0,0,0.2); /* Enhance shadow to give depth */
+    transform: scale(1.10); 
+    z-index: 1; 
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2); 
 }
 
 .product-card:hover .add-to-cart-btn {
-    display: block; /* Show button on hover */
+    display: block; 
 }
 
 .product-details {
     height: 100%;
     display: flex;
     flex-direction: column;
-    justify-content: space-between;
+    justify-content: space-between; 
     padding: 20px;
-    position: relative;  /* Set the position context for absolute positioning of the button */
-    text-align: center;
+}
+
+.product-image {
+    transition: opacity 0.3s ease-in-out, transform 0.3s ease-in-out;
+    height: 200px; 
+    width: 100%; 
+    object-fit: cover; 
 }
 
 .product-name, .product-price {
@@ -89,13 +95,15 @@ hr {
     color: #333;
 }
 
+
+
 .add-to-cart-btn {
     position: absolute;
-    bottom: 20px;  /* Positioned at the bottom of the product-details */
+    bottom: 20px;
     left: 50%;
-    transform: translateX(-50%);  /* Center the button */
-    width: 90%;  /* Button width slightly less than container for padding */
-    display: none;  /* Hidden by default */
+    transform: translateX(-50%);
+    width: 90%;
+    display: none;
     background-color: #edf6d2;
     border: none;
     color: black;
@@ -104,14 +112,12 @@ hr {
     text-decoration: none;
     font-size: 16px;
     cursor: pointer;
-    border-radius: 5px;  /* Rounded corners */
-    box-shadow: 0 2px 5px rgba(0,0,0,0.2);  /* Subtle shadow for depth */
-    transition: background-color 0.3s ease;  /* Smooth transition for hover */
+    border-radius: 5px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+    transition: background-color 0.3s ease;
 }
 
-.product-card:hover .add-to-cart-btn {
-    display: block;  /* Show button on hover */
-}
+
 
 .align-price {
     min-height: 40px; /* Ensuring prices align horizontally */
@@ -145,9 +151,24 @@ hr {
     opacity: 0;  // Hide on hover
 }
 
-.add-to-cart-btn:hover {
-    background-color: #367B37;  /* Darker green on hover for interactive feedback */
+
+
+/* Styling for disabled button */
+.add-to-cart-btn:disabled {
+    color: #fff !important;
+  background-color: #666C80 !important;
+  border: 1px solid rgba(0,0,0,0.2) !important;
 }
+
+.product-card:hover .add-to-cart-btn {
+    opacity: 1; 
+    
+}
+
+.add-to-cart-btn:hover {
+    background-color: #367B37;  
+}
+
 
 
 
