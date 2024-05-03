@@ -31,9 +31,25 @@ class CartsController extends AppController
      * @return \Cake\Http\Response|null|void Renders view
      * @throws \Cake\Datasource\Exception\RecordNotFoundException When record not found.
      */
-    public function view($id = null)
-    {
-        $cart = $this->Carts->get($id, contain: ['Users', 'CartItems']);
+    // public function view($id = null)
+    // {
+    //     $cart = $this->Carts->get($id, contain: ['Users', 'CartItems']);
+    //     $this->set(compact('cart'));
+    // }
+
+
+    /**
+     * load cart by user id
+     */
+    public function view($userId){
+        $data = $this->request->getData();
+
+        
+        $cart = $this->Carts->find()
+            ->where(['user_id' => $userId])
+            ->contain(['Users', 'CartItems'])
+            ->firstOrFail();
+
         $this->set(compact('cart'));
     }
 

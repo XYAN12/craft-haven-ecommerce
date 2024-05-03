@@ -176,7 +176,7 @@ $cakeDescription = 'Craft Haven';
                     <i class="fas fa-shopping-cart"></i>
                     <span class="badge bg-dark text-white ms-1 rounded-pill">0</span>
                 </button>',
-                ['controller' => 'Carts', 'action' => 'index'],
+                ['controller' => 'Carts', 'action' => 'view', $identity->id],
                 ['escape' => false, 'class' => 'btn-link'] // Add any additional classes you need for styling
                 );
                 echo '</li>';
@@ -215,19 +215,19 @@ $cakeDescription = 'Craft Haven';
                     );
                     echo '</li>';
 
-                    // cart button
-                    echo '<li class="nav-item" style="margin-left: 10px;">';
-                    echo $this->Html->link(
-                    '<button class="btn btn-outline-dark" type="button">
-                        <i class="fas fa-shopping-cart"></i>
-                        <span class="badge bg-dark text-white ms-1 rounded-pill">0</span>
-                    </button>',
-                    ['controller' => 'Carts', 'action' => 'index'],
-                    ['escape' => false, 'class' => 'btn-link'] // Add any additional classes you need for styling
-                    );
-                    echo '</li>';
-                    echo '</div>';
-                    echo '</ul>';
+                    // // cart button
+                    // echo '<li class="nav-item" style="margin-left: 10px;">';
+                    // echo $this->Html->link(
+                    // '<button class="btn btn-outline-dark" type="button">
+                    //     <i class="fas fa-shopping-cart"></i>
+                    //     <span class="badge bg-dark text-white ms-1 rounded-pill">0</span>
+                    // </button>',
+                    // ['controller' => 'Carts', 'action' => 'index'],
+                    // ['escape' => false, 'class' => 'btn-link'] // Add any additional classes you need for styling
+                    // );
+                    // echo '</li>';
+                    // echo '</div>';
+                    // echo '</ul>';
 
                 }
             ?>

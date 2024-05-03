@@ -61,7 +61,7 @@ class AppController extends Controller
     parent::beforeFilter($event);
     // for all controllers in our application, make index and view
     // actions public, skipping the authentication check
-    $this->Authentication->addUnauthenticatedActions(['index', 'view', 'aboutus', 'home', 'contactus']);
+    $this->Authentication->addUnauthenticatedActions(['index', 'view', 'aboutus', 'home', "contactus"]);
 
     
 }

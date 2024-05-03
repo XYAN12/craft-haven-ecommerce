@@ -3,6 +3,8 @@ declare(strict_types=1);
 
 namespace App\Controller;
 
+use Cake\ORM\TableRegistry;
+
 /**
  * Users Controller
  *
@@ -115,8 +117,17 @@ class UsersController extends AppController
                 if ($this->Users->save($user)) {
                      // Prepare a personalized greeting
                         $fullName = $user->first_name . ' ' . $user->last_name;
-                        $message = __('Hello {0}, thank you for joining us!', $fullName);
+                        $message = __('Hello {0}, thank you for joining us! Please Login here.', $fullName);
 
+
+                        // Create a cart for the new user when register
+                        $cartsTable = TableRegistry::getTableLocator()->get('Carts');
+                        $cart = $cartsTable->newEmptyEntity();
+                        $cart->user_id = $user->id; 
+                        if ($cartsTable->save($cart)) {
+                            // created new cart for the customer
+                        } 
+                    
 
                     $this->Flash->success(__($message));
 
@@ -272,6 +283,17 @@ class UsersController extends AppController
         
         }
         $this->set(compact('user'));
+    }
+
+
+    /**
+     * find user's cart by the user's id
+     */
+    public function loadcart($id = null){
+        $data = $this->request->getData();
+
+        $this->Flash->success(__('{0}', $id));
+        return $this->redirect(['controller' => 'Carts','action' => 'view']);
     }
 
     /**
