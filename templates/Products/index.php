@@ -166,8 +166,9 @@ hr {
 }
 
 .add-to-cart-btn:hover {
-    background-color: #367B37;  
+    background-color: #28a745;  
 }
+
 
 
 
@@ -283,7 +284,7 @@ hr {
     var maxPriceDisplay = document.getElementById('maxPriceDisplay');
 
     noUiSlider.create(slider, {
-        start: [<?= $priceRange->min_price ?? 0 ?>, <?= $priceRange->max_price ?? 1000 ?>],
+        start: [<?= $priceRange->min_price ?? 0 ?>, <?= $priceRange->max_price ?? 2000 ?>],
         connect: true,
         range: {
             'min': <?= $priceRange->min_price ?? 0 ?>,

@@ -41,6 +41,91 @@
     margin: 20px 0; /* Space above and below the divider */
 }
 
+.input-group {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  width: 50%;
+}
+
+.add-to-cart-btn:hover {
+    background-color: #28a745;  
+}
+
+.add-to-cart-btn:disabled {
+    color: #fff !important;
+  background-color: #666C80 !important;
+  border: 1px solid rgba(0,0,0,0.2) !important;
+}
+
+.add-to-cart-btn {
+    
+    width: 50%;
+    
+    background-color: #edf6d2;
+    border: none;
+    color: black;
+    padding: 10px 20px;
+    text-align: center;
+    text-decoration: none;
+    font-size: 16px;
+    cursor: pointer;
+    border-radius: 5px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+    transition: background-color 0.3s ease;
+}
+.add-to-cart-btn {
+    opacity: 1; 
+    
+}
+
+.input-group {
+    width: 30%; 
+    border-radius: 4px; 
+    overflow: hidden; 
+    border: 1px solid #ced4da;
+}
+
+
+.input-group .form-control {
+    border: none; 
+    box-shadow: none; 
+    text-align: center; 
+    font-size: 16px; 
+    height: 38px; 
+}
+
+
+.input-group .btn-outline-secondary {
+    background-color: #fff; 
+    border: none; 
+    color: #495057; 
+    padding: 0 15px; 
+    height: 38px; 
+}
+
+.input-group .btn-outline-secondary:hover,
+.input-group .btn-outline-secondary:focus {
+    color: #fff; 
+    background-color: #28a745;
+    outline: none; 
+    box-shadow: none; 
+}
+
+.input-group-prepend, .input-group-append {
+    border-radius: 0; 
+}
+
+.input-group-prepend {
+    margin-right: -1px; 
+}
+
+.input-group-append {
+    margin-left: -1px; 
+}
+
+
 
 </style>
 
@@ -86,14 +171,64 @@
             <p><strong>Availability:</strong>
                 <?= $product->stock > 0 ? '<i class="fas fa-check" style="color: #63E6BE;"></i> In Stock' : '<i class="fas fa-times" style="color: #e23636;"></i> Out of Stock' ?>
             </p>
-            <!-- Add to Cart button -->
-            <form action="<?= $this->Url->build(['controller' => 'Carts', 'action' => 'add']) ?>" method="post">
-                <input type="hidden" name="product_id" value="<?= $product->id ?>">
-                <button type="submit" class="btn btn-primary" <?= $product->stock > 0 ? '' : 'disabled' ?>>
-                    <i class="fas fa-cart-plus"></i> Add to Cart
-                </button>
-            </form>
+            <!-- select quantity -->
+            <br>
+            <p>Quantity</p>
+            <div class="input-group mb-3">
+                <div class="input-group-prepend">
+                    <button class="btn btn-outline-secondary" type="button" id="button-minus">-</button>
+                </div>
+                <input type="text" class="form-control text-center" value="1" id="quantity" name="quantity">
+                <div class="input-group-append">
+                    <button class="btn btn-outline-secondary" type="button" id="button-plus">+</button>
+                </div>
+            </div>
+
+            <!-- add to cart button -->
+            <?php
+            $identity = $this->request->getAttribute('identity');
+            if ($identity){
+                if ($product->stock > 0) {
+                    echo $this->Html->link(
+                        '<i class="fas fa-shopping-cart"></i>     Add to Cart',
+                        ['controller' => 'CartItems', 'action' => 'add', $identity->id, $product->id],
+                        ['class' => 'btn btn-outline-primary add-to-cart-btn', 'role' => 'button', 'escape' => false, 'id' => 'add-to-cart-link']
+                    );
+                } else {
+                    echo $this->Html->tag('button', '<i class="fas fa-shopping-cart"></i> Add to Cart', [
+                        'class' => 'btn btn-outline-primary add-to-cart-btn',
+                        'role' => 'button',
+                        'disabled' => 'disabled',
+                        'type' => 'button'
+                    ]);
+                }
+            }else{
+                // not login yet
+                // go to login page
+                if ($product->stock > 0) {
+                    echo $this->Html->link(
+                        '<i class="fas fa-shopping-cart"></i> Add to Cart',
+                        ['controller' => 'Users', 'action' => 'login'],
+                        ['class' => 'btn btn-outline-primary add-to-cart-btn', 'role' => 'button', 'escape' => false]
+                    );
+                } else {
+                    echo $this->Html->tag('button', '<i class="fas fa-shopping-cart"></i> Add to Cart', [
+                        'class' => 'btn btn-outline-primary add-to-cart-btn',
+                        'role' => 'button',
+                        'disabled' => 'disabled',
+                        'type' => 'button' 
+                    ]);
+                }
+            }
+            ?>
+
+<div class="payment-img">
+    <br>
+    <?= $this->Html->image('icon/payment.jpg', ['alt' => 'Payment Icon', 'class' => 'me-2', 'style' => 'max-width:100%; height:auto;']) ?>
+</div>
+
         </div>
+
     <!-- Separate Row for Product Description -->
     <br>
 <div class="divider"></div> <!-- Light gray divider -->
@@ -163,3 +298,34 @@
 <!-- Include Bootstrap and jQuery -->
 <?= $this->Html->script('https://code.jquery.com/jquery-3.3.1.slim.min.js') ?>
 <?= $this->Html->script('https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/js/bootstrap.bundle.min.js') ?>
+
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script>
+$(document).ready(function() {
+    var baseLink = $('#add-to-cart-link').attr('href'); // Store the original link without quantity
+
+    // Function to update the link with the current quantity
+    function updateLink() {
+        var quantity = $('#quantity').val(); // Get the current value of the quantity input
+        $('#add-to-cart-link').attr('href', baseLink + '/' + quantity); // Append the current quantity to the base URL
+    }
+
+    // Event listeners for the plus and minus buttons
+    $('#button-plus, #button-minus').click(function() {
+        var currentQuantity = parseInt($('#quantity').val()); // Get the current quantity as an integer
+        if ($(this).is('#button-plus')) {
+            $('#quantity').val(currentQuantity + 1); // Increment the quantity
+        } else {
+            if (currentQuantity > 1) {
+                $('#quantity').val(currentQuantity - 1); // Decrement the quantity if more than 1
+            }
+        }
+        updateLink(); // Update the link whenever the quantity changes
+    });
+
+    // Update the link initially on page load
+    updateLink();
+});
+</script>
+
+

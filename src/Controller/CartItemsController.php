@@ -2,6 +2,7 @@
 declare(strict_types=1);
 
 namespace App\Controller;
+use Cake\ORM\TableRegistry;
 
 /**
  * CartItems Controller
@@ -42,22 +43,82 @@ class CartItemsController extends AppController
      *
      * @return \Cake\Http\Response|null|void Redirects on successful add, renders view otherwise.
      */
-    public function add()
-    {
-        $cartItem = $this->CartItems->newEmptyEntity();
-        if ($this->request->is('post')) {
-            $cartItem = $this->CartItems->patchEntity($cartItem, $this->request->getData());
-            if ($this->CartItems->save($cartItem)) {
-                $this->Flash->success(__('The cart item has been saved.'));
+    public function add($userId = null, $productId = null, $quantity = null){
+        if ($_SESSION['Auth']->role == 'admin') {
+            $this->Flash->error(__('Sorry, you are logged in with an admin account, 
+            please use a customer account to make purchase.'));
 
-                return $this->redirect(['action' => 'index']);
-            }
-            $this->Flash->error(__('The cart item could not be saved. Please, try again.'));
+            return $this->redirect(['controller'=>'Products','action' => 'index']);
         }
-        $carts = $this->CartItems->Carts->find('list', limit: 200)->all();
-        $products = $this->CartItems->Products->find('list', limit: 200)->all();
-        $this->set(compact('cartItem', 'carts', 'products'));
+
+
+        $data = $this->request->getData();
+
+        // find cart id first
+        $cartsTable = TableRegistry::getTableLocator()->get('Carts');
+        $cart = $cartsTable->find()
+            ->where(['user_id' => $userId])
+            //->contain(['id'])
+            ->firstOrFail();
+
+
+        // use product id to find single price
+        $productsTable = TableRegistry::getTableLocator()->get('Products');
+        $product = $productsTable->find()
+            ->where(['id' => $productId])
+            //->contain(['price'])
+            ->firstOrFail();
+            
+        $singlePrice = $product->price;
+
+        // if the product already in cart, increase quanitty
+        $cartItem = $this->CartItems->find()
+            ->where(['cart_id' => $cart->id, 'product_id' => $productId])
+            ->first();
+
+        if ($cartItem) {
+            // update the quantity
+            $cartItem->quantity += $quantity;
+            $cartItem->price = $cartItem->quantity * $singlePrice;
+        } else {
+            // create new cart item
+            $cartItem = $this->CartItems->newEmptyEntity();
+            $cartItem = $this->CartItems->patchEntity($cartItem, [
+                'cart_id' => $cart->id,
+                'product_id' => $productId,
+                'quantity' => $quantity,
+                'price' => $quantity * $singlePrice
+            ]);
     }
+
+
+        // Save the cart item
+        if ($this->CartItems->save($cartItem)) {
+            $this->Flash->success(__('The product item has been added to the cart.'));
+            return;
+        } else {
+            $this->Flash->error(__('The product item could not be added. Please, try again.'));
+        }
+
+
+    }
+    // public function add()
+    // {
+    //     $cartItem = $this->CartItems->newEmptyEntity();
+    //     if ($this->request->is('post')) {
+    //         $cartItem = $this->CartItems->patchEntity($cartItem, $this->request->getData());
+    //         if ($this->CartItems->save($cartItem)) {
+    //             $this->Flash->success(__('The cart item has been saved.'));
+
+    //             return $this->redirect(['action' => 'index']);
+    //         }
+    //         $this->Flash->error(__('The cart item could not be saved. Please, try again.'));
+    //     }
+    //     $carts = $this->CartItems->Carts->find('list', limit: 200)->all();
+    //     $products = $this->CartItems->Products->find('list', limit: 200)->all();
+    //     $this->set(compact('cartItem', 'carts', 'products'));
+    // }
+
 
     /**
      * Edit method
