@@ -138,6 +138,11 @@
                 <p class="text-right">
                   <strong>$<?= h($cartItem->price) ?></strong>
                 </p>
+                <?php if ($cartItem->quantity > 1): ?>
+                    <p class="text-right"  style="font-size: 0.9em; color: gray;">
+                        $<?= h(number_format($cartItem->price / $cartItem->quantity, 2)) ?> Each
+                    </p>
+                <?php endif; ?>
                 <!-- Price -->
 
                 <!-- Quantity -->
