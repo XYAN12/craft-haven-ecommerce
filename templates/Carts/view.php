@@ -105,7 +105,13 @@
                 <!-- Image -->
                 <div class="bg-image hover-overlay hover-zoom ripple rounded" data-mdb-ripple-color="light">
                   
-                    <?= $this->Html->image('product-img/' . h($cartItem->product->image1), ['alt' => 'Product Image','class="w-100"']) ?>
+
+                    <?= $this->Html->link(
+                        $this->Html->image('product-img/' . h($cartItem->product->image1), ['alt' => 'Product Image', 'class' => 'w-100']),
+                        ['controller' => 'Products', 'action' => 'view', $cartItem->product->id],
+                        ['escape' => false] 
+                    ) ?>
+
                 </td>
                   <a href="#!">
                     <div class="mask" style="background-color: rgba(251, 251, 251, 0.2)"></div>
@@ -116,7 +122,11 @@
 
               <div class="col-lg-5 col-md-6 mb-4 mb-lg-0">
                 <!-- Data -->
-                <p><strong><?= h($cartItem->product->name) ?></strong></p>
+                <p><strong><?= $this->Html->link(
+                    h($cartItem->product->name),
+                    ['controller' => 'Products', 'action' => 'view', $cartItem->product->id],
+                    ['style' => 'color: black;'] 
+                ) ?></strong></p>
                 <p>Category: <?= h($cartItem->product->subcategory->category->name) ?>, <?= h($cartItem->product->subcategory->name) ?> </p>
                 <?= $this->Form->postLink(__('Remove'), ['controller' => 'CartItems', 'action' => 'delete', $cartItem->id]) ?>
                 
@@ -218,6 +228,7 @@
         
 <?= $this->Html->image('icon/payment.jpg', ['alt' => 'Payment Icon', 'class' => 'me-2', 'style' => 'max-width:100%; height:auto;']) ?>
 <br>
+<hr>
         <div class="content-asset">
 <div class="shipping-information">
 <div class="information-item d-flex">
@@ -227,18 +238,16 @@
 <p class="sub-text"><strong>Express</strong>: Free on orders over $200.</p>
 <p class="sub-text"><strong>Click &amp; Collect</strong>: Free on all orders. Ready for pickup within 2 hours when ordered before 1pm.</p>
 </div>
-
-
-
 </div>
+<hr>
 <div class="information-item d-flex">
 <div class="left-icon align-self-center"><span><i class="fas fa-exchange-alt"></i></span></div>
 <div>
 <div class="sub-heading">Free and Easy Returns</div>
 <p class="sub-text">If you are not satisfied with your purchase, you may return unused items in original condition within 30 days.</p>
 </div>
-
 </div>
+<hr>
 <div class="information-item d-flex">
 <div class="left-icon align-self-center"><span> <i class="fas fa-comment-dots"></i></span></div>
 <div>
@@ -250,8 +259,6 @@
 
 </div>
 </div>
-
-
 </div>
 </div>
 </div>
