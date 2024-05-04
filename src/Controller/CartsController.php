@@ -51,7 +51,22 @@ class CartsController extends AppController
             ->contain(['Users', 'CartItems.Products.Subcategories.Categories'])
             ->firstOrFail();
 
-        $this->set(compact('cart'));
+            $totalPrice = 0;
+            if (!empty($cart->cart_items)) {
+                foreach ($cart->cart_items as $item) {
+                    $totalPrice += $item->quantity * $item->product->price;
+                }
+            }
+        
+            $shippingFee = 12.00; 
+            if ($totalPrice < 200) {
+                $totalAmount = $totalPrice + $shippingFee;
+            } else {
+                $shippingFee = 0.00;
+                $totalAmount = $totalPrice;
+            }
+        
+            $this->set(compact('cart', 'totalPrice', 'totalAmount', 'shippingFee'));
     }
 
     /**

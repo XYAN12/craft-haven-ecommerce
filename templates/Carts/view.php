@@ -73,6 +73,15 @@
     height: 38px;  
 }
 
+.checkOut-btn {
+    background-color: #edf6d2;
+    border: none;
+    color: black;
+}
+
+.checkOut-btn:hover {
+    background-color: #28a745;  
+}
 
 
 
@@ -183,11 +192,11 @@
               <li
                 class="list-group-item d-flex justify-content-between align-items-center border-0 px-0 pb-0">
                 Subtotal
-                <span>$53.98</span>
+                <span>$<?= h(number_format($totalPrice, 2)) ?></span>
               </li>
               <li class="list-group-item d-flex justify-content-between align-items-center px-0">
                 Shipping
-                <span>$12.00</span>
+                <span>$<?= h(number_format($shippingFee, 2)) ?></span>
               </li>
               <li
                 class="list-group-item d-flex justify-content-between align-items-center border-0 px-0 mb-3">
@@ -197,11 +206,11 @@
                     <p class="mb-0">(including GST)</p>
                   </strong>
                 </div>
-                <span><strong>$53.98</strong></span>
+                <span><strong>$<?= h(number_format($totalAmount, 2)) ?></strong></span>
               </li>
             </ul>
 
-            <button type="button" data-mdb-button-init data-mdb-ripple-init class="btn btn-primary btn-lg btn-block">
+            <button type="button" data-mdb-button-init data-mdb-ripple-init class="btn btn-primary btn-lg btn-block checkOut-btn">
               Go to checkout
             </button>
           </div>
