@@ -17,6 +17,7 @@ declare(strict_types=1);
 namespace App\Controller;
 
 use Cake\Controller\Controller;
+use Cake\ORM\TableRegistry;
 
 /**
  * Application Controller
@@ -63,6 +64,24 @@ class AppController extends Controller
     // actions public, skipping the authentication check
     $this->Authentication->addUnauthenticatedActions(['index', 'view', 'aboutus', 'home', "contactus"]);
 
-    
+    if ($_SESSION['Auth']->role == 'customer') {
+        $userId = $_SESSION['Auth']->id;
+        $cartsTable = TableRegistry::getTableLocator()->get('Carts');
+        $cart = $cartsTable->find()
+            ->where(['user_id' => $userId])
+            ->contain(['CartItems'])
+            ->firstOrFail();
+
+        $totalQuantity = 0;
+        if ($cart) {
+            foreach ($cart->cart_items as $item) {
+                $totalQuantity += $item->quantity;
+            }
+        }
+
+        $this->set('totalQuantity', $totalQuantity);
+
+
+    }
 }
 }

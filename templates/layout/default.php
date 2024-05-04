@@ -174,7 +174,7 @@ $cakeDescription = 'Craft Haven';
                 echo $this->Html->link(
                 '<button class="btn btn-outline-dark" type="button">
                     <i class="fas fa-shopping-cart"></i>
-                    <span class="badge bg-dark text-white ms-1 rounded-pill">0</span>
+                    <span class="badge bg-dark text-white ms-1 rounded-pill">' . $totalQuantity . '</span>
                 </button>',
                 ['controller' => 'Carts', 'action' => 'view', $identity->id],
                 ['escape' => false, 'class' => 'btn-link'] // Add any additional classes you need for styling
@@ -330,6 +330,18 @@ document.addEventListener('DOMContentLoaded', function () {
     });
 });
 </script>
+
+<script>
+function updateCartQuantity() {
+    fetch('/path/to/cart_quantity_endpoint/' + userId)
+        .then(response => response.json())
+        .then(data => {
+            document.querySelector('.cart-quantity').textContent = data.totalQuantity;
+        });
+}
+
+</script>
+
 
 
 </body>

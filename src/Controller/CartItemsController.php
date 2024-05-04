@@ -68,7 +68,7 @@ class CartItemsController extends AppController
             ->where(['id' => $productId])
             //->contain(['price'])
             ->firstOrFail();
-            
+
         $singlePrice = $product->price;
 
         // if the product already in cart, increase quanitty
@@ -94,11 +94,13 @@ class CartItemsController extends AppController
 
         // Save the cart item
         if ($this->CartItems->save($cartItem)) {
-            $this->Flash->success(__('The product item has been added to the cart.'));
-            return;
+            //$this->Flash->success(__('The product item has been added to the cart.'));
+            
         } else {
-            $this->Flash->error(__('The product item could not be added. Please, try again.'));
+            //$this->Flash->error(__('The product item could not be added. Please, try again.'));
         }
+
+        return $this->redirect($this->referer());
 
 
     }
