@@ -2,6 +2,7 @@
 declare(strict_types=1);
 
 namespace App\Controller;
+use Cake\ORM\TableRegistry;
 
 /**
  * Carts Controller
@@ -47,7 +48,7 @@ class CartsController extends AppController
         
         $cart = $this->Carts->find()
             ->where(['user_id' => $userId])
-            ->contain(['Users', 'CartItems.Products'])
+            ->contain(['Users', 'CartItems.Products.Subcategories.Categories'])
             ->firstOrFail();
 
         $this->set(compact('cart'));

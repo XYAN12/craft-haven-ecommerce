@@ -166,4 +166,67 @@ class CartItemsController extends AppController
         return $this->redirect($this->referer());
 
     }
+
+
+    public function addQuantity($id = null, $userId = null) {
+        $data = $this->request->getData();
+
+        $cartItem = $this->CartItems->get($id);   
+        
+        
+        // use product id to find single price
+        $productsTable = TableRegistry::getTableLocator()->get('Products');
+        $product = $productsTable->find()
+            ->where(['id' => $cartItem->product_id])
+            //->contain(['price'])
+            ->firstOrFail();
+
+        $singlePrice = $product->price;
+
+        
+            // update the quantity
+            $cartItem->quantity += 1;
+            $cartItem->price = $cartItem->quantity * $singlePrice;
+
+            if ($this->CartItems->save($cartItem)) {
+                // Success, redirect or handle accordingly
+                return $this->redirect(['controller'=> 'Carts', 'action' => 'view', $userId]);
+            } else {
+                // Failed to save, handle error
+                $this->Flash->error(__('Failed to update the cart item. Please try again.'));
+                return $this->redirect($this->referer());
+            }
+    }
+    
+
+    public function minusQuantity($id = null, $userId = null) {
+        $data = $this->request->getData();
+
+        $cartItem = $this->CartItems->get($id);   
+        
+        
+        // use product id to find single price
+        $productsTable = TableRegistry::getTableLocator()->get('Products');
+        $product = $productsTable->find()
+            ->where(['id' => $cartItem->product_id])
+            //->contain(['price'])
+            ->firstOrFail();
+
+        $singlePrice = $product->price;
+
+        
+            // update the quantity
+            $cartItem->quantity -= 1;
+            $cartItem->price = $cartItem->quantity * $singlePrice;
+
+            if ($this->CartItems->save($cartItem)) {
+                // Success, redirect or handle accordingly
+                return $this->redirect(['controller'=> 'Carts', 'action' => 'view', $userId]);
+            } else {
+                // Failed to save, handle error
+                $this->Flash->error(__('Failed to update the cart item. Please try again.'));
+                return $this->redirect($this->referer());
+            }
+    }
+    
 }
