@@ -94,14 +94,16 @@ class UsersTable extends Table
             ->notEmptyString('password');
 
         $validator
-            ->scalar('address')
-            ->maxLength('address', 50, 'Address cannot be more than 50 characters.')
-            ->allowEmptyString('address');
-
-        $validator
             ->scalar('phone')
             ->maxLength('phone', 50)
+            ->regex('phone', '/^(\+61)?(0?4)?(\d{8,10})$/', 'Please enter a valid phone number.')
             ->allowEmptyString('phone');
+    
+        $validator
+            ->scalar('address')
+            ->maxLength('address', 255, 'Address cannot be more than 255 characters.')
+            ->regex('address', '/[a-zA-Z]/', 'Please enter a valid address.')
+            ->allowEmptyString('address');
 
         $validator
             ->scalar('role')
