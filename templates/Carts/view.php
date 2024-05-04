@@ -4,60 +4,79 @@
  * @var \App\Model\Entity\Cart $cart
  */
 ?>
-<div class="row">
-    <aside class="column">
-        <div class="side-nav">
-            <h4 class="heading"><?= __('Actions') ?></h4>
-            <?= $this->Html->link(__('Edit Cart'), ['action' => 'edit', $cart->id], ['class' => 'side-nav-item']) ?>
-            <?= $this->Form->postLink(__('Delete Cart'), ['action' => 'delete', $cart->id], ['confirm' => __('Are you sure you want to delete # {0}?', $cart->id), 'class' => 'side-nav-item']) ?>
-            <?= $this->Html->link(__('List Carts'), ['action' => 'index'], ['class' => 'side-nav-item']) ?>
-            <?= $this->Html->link(__('New Cart'), ['action' => 'add'], ['class' => 'side-nav-item']) ?>
-        </div>
-    </aside>
-    <div class="column column-80">
-        <div class="carts view content">
-            <h3><?= h($cart->id) ?></h3>
+
+        <h4><?= __('My Cart') ?></h4>
+        <?php if (!empty($cart->cart_items)) : ?>
+        <div class="table-responsive">
             <table>
                 <tr>
-                    <th><?= __('User') ?></th>
-                    <td><?= $cart->hasValue('user') ? $this->Html->link($cart->user->first_name, ['controller' => 'Users', 'action' => 'view', $cart->user->id]) : '' ?></td>
+                    <th>product image</th>
+                    <th><?= __('Product Name') ?></th>
+                    
+                    <th><?= __('Quantity') ?></th>
+                    <th><?= __('Price') ?></th>
+                    <th class="actions"><?= __('Actions') ?></th>
                 </tr>
+                <?php foreach ($cart->cart_items as $cartItem) : ?>
                 <tr>
-                    <th><?= __('Id') ?></th>
-                    <td><?= $this->Number->format($cart->id) ?></td>
-                </tr>
-            </table>
-            <div class="related">
-                <h4><?= __('Related Cart Items') ?></h4>
-                <?php if (!empty($cart->cart_items)) : ?>
-                <div class="table-responsive">
-                    <table>
-                        <tr>
-                            <th><?= __('Id') ?></th>
-                            <th><?= __('Cart Id') ?></th>
-                            <th><?= __('Product Id') ?></th>
-                            <th><?= __('Quantity') ?></th>
-                            <th><?= __('Price') ?></th>
-                            <th class="actions"><?= __('Actions') ?></th>
-                        </tr>
-                        <?php foreach ($cart->cart_items as $cartItem) : ?>
-                        <tr>
-                            <td><?= h($cartItem->id) ?></td>
-                            <td><?= h($cartItem->cart_id) ?></td>
-                            <td><?= h($cartItem->product_id) ?></td>
-                            <td><?= h($cartItem->quantity) ?></td>
-                            <td><?= h($cartItem->price) ?></td>
-                            <td class="actions">
-                                <?= $this->Html->link(__('View'), ['controller' => 'CartItems', 'action' => 'view', $cartItem->id]) ?>
-                                <?= $this->Html->link(__('Edit'), ['controller' => 'CartItems', 'action' => 'edit', $cartItem->id]) ?>
-                                <?= $this->Form->postLink(__('Delete'), ['controller' => 'CartItems', 'action' => 'delete', $cartItem->id], ['confirm' => __('Are you sure you want to delete # {0}?', $cartItem->id)]) ?>
-                            </td>
-                        </tr>
-                        <?php endforeach; ?>
-                    </table>
+                    <td>                       
+                         <?= $this->Html->image('product-img/' . h($cartItem->product->image1), ['alt' => 'Product Image','width' => '100', 'height' => '100']) ?>
+                </td>
+
+                    <std><?= h($cartItem->product->name) ?></td> 
+
+                    <td>
+                    <div class="input-group-prepend">
+                    <button class="btn btn-outline-secondary" type="button" id="button-minus">-</button>
                 </div>
-                <?php endif; ?>
-            </div>
+                <input type="text" class="form-control text-center" value=<?= h($cartItem->quantity) ?> id="quantity" name="quantity">
+                <div class="input-group-append">
+                    <button class="btn btn-outline-secondary" type="button" id="button-plus">+</button>
+                </div>
+
+
+                </td>
+
+
+                    
+                    <td><?= h($cartItem->price) ?></td>
+                    <td class="actions">
+                        
+                        <?= $this->Form->postLink(__('Remove'), ['controller' => 'CartItems', 'action' => 'delete', $cartItem->id]) ?>
+                    </td>
+                </tr>
+                <?php endforeach; ?>
+            </table>
         </div>
-    </div>
-</div>
+        <?php endif; ?>
+
+
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script>
+$(document).ready(function() {
+    var baseLink = $('#add-to-cart-link').attr('href'); // Store the original link without quantity
+
+    // Function to update the link with the current quantity
+    function updateLink() {
+        var quantity = $('#quantity').val(); // Get the current value of the quantity input
+        $('#add-to-cart-link').attr('href', baseLink + '/' + quantity); // Append the current quantity to the base URL
+    }
+
+    // Event listeners for the plus and minus buttons
+    $('#button-plus, #button-minus').click(function() {
+        var currentQuantity = parseInt($('#quantity').val()); // Get the current quantity as an integer
+        if ($(this).is('#button-plus')) {
+            $('#quantity').val(currentQuantity + 1); // Increment the quantity
+        } else {
+            if (currentQuantity > 1) {
+                $('#quantity').val(currentQuantity - 1); // Decrement the quantity if more than 1
+            }
+        }
+        updateLink(); // Update the link whenever the quantity changes
+    });
+
+    // Update the link initially on page load
+    updateLink();
+});
+</script>
+

@@ -47,7 +47,7 @@ class CartsController extends AppController
         
         $cart = $this->Carts->find()
             ->where(['user_id' => $userId])
-            ->contain(['Users', 'CartItems'])
+            ->contain(['Users', 'CartItems.Products'])
             ->firstOrFail();
 
         $this->set(compact('cart'));

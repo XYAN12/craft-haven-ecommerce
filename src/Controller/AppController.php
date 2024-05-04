@@ -64,8 +64,9 @@ class AppController extends Controller
     // actions public, skipping the authentication check
     $this->Authentication->addUnauthenticatedActions(['index', 'view', 'aboutus', 'home', "contactus"]);
 
-    if ($_SESSION['Auth']->role == 'customer') {
-        $userId = $_SESSION['Auth']->id;
+    if ($this->request->getSession()->read('Auth.role') === 'customer') {
+        $userId = $this->request->getSession()->read('Auth.id');
+
         $cartsTable = TableRegistry::getTableLocator()->get('Carts');
         $cart = $cartsTable->find()
             ->where(['user_id' => $userId])
@@ -80,8 +81,6 @@ class AppController extends Controller
         }
 
         $this->set('totalQuantity', $totalQuantity);
-
-
     }
 }
 }

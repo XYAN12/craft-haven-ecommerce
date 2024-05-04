@@ -158,11 +158,12 @@ class CartItemsController extends AppController
         $this->request->allowMethod(['post', 'delete']);
         $cartItem = $this->CartItems->get($id);
         if ($this->CartItems->delete($cartItem)) {
-            $this->Flash->success(__('The cart item has been deleted.'));
+            //$this->Flash->success(__('The cart item has been deleted.'));
         } else {
             $this->Flash->error(__('The cart item could not be deleted. Please, try again.'));
         }
 
-        return $this->redirect(['action' => 'index']);
+        return $this->redirect($this->referer());
+
     }
 }
