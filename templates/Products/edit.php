@@ -10,7 +10,7 @@
         <div>
             
             <div class="col-md-8 col-lg-6 col-xl-4 mx-auto">
-                <?= $this->Form->create($product, ['class' => 'form']) ?>
+                <?= $this->Form->create($product, ['class' => 'form', 'type' => 'file']) ?>
                 <fieldset>
                     <legend><?= __('Update Product') ?></legend>
                     <?= $this->Form->control('name', ['class' => 'form-control']) ?>
@@ -25,6 +25,7 @@
                         'class' => 'form-control form-control-lg',
                         'required' => true
                     ]) ?>
+
                 </fieldset>
                 <div class="text-center text-lg-start mt-4 pt-2">
                     <?= $this->Form->button(__('Submit'), ['class' => 'btn btn-primary']) ?>

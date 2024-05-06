@@ -139,8 +139,20 @@ $categories = $categoriesTable->find('all')
         $this->viewBuilder()->setLayout('admin_layout');
 
         $product = $this->Products->newEmptyEntity();
+
         if ($this->request->is('post')) {
-            $product = $this->Products->patchEntity($product, $this->request->getData());
+
+            $product = $this->Products->patchEntity($product, [
+
+                'name'=>$this->request->getData('name'),
+                'description'=>$this->request->getData('description'),
+                'price'=>$this->request->getData('price'),
+                'stock'=>$this->request->getData('stock'),
+                'subcategory_id'=>$this->request->getData('subcategory_id'),
+
+
+            ]);
+
             $this->removeSpecificValidationErrors($product, ['image1', 'image2', 'image3']);
 
 
@@ -153,10 +165,12 @@ $categories = $categoriesTable->find('all')
                     }
                 }
             }
+
             if (!$product->getErrors) {
 
                 // image 1
                 $image1 = $this->request->getData('image1');
+
 
                 $name1 = $image1->getClientFilename();
 
