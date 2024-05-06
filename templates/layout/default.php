@@ -71,11 +71,11 @@ $cakeDescription = 'Craft Haven';
     <!--
     <?= $this->Html->css(['normalize.min', 'milligram.min', 'fonts', 'cake']) ?>
 
-    
+
 
     <?= $this->fetch('meta') ?>
     <?= $this->fetch('css') ?>
-    
+
     <link href="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/4.5.2/css/bootstrap.css" rel="stylesheet" />
     <link href="https://cdn.datatables.net/2.0.5/css/dataTables.bootstrap4.css" rel="stylesheet" />
 
@@ -132,7 +132,7 @@ $cakeDescription = 'Craft Haven';
                             <li class="nav-item">
                                 <?= $this->Html->link(
             'Contact Us',
-            ['controller' => 'Products', 'action' => 'contactus', 'about'],
+            ['controller' => 'Contactus', 'action' => 'index', 'index'],
             [
                 'class' => 'nav-link mx-lg-2' . ($this->request->getParam('controller') === 'Products' && $this->request->getParam('action') === 'contactus' ? ' active' : '')
             ]
@@ -204,7 +204,7 @@ $cakeDescription = 'Craft Haven';
                     echo '<li>' . $this->Html->link('Logout', ['controller' => 'Users', 'action' => 'logout'], ['class' => 'dropdown-item']) . '</li>';
                     echo '</ul>';
                     echo '</li>';
-                    
+
                 }
                 else {
                     echo '<ul class="navbar-nav ms-auto">';
