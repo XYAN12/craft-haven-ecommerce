@@ -27,13 +27,15 @@ class ContactusController extends AppController
         if ($this->request->is('post')) {
             $contact = $this->Contactus->patchEntity($contact, $this->request->getData());
             if ($this->Contactus->save($contact)) {
-                $this->Flash->success(__('The contact has been saved.'));
+                $this->Flash->success(__('Your inquiry has been sent.'));
 
                 return $this->redirect(['action' => 'index']);
             }
-            $this->Flash->error(__('The contact could not be saved. Please, try again.'));
+            $this->Flash->error(__('Your inquiry could not be sent. Please, try again.'));
         }
         $this->set(compact('contact'));
+
+
     }
 
 
@@ -47,6 +49,7 @@ class ContactusController extends AppController
      */
     public function adminView($id = null)
     {
+        $this->viewBuilder()->setLayout('admin_layout');
         $this->paginate = [
             'limit' => 10, // Adjust the limit as needed
             'order' => [
@@ -70,6 +73,7 @@ class ContactusController extends AppController
 
     public function view($id = null)
     {
+        $this->viewBuilder()->setLayout('admin_layout');
         $contactUs = $this->Contactus->get($id);
         $this->set(compact('contactUs'));
     }
@@ -94,7 +98,25 @@ class ContactusController extends AppController
             $this->Flash->error(__('The inquiry could not be deleted. Please, try again.'));
         }
 
-        return $this->redirect(['action' => 'index']);
+        return $this->redirect(['action' => 'admin_view']);
+    }
+
+    public function respond($id = null)
+    {
+        $this->viewBuilder()->setLayout('admin_layout');
+        $contactUs = $this->Contactus->get($id);
+
+        if ($this->request->is(['post', 'put'])) {
+            $contactUs = $this->Contactus->patchEntity($contactUs, $this->request->getData());
+            if ($this->Contactus->save($contactUs)) {
+                $this->Flash->success(__('The response has been saved.'));
+                return $this->redirect(['action' => 'index']);
+            } else {
+                $this->Flash->error(__('The response could not be saved. Please, try again.'));
+            }
+        }
+
+        $this->set(compact('contactUs'));
     }
 
 }
