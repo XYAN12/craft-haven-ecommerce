@@ -55,4 +55,4 @@ foreach ($products as $product):
         </div>
     </div>
         </div>
- <?php endforeach; ?>
+ <?php endforeach;?>
