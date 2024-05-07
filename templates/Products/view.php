@@ -50,7 +50,7 @@
 }
 
 .add-to-cart-btn:hover {
-    background-color: #28a745;  
+    background-color: #28a745;
 }
 
 .add-to-cart-btn:disabled {
@@ -60,9 +60,9 @@
 }
 
 .add-to-cart-btn {
-    
+
     width: 50%;
-    
+
     background-color: #edf6d2;
     border: none;
     color: black;
@@ -76,53 +76,53 @@
     transition: background-color 0.3s ease;
 }
 .add-to-cart-btn {
-    opacity: 1; 
-    
+    opacity: 1;
+
 }
 
 .input-group {
-    width: 30%; 
-    border-radius: 4px; 
-    overflow: hidden; 
+    width: 30%;
+    border-radius: 4px;
+    overflow: hidden;
     border: 1px solid #ced4da;
 }
 
 
 .input-group .form-control {
-    border: none; 
-    box-shadow: none; 
-    text-align: center; 
-    font-size: 16px; 
-    height: 38px; 
+    border: none;
+    box-shadow: none;
+    text-align: center;
+    font-size: 16px;
+    height: 38px;
 }
 
 
 .input-group .btn-outline-secondary {
-    background-color: #fff; 
-    border: none; 
-    color: #495057; 
-    padding: 0 15px; 
-    height: 38px; 
+    background-color: #fff;
+    border: none;
+    color: #495057;
+    padding: 0 15px;
+    height: 38px;
 }
 
 .input-group .btn-outline-secondary:hover,
 .input-group .btn-outline-secondary:focus {
-    color: #fff; 
+    color: #fff;
     background-color: #28a745;
-    outline: none; 
-    box-shadow: none; 
+    outline: none;
+    box-shadow: none;
 }
 
 .input-group-prepend, .input-group-append {
-    border-radius: 0; 
+    border-radius: 0;
 }
 
 .input-group-prepend {
-    margin-right: -1px; 
+    margin-right: -1px;
 }
 
 .input-group-append {
-    margin-left: -1px; 
+    margin-left: -1px;
 }
 
 
@@ -161,18 +161,30 @@
                     <span class="carousel-control-next-icon" aria-hidden="true"></span>
                     <span class="sr-only">Next</span>
                 </a>
+
             </div>
         </div>
+
+
         <!-- Column for Product Details (Name, Price, Stock) -->
         <div class="col-md-6">
             <h3><?= h($product->name) ?></h3>
             <br><br>
             <p><strong>Price:</strong> <?= $this->Number->currency($product->price) ?></p>
+
+            <?= $this->Html->link(
+                '<i class="far fa-star"></i> Review', // Review button text with star icon
+                ['controller' => 'ProductReviews', 'action' => 'add', $product->id], // Link to the add action of ProductReviews controller with product id
+                ['class' => 'btn btn-outline-primary add-review-btn', 'role' => 'button', 'escape' => false] // Bootstrap button classes
+            ); ?>
+
+
             <p><strong>Availability:</strong>
                 <?= $product->stock > 0 ? '<i class="fas fa-check" style="color: #63E6BE;"></i> In Stock' : '<i class="fas fa-times" style="color: #e23636;"></i> Out of Stock' ?>
+
             </p>
             <!-- select quantity -->
-            <br>
+
             <p>Quantity</p>
             <div class="input-group mb-3">
                 <div class="input-group-prepend">
@@ -183,6 +195,7 @@
                     <button class="btn btn-outline-secondary" type="button" id="button-plus">+</button>
                 </div>
             </div>
+
 
             <!-- add to cart button -->
             <?php
@@ -216,10 +229,13 @@
                         'class' => 'btn btn-outline-primary add-to-cart-btn',
                         'role' => 'button',
                         'disabled' => 'disabled',
-                        'type' => 'button' 
+                        'type' => 'button'
                     ]);
+
                 }
+
             }
+
             ?>
 
 <div class="payment-img">

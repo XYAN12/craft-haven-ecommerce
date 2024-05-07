@@ -76,11 +76,9 @@
                     <?= $this->Html->link(
                         $this->Html->tag('i', '', ['class' => 'fas fa-fw fa-envelope']) . ' ' .
                         $this->Html->tag('span', 'View All Inquiries'),
-                        ['controller' => 'ContactUs', 'action' => 'admin_view'],
+                        ['controller' => 'Contactus', 'action' => 'admin_view'],
                         ['class' => 'nav-link', 'escape' => false]
                     ) ?>
-
-                </a>
             </li>
 
             <!-- Divider -->

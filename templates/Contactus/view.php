@@ -1,46 +1,40 @@
-<?php
-/**
- * @var \App\View\AppView $this
- * @var \App\Model\Entity\Contactus $contactus
- */
-?>
-<div class="row">
-    <aside class="column">
-        <div class="side-nav">
-            <h4 class="heading"><?= __('Actions') ?></h4>
-            <?= $this->Html->link(__('Edit Contactus'), ['action' => 'edit', $contactus->id], ['class' => 'side-nav-item']) ?>
-            <?= $this->Form->postLink(__('Delete Contactus'), ['action' => 'delete', $contactus->id], ['confirm' => __('Are you sure you want to delete # {0}?', $contactus->id), 'class' => 'side-nav-item']) ?>
-            <?= $this->Html->link(__('List Contactus'), ['action' => 'index'], ['class' => 'side-nav-item']) ?>
-            <?= $this->Html->link(__('New Contactus'), ['action' => 'add'], ['class' => 'side-nav-item']) ?>
+<div class="contactUs index content">
+    <h2><?= __('Customer Inquiry') ?></h2>
+    <div class="card shadow mb-4">
+        <div class="card-header py-3">
+            <h6 class="m-0 font-weight-bold text-primary">Customer Inquiry Details</h6>
         </div>
-    </aside>
-    <div class="column column-80">
-        <div class="contactus view content">
-            <h3><?= h($contactus->email) ?></h3>
-            <table>
-                <tr>
-                    <th><?= __('Email') ?></th>
-                    <td><?= h($contactus->email) ?></td>
-                </tr>
-                <tr>
-                    <th><?= __('Heading') ?></th>
-                    <td><?= h($contactus->heading) ?></td>
-                </tr>
-                <tr>
-                    <th><?= __('Id') ?></th>
-                    <td><?= $this->Number->format($contactus->id) ?></td>
-                </tr>
-                <tr>
-                    <th><?= __('Created At') ?></th>
-                    <td><?= h($contactus->created_at) ?></td>
-                </tr>
-            </table>
-            <div class="text">
-                <strong><?= __('Message') ?></strong>
-                <blockquote>
-                    <?= $this->Text->autoParagraph(h($contactus->message)); ?>
-                </blockquote>
+        <div class="card-body">
+            <div class="table-responsive">
+                <table class="table table-bordered" width="100%" cellspacing="0">
+                    <thead>
+                    <tr>
+                        <th><?= __('From') ?></th>
+                        <th><?= __('Subject') ?></th>
+                        <th><?= __('Responded to') ?></th>
+                        <th><?= __('Time Received') ?></th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr>
+                        <td><?= h($contactUs->email) ?></td>
+                        <td><?= h($contactUs->heading) ?></td>
+                        <td><?= h($contactUs->admin_response) ?></td>
+                        <td><?= h($contactUs->created_at) ?></td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div>
+                <strong><?= __('Message') ?>:</strong><br>
+                <?= nl2br(h($contactUs->message)) ?>
+            </div>
+            <div class="mt-3">
+                <?= $this->Html->link(__('Back'), ['action' => 'index'], ['class' => 'btn btn-secondary']) ?>
+                <?= $this->Html->link(__('Respond'), ['action' => 'respond', $contactUs->id], ['class' => 'btn btn-success']) ?>
+                <?= $this->Form->postLink(__('Delete'), ['action' => 'delete', $contactUs->id], ['confirm' => __('Are you sure you want to delete this inquiry?'), 'class' => 'btn btn-danger']) ?>
             </div>
         </div>
     </div>
 </div>
+
