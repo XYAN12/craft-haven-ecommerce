@@ -267,7 +267,16 @@ hr {
 
             <!-- Main content for products -->
             <div class="col-md-9">
-
+            
+            <!-- display no record -->
+            <?php 
+                if ($products->isEmpty()) {
+                    echo '<div class="col mb-4">';
+                    echo '<h2>No Products Found</h2>';
+                    echo '<p>It seems we can\'t find what you\'re looking for. Perhaps searching can help or browse our categories!</p>';
+                    echo '</div>';
+                } 
+            ?>
 
                 <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 row-cols-xl-4">
                    <!--  my content here ------------------>

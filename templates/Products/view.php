@@ -10,7 +10,16 @@
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
 
 <style>
+#features-benefits .row {
+    display: flex;
+    flex-wrap: wrap;
+}
+
 #features-benefits .card {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between; /* Ensures that elements inside the card are spaced out evenly */
+    height: 100%; /* Makes sure all cards are the same height */
     margin-top: 20px;
     padding: 20px;
     box-shadow: 0 2px 5px rgba(0,0,0,0.1);
