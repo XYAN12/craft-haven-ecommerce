@@ -11,7 +11,6 @@
                     <tr>
                         <th><?= __('From') ?></th>
                         <th><?= __('Subject') ?></th>
-                        <th><?= __('Responded to') ?></th>
                         <th><?= __('Time Received') ?></th>
                     </tr>
                     </thead>
@@ -19,7 +18,6 @@
                     <tr>
                         <td><?= h($contactUs->email) ?></td>
                         <td><?= h($contactUs->heading) ?></td>
-                        <td><?= h($contactUs->admin_response) ?></td>
                         <td><?= h($contactUs->created_at) ?></td>
                     </tr>
                     </tbody>
