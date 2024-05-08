@@ -15,6 +15,8 @@ class ProductReviewsTable extends Table
         $this->setTable('product_reviews');
         $this->setDisplayField('review_id');
         $this->setPrimaryKey('review_id');
+        $this->belongsTo('Users');
+        $this->belongsTo('Products');
 
         // Define the "belongsTo" association with the "Products" table
         $this->belongsTo('Products', [

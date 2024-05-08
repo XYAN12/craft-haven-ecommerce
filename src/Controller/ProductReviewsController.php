@@ -18,12 +18,26 @@ class ProductReviewsController extends AppController
      */
     public function index($productId = null)
     {
-        // Load the product data based on $productId
-        $product = $this->ProductReviews->Products->get($productId);
+        try {
+            // Load the product data based on $productId
+            $product = $this->ProductReviews->Products->get($productId);
 
-        // Pass the product data to the view
-        $this->set(compact('product'));
+            // Pass the product data to the view
+            $this->set(compact('product'));
+        } catch (RecordNotFoundException $e) {
+            // Handle the case where the product with the provided ID is not found
+            $this->Flash->error(__('Product not found.'));
+            return $this->redirect(['controller' => 'Products', 'action' => 'index']);
+        }
+
+        // Load product reviews paginated by 10 per page
+        $productReviews = $this->paginate($this->ProductReviews->find('all')->where(['productid' => $productId]));
+
+        // Pass paginated product reviews to the view
+        $this->set(compact('productReviews'));
     }
+
+
 
     /**
      * View method
@@ -32,21 +46,24 @@ class ProductReviewsController extends AppController
      * @return \Cake\Http\Response|null|void Renders view
      * @throws \Cake\Datasource\Exception\RecordNotFoundException When record not found.
      */
-    public function add($productId) {
+    public function add($productId)
+    {
         $productReview = $this->ProductReviews->newEmptyEntity();
         $loggedInUserId = $this->Authentication->getIdentity()->id; // Assuming you are using CakePHP's built-in authentication
         if ($this->request->is('post')) {
             $productReview = $this->ProductReviews->patchEntity($productReview, $this->request->getData());
             $productReview->userid = $loggedInUserId;
-            $productReview->productid = $productId;
+            $productReview->productid = $productId; // Set the product ID directly
             $productReview->review_date = FrozenTime::now(); // Assuming you want to set the current date/time for review_date
             if ($this->ProductReviews->save($productReview)) {
                 $this->Flash->success(__('The product review has been saved.'));
-                return $this->redirect(['action' => 'index']);
+                return $this->redirect(['action' => 'review', $productId]);
             }
             $this->Flash->error(__('Unable to add the product review. Please, try again.'));
         }
+        // You might want to handle the case where $productId is null here, depending on your application logic
         $this->set(compact('productReview', 'loggedInUserId', 'productId'));
+        $this->viewBuilder()->setTemplate('add'); // Render the same view template for adding a review
     }
 
     /**
@@ -58,19 +75,23 @@ class ProductReviewsController extends AppController
      */
     public function edit($id = null)
     {
-        $productReview = $this->ProductReviews->get($id, contain: []);
-        if ($this->request->is(['patch', 'post', 'put'])) {
-            $productReview = $this->ProductReviews->patchEntity($productReview, $this->request->getData());
-            if ($this->ProductReviews->save($productReview)) {
-                $this->Flash->success(__('The product review has been saved.'));
-
-                return $this->redirect(['action' => 'index']);
+        try {
+            $productReview = $this->ProductReviews->get($id);
+            if ($this->request->is(['patch', 'post', 'put'])) {
+                $productReview = $this->ProductReviews->patchEntity($productReview, $this->request->getData());
+                if ($this->ProductReviews->save($productReview)) {
+                    $this->Flash->success(__('The product review has been saved.'));
+                    return $this->redirect(['action' => 'index']);
+                }
+                $this->Flash->error(__('The product review could not be saved. Please, try again.'));
             }
-            $this->Flash->error(__('The product review could not be saved. Please, try again.'));
+            $users = $this->ProductReviews->Users->find('list', ['limit' => 200])->all();
+            $products = $this->ProductReviews->Products->find('list', ['limit' => 200])->all();
+            $this->set(compact('productReview', 'users', 'products'));
+        } catch (RecordNotFoundException $e) {
+            $this->Flash->error(__('Product review not found.'));
+            return $this->redirect(['action' => 'index']);
         }
-        $users = $this->ProductReviews->Users->find('list', limit: 200)->all();
-        $products = $this->ProductReviews->Products->find('list', limit: 200)->all();
-        $this->set(compact('productReview', 'users', 'products'));
     }
 
     /**
@@ -83,14 +104,26 @@ class ProductReviewsController extends AppController
     public function delete($id = null)
     {
         $this->request->allowMethod(['post', 'delete']);
-        $productReview = $this->ProductReviews->get($id);
-        if ($this->ProductReviews->delete($productReview)) {
-            $this->Flash->success(__('The product review has been deleted.'));
-        } else {
-            $this->Flash->error(__('The product review could not be deleted. Please, try again.'));
+        try {
+            $productReview = $this->ProductReviews->get($id);
+
+            // Check if the logged-in user matches the user who created the review
+            $loggedInUserId = $this->Authentication->getIdentity()->id;
+            if ($productReview->userid !== $loggedInUserId) {
+                $this->Flash->error(__('You are not authorized to delete this review.'));
+                return $this->redirect($this->referer());
+            }
+
+            if ($this->ProductReviews->delete($productReview)) {
+                $this->Flash->success(__('The product review has been deleted.'));
+            } else {
+                $this->Flash->error(__('The product review could not be deleted. Please, try again.'));
+            }
+        } catch (RecordNotFoundException $e) {
+            $this->Flash->error(__('Product review not found.'));
         }
 
-        return $this->redirect(['action' => 'index']);
+        return $this->redirect($this->referer());
     }
 
     public function review($productId = null)
@@ -131,13 +164,5 @@ class ProductReviewsController extends AppController
             return $this->redirect(['controller' => 'Products', 'action' => 'index']);
         }
     }
-
-
-
-
-
-
-
-
 
 }
