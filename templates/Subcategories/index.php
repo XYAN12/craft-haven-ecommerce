@@ -17,7 +17,6 @@
         <table class="table table-bordered" id="dataTable" width="100%" cellspacing="0">
             <thead>
                 <tr>
-                    <th>ID</th>
                     <th>Category</th>
                     <th>Name</th>
                     <th class="actions"><?= __('Actions') ?></th>
@@ -26,7 +25,6 @@
             <tbody>
                 <?php foreach ($subcategories as $subcategory): ?>
                 <tr>
-                    <td><?= $this->Number->format($subcategory->id) ?></td>
                     <td><?= $subcategory->hasValue('category') ? $this->Html->link($subcategory->category->name, ['controller' => 'Categories', 'action' => 'view', $subcategory->category->id]) : '' ?></td>
                     <td><?= h($subcategory->name) ?></td>
                     <td class="actions">

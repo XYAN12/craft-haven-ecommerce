@@ -29,8 +29,8 @@
         rel="stylesheet">
 
     <!-- Custom styles for this template-->
-    
-  
+
+
     <?= $this->Html->css('sb-admin-2.min.css') ?>
 
     <?= $this->fetch('meta') ?>
@@ -53,33 +53,37 @@
             <!-- Sidebar - Brand -->
             <?= $this->Html->link(
                 '<div class="sidebar-brand-icon">
-                <img src="' . $this->Url->image('icon/icon.jpg') . '" alt="Craft Haven Logo" style="width: 30px; height: 30px;">
-                </div>
-                <div class="sidebar-brand-text mx-3">Craft Haven</div>', // Replace this with your logo or brand mark if you have one
+            <img src="' . $this->Url->image('icon/icon.jpg') . '" alt="Craft Haven Logo" style="width: 30px; height: 30px;">
+        </div>
+        <div class="sidebar-brand-text mx-3">Craft Haven</div>', // Replace this with your logo or brand mark if you have one
                 ['controller' => 'Products', 'action' => 'home'],
                 ['escape' => false, 'class' => 'sidebar-brand d-flex align-items-center justify-content-center']
             ) ?>
-            
+
             <!-- Divider -->
-            <hr class="sidebar-divider my-0">
+            <hr class="sidebar-divider d-none d-md-block">
 
-            <!-- Nav Item - Dashboard -->
 
-            <!--
+            <!-- Manage Inquiries Heading -->
+            <div class="sidebar-heading">
+                Manage Inquiries
+            </div>
+
+            <!-- Nav Item - Show Inquiries -->
+            <!-- Nav Item - Show Inquiries -->
             <li class="nav-item">
-                <?= $this->Html->link(
-                    $this->Html->tag('i', '', ['class' => 'fas fa-fw fa-tachometer-alt']) . ' ' .
-                    $this->Html->tag('span', 'Dashboard'),
-                    ['controller' => 'Users', 'action' => 'dashboard'],
-                    ['class' => 'nav-link', 'escape' => false]
-                ) ?>
+
+                    <?= $this->Html->link(
+                        $this->Html->tag('i', '', ['class' => 'fas fa-fw fa-envelope']) . ' ' .
+                        $this->Html->tag('span', 'View All Inquiries'),
+                        ['controller' => 'Contactus', 'action' => 'admin_view'],
+                        ['class' => 'nav-link', 'escape' => false]
+                    ) ?>
             </li>
-                -->
 
             <!-- Divider -->
             <hr class="sidebar-divider">
 
-            
 
             <!-- Heading -->
             <div class="sidebar-heading">
@@ -96,7 +100,7 @@
                 ) ?>
             </li>
 
-            
+
                 <!-- Nav Item - view all products -->
             <li class="nav-item">
                 <?= $this->Html->link(
@@ -156,13 +160,13 @@
             </li>
 
 
-           
+
 
             <!-- Divider -->
             <hr class="sidebar-divider d-none d-md-block">
-            
-            
-            
+
+
+
             <!-- Heading -->
             <div class="sidebar-heading">
             Manage Admins
@@ -178,7 +182,7 @@
                 ) ?>
             </li>
 
-            
+
                 <!-- Nav Item - add new admin -->
             <li class="nav-item">
                 <?= $this->Html->link(
@@ -189,7 +193,7 @@
                 ) ?>
             </li>
 
-           
+
 
 
             <!-- Divider -->
@@ -233,18 +237,18 @@
                         <i class="fa fa-bars"></i>
                     </button>
 
-                    
+
 
                     <!-- Topbar Navbar -->
                     <ul class="navbar-nav ml-auto">
 
-                        
+
 
 
                         <!-- Nav Item - User Information -->
                         <li class="nav-item">
                             <div class="nav-link">
-                                
+
                                 <span class="mr-2 d-none d-lg-inline text-gray-600 small">
                                     <?= h($_SESSION['Auth']->first_name) ?> <?= h($_SESSION['Auth']->last_name) ?>
                                 </span>
@@ -256,7 +260,7 @@
 
                         <li class="nav-item">
                             <div class="nav-link">
-                                
+
                             <span class="mr-2 d-none d-lg-inline text-gray-600 small">
                                 <?= $this->Html->link(
                                     $this->Html->tag('i', '', ['class' => 'fas fa-sign-out-alt']) . ' Logout',
@@ -267,7 +271,7 @@
                             </div>
                         </li>
 
-                        
+
 
                     </ul>
 
@@ -275,13 +279,13 @@
                 <!-- End of Topbar -->
 
                 <div class="container-fluid">
-                    
+
                         <?= $this->Flash->render() ?>
                         <?= $this->fetch('content') ?>
-                    
+
                 </div>
 
-            <!-- Footer 
+            <!-- Footer
             <footer class="sticky-footer bg-white">
                 <div class="container my-auto">
                     <div class="copyright text-center my-auto">
@@ -297,12 +301,12 @@
     </div>
     <!-- End of Page Wrapper -->
 
-   
 
-    
+
+
 
     <!-- Bootstrap core JavaScript-->
-    
+
     <?= $this->Html->script('jquery.min') ?>
 
     <?= $this->Html->script('bootstrap.bundle.min') ?>
@@ -316,9 +320,9 @@
 
 
 
- 
 
-     
+
+
 
 </body>
 

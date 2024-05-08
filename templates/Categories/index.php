@@ -18,7 +18,6 @@
         <table class="table table-bordered" id="dataTable" width="100%" cellspacing="0">
             <thead>
                 <tr>
-                    <th>ID<i class="fas fa-sort"></i></th>
                     <th>Name<i class="fas fa-sort"></i></th>
                     <th class="actions"><?= __('Actions') ?></th>
                 </tr>
@@ -26,7 +25,6 @@
             <tbody>
                 <?php foreach ($categories as $category): ?>
                 <tr>
-                    <td><?= $this->Number->format($category->id) ?></td>
                     <td><?= h($category->name) ?></td>
                     
                     <td class="actions">

@@ -10,7 +10,16 @@
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
 
 <style>
+#features-benefits .row {
+    display: flex;
+    flex-wrap: wrap;
+}
+
 #features-benefits .card {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between; /* Ensures that elements inside the card are spaced out evenly */
+    height: 100%; /* Makes sure all cards are the same height */
     margin-top: 20px;
     padding: 20px;
     box-shadow: 0 2px 5px rgba(0,0,0,0.1);
@@ -161,18 +170,21 @@
                     <span class="carousel-control-next-icon" aria-hidden="true"></span>
                     <span class="sr-only">Next</span>
                 </a>
+
             </div>
         </div>
+
+
         <!-- Column for Product Details (Name, Price, Stock) -->
         <div class="col-md-6">
             <h3><?= h($product->name) ?></h3>
             <br><br>
             <p><strong>Price:</strong> <?= $this->Number->currency($product->price) ?></p>
-            <p><strong>Availability:</strong>
-                <?= $product->stock > 0 ? '<i class="fas fa-check" style="color: #63E6BE;"></i> In Stock' : '<i class="fas fa-times" style="color: #e23636;"></i> Out of Stock' ?>
-            </p>
+
+            <?= $this->Html->link(__('Review Product'), ['controller' => 'ProductReviews', 'action' => 'review', $product->id], ['class' => 'btn btn-primary', 'role' => 'button']) ?>
+
             <!-- select quantity -->
-            <br>
+
             <p>Quantity</p>
             <div class="input-group mb-3">
                 <div class="input-group-prepend">
@@ -183,6 +195,7 @@
                     <button class="btn btn-outline-secondary" type="button" id="button-plus">+</button>
                 </div>
             </div>
+
 
             <!-- add to cart button -->
             <?php
@@ -218,8 +231,11 @@
                         'disabled' => 'disabled',
                         'type' => 'button'
                     ]);
+
                 }
+
             }
+
             ?>
 
 <div class="payment-img">

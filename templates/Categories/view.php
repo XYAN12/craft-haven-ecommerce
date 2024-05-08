@@ -26,7 +26,6 @@
                 <table class="table table-bordered" id="dataTable" width="100%" cellspacing="0">
                     <thead>
                         <tr>
-                            <th>Subcategory ID<i class="fas fa-sort"></i></th>
                             <th>Name<i class="fas fa-sort"></i></th>
                             <th class="actions"><?= __('Actions') ?></th>
                             
@@ -35,7 +34,6 @@
                     <tbody>
                         <?php foreach ($category->subcategories as $subcategory) : ?>
                             <tr>
-                                <td><?= h($subcategory->id) ?></td>
                                 <td><?= h($subcategory->name) ?></td>
                                 <td class="actions">
                                     <?= $this->Html->link(__('View Details'), ['controller' => 'Subcategories', 'action' => 'view', $subcategory->id], ['class' => 'btn btn-primary']) ?>

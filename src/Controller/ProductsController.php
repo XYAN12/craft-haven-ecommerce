@@ -139,8 +139,20 @@ $categories = $categoriesTable->find('all')
         $this->viewBuilder()->setLayout('admin_layout');
 
         $product = $this->Products->newEmptyEntity();
+
         if ($this->request->is('post')) {
-            $product = $this->Products->patchEntity($product, $this->request->getData());
+
+            $product = $this->Products->patchEntity($product, [
+
+                'name'=>$this->request->getData('name'),
+                'description'=>$this->request->getData('description'),
+                'price'=>$this->request->getData('price'),
+                'stock'=>$this->request->getData('stock'),
+                'subcategory_id'=>$this->request->getData('subcategory_id'),
+
+
+            ]);
+
             $this->removeSpecificValidationErrors($product, ['image1', 'image2', 'image3']);
 
 
@@ -153,10 +165,12 @@ $categories = $categoriesTable->find('all')
                     }
                 }
             }
+
             if (!$product->getErrors) {
 
                 // image 1
                 $image1 = $this->request->getData('image1');
+
 
                 $name1 = $image1->getClientFilename();
 
@@ -244,7 +258,75 @@ $categories = $categoriesTable->find('all')
 
         $product = $this->Products->get($id, contain: []);
         if ($this->request->is(['patch', 'post', 'put'])) {
-            $product = $this->Products->patchEntity($product, $this->request->getData());
+            $product = $this->Products->patchEntity($product,
+
+                ['name'=>$this->request->getData('name'),
+                    'description'=>$this->request->getData('description'),
+                    'price'=>$this->request->getData('price'),
+                    'stock'=>$this->request->getData('stock'),
+                    'subcategory_id'=>$this->request->getData('subcategory_id'),]
+
+
+            );
+            $this->removeSpecificValidationErrors($product, ['image1', 'image2', 'image3']);
+            // image 1
+            $image1 = $this->request->getData('image1');
+
+
+
+            if ($image1 ){
+                $name1 = $image1->getClientFilename();
+
+                if($name1){
+                    $targetPath1 = WWW_ROOT . 'img' . DS . 'product-img' . DS . $name1;
+
+                    $image1->moveTo($targetPath1);
+
+                    $product->image1 = $name1;
+                }
+            }
+
+
+
+
+
+            // image 2
+            $image2 = $this->request->getData('image2');
+
+
+            if ($image2){
+
+                $name2 = $image2->getClientFilename();
+                if($name2){
+                    $targetPath2 = WWW_ROOT . 'img' . DS . 'product-img' . DS . $name2;
+                    $image2->moveTo($targetPath2);
+
+                    $product->image2 = $name2;
+                }
+
+
+            }
+
+
+            // image 3
+            $image3 = $this->request->getData('image3');
+
+
+            if ($image3){
+
+                $name3 = $image3->getClientFilename();
+              if ($name3){
+                  $targetPath3 = WWW_ROOT . 'img' . DS . 'product-img' . DS . $name3;
+
+                  $image3->moveTo($targetPath3);
+
+                  $product->image3 = $name3;
+              }
+
+            }
+
+
+
             if ($this->Products->save($product)) {
                 $this->Flash->success(__('The product has been saved.'));
 

@@ -16,7 +16,6 @@
         <table class="table table-bordered" id="dataTable" width="100%" cellspacing="0">
             <thead>
                 <tr>
-                    <th>ID<i class="fas fa-sort"></i></th>
                     <th>First Name<i class="fas fa-sort"></i></th>
                     <th>Last Name<i class="fas fa-sort"></i></th>
                     <th>Email<i class="fas fa-sort"></i></th>
@@ -28,7 +27,6 @@
             <tbody>
                 <?php foreach ($users as $user): ?>
                 <tr>
-                    <td><?= $this->Number->format($user->id) ?></td>
                     <td><?= h($user->first_name) ?></td>
                     <td><?= h($user->last_name) ?></td>
                     <td><?= h($user->email) ?></td>

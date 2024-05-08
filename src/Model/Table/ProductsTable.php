@@ -69,13 +69,13 @@ class ProductsTable extends Table
     public function validationDefault(Validator $validator): Validator
     {
         $validator
-            ->scalar('name')
+
             ->maxLength('name', 255)
             ->requirePresence('name', 'create')
             ->notEmptyString('name');
 
         $validator
-            ->scalar('description')
+
             ->allowEmptyString('description');
 
         $validator
@@ -95,23 +95,11 @@ class ProductsTable extends Table
                 'message' => 'Please make sure stock should be between 0 and 200'
             ]);
 
+        $validator->allowEmptyFile('image1', 'Please upload an image.');
+        $validator->allowEmptyFile('image2', 'Please upload an image.');
+        $validator->allowEmptyFile('image3', 'Please upload an image.');
         $validator
-            ->scalar('image1')
-            ->maxLength('image1', 255)
-            ->allowEmptyString('image1');
 
-        $validator
-            ->scalar('image2')
-            ->maxLength('image2', 255)
-            ->allowEmptyString('image2');
-
-        $validator
-            ->scalar('image3')
-            ->maxLength('image3', 255)
-            ->allowEmptyString('image3');
-
-        $validator
-            ->scalar('description')
             ->maxLength('description', 500, 'The description must not be greater than 200 characters.');
 
         $validator
