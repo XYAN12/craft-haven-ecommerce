@@ -1,8 +1,8 @@
 <div class="contactUs index content">
-    <h2><?= __('Customer Inquiries') ?></h2>
+    <h2><?= __('Customer Enquiries') ?></h2>
     <div class="card shadow mb-4">
         <div class="card-header py-3">
-            <h6 class="m-0 font-weight-bold text-primary">Customer Inquiries Table</h6>
+            <h6 class="m-0 font-weight-bold text-primary">Customer Enquiries Table</h6>
         </div>
         <div class="card-body">
             <div class="table-responsive">
