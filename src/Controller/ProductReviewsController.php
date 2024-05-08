@@ -3,6 +3,7 @@ declare(strict_types=1);
 
 namespace App\Controller;
 use Cake\I18n\FrozenTime;
+use Cake\Datasource\Exception\RecordNotFoundException;
 
 /**
  * ProductReviews Controller
@@ -75,25 +76,39 @@ class ProductReviewsController extends AppController
      */
     public function edit($id = null)
     {
+        if ($id === null) {
+            $this->Flash->error(__('Invalid product review ID.'));
+            return $this->redirect(['action' => 'index']);
+        }
+
         try {
             $productReview = $this->ProductReviews->get($id);
+
             if ($this->request->is(['patch', 'post', 'put'])) {
                 $productReview = $this->ProductReviews->patchEntity($productReview, $this->request->getData());
+
+                // Ensure product ID is set and valid
+                $productId = $productReview->productid;
+                if (!$productId) {
+                    throw new \Exception('Product ID is not set.');
+                }
+
                 if ($this->ProductReviews->save($productReview)) {
                     $this->Flash->success(__('The product review has been saved.'));
                     return $this->redirect(['action' => 'index']);
                 }
                 $this->Flash->error(__('The product review could not be saved. Please, try again.'));
             }
-            $users = $this->ProductReviews->Users->find('list', ['limit' => 200])->all();
-            $products = $this->ProductReviews->Products->find('list', ['limit' => 200])->all();
-            $this->set(compact('productReview', 'users', 'products'));
+
+            $this->set(compact('productReview'));
         } catch (RecordNotFoundException $e) {
             $this->Flash->error(__('Product review not found.'));
             return $this->redirect(['action' => 'index']);
+        } catch (\Exception $e) {
+            $this->Flash->error(__('An error occurred. Please try again.'));
+            return $this->redirect(['action' => 'index']);
         }
     }
-
     /**
      * Delete method
      *

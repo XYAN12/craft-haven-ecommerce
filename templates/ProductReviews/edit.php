@@ -1,37 +1,26 @@
-<?php
-/**
- * @var \App\View\AppView $this
- * @var \App\Model\Entity\ProductReview $productReview
- * @var string[]|\Cake\Collection\CollectionInterface $users
- * @var string[]|\Cake\Collection\CollectionInterface $products
- */
-?>
-<div class="row">
-    <aside class="column">
-        <div class="side-nav">
-            <h4 class="heading"><?= __('Actions') ?></h4>
-            <?= $this->Form->postLink(
-                __('Delete'),
-                ['action' => 'delete', $productReview->review_id],
-                ['confirm' => __('Are you sure you want to delete # {0}?', $productReview->review_id), 'class' => 'side-nav-item']
-            ) ?>
-            <?= $this->Html->link(__('List Product Reviews'), ['action' => 'index'], ['class' => 'side-nav-item']) ?>
-        </div>
-    </aside>
-    <div class="column column-80">
-        <div class="productReviews form content">
+<div class="container">
+    <h3 class="mt-3"><?= __('Edit Product Review') ?></h3>
+    <div class="row">
+        <div class="col-md-6">
             <?= $this->Form->create($productReview) ?>
             <fieldset>
-                <legend><?= __('Edit Product Review') ?></legend>
-                <?php
-                    echo $this->Form->control('userid');
-                    echo $this->Form->control('productid');
-                    echo $this->Form->control('rating');
-                    echo $this->Form->control('review_text');
-                    echo $this->Form->control('review_date');
-                ?>
+                <div class="form-group">
+                    <?= $this->Form->control('userid', ['class' => 'form-control', 'readonly' => true]) ?>
+                </div>
+                <div class="form-group">
+                    <?= $this->Form->control('productid', ['class' => 'form-control', 'readonly' => true]) ?>
+                </div>
+                <div class="form-group">
+                    <?= $this->Form->control('rating', ['class' => 'form-control']) ?>
+                </div>
+                <div class="form-group">
+                    <?= $this->Form->control('review_text', ['class' => 'form-control']) ?>
+                </div>
+                <div class="form-group">
+                    <?= $this->Form->control('review_date', ['class' => 'form-control', 'readonly' => true]) ?>
+                </div>
             </fieldset>
-            <?= $this->Form->button(__('Submit')) ?>
+            <?= $this->Form->button(__('Submit'), ['class' => 'btn btn-primary']) ?>
             <?= $this->Form->end() ?>
         </div>
     </div>
