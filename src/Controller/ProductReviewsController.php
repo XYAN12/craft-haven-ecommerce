@@ -2,6 +2,7 @@
 declare(strict_types=1);
 
 namespace App\Controller;
+use Cake\I18n\FrozenTime;
 
 /**
  * ProductReviews Controller
@@ -31,32 +32,21 @@ class ProductReviewsController extends AppController
      * @return \Cake\Http\Response|null|void Renders view
      * @throws \Cake\Datasource\Exception\RecordNotFoundException When record not found.
      */
-    public function view($id = null)
-    {
-        $productReview = $this->ProductReviews->get($id, contain: ['Users', 'Products']);
-        $this->set(compact('productReview'));
-    }
-
-    /**
-     * Add method
-     *
-     * @return \Cake\Http\Response|null|void Redirects on successful add, renders view otherwise.
-     */
-    public function add()
-    {
+    public function add($productId) {
         $productReview = $this->ProductReviews->newEmptyEntity();
+        $loggedInUserId = $this->Authentication->getIdentity()->id; // Assuming you are using CakePHP's built-in authentication
         if ($this->request->is('post')) {
             $productReview = $this->ProductReviews->patchEntity($productReview, $this->request->getData());
+            $productReview->userid = $loggedInUserId;
+            $productReview->productid = $productId;
+            $productReview->review_date = FrozenTime::now(); // Assuming you want to set the current date/time for review_date
             if ($this->ProductReviews->save($productReview)) {
                 $this->Flash->success(__('The product review has been saved.'));
-
                 return $this->redirect(['action' => 'index']);
             }
-            $this->Flash->error(__('The product review could not be saved. Please, try again.'));
+            $this->Flash->error(__('Unable to add the product review. Please, try again.'));
         }
-        $users = $this->ProductReviews->Users->find('list', limit: 200)->all();
-        $products = $this->ProductReviews->Products->find('list', limit: 200)->all();
-        $this->set(compact('productReview', 'users', 'products'));
+        $this->set(compact('productReview', 'loggedInUserId', 'productId'));
     }
 
     /**

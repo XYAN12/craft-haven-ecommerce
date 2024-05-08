@@ -1,16 +1,17 @@
-<div class="product-review content">
-    <h3><?= __('Review Product: {0}', $product->name) ?></h3>
-    <?= $this->Html->link(__('New Product Review'), ['controller' => 'ProductReviews', 'action' => 'review', $product->id], ['class' => 'button float-right']) ?>
-    <h3><?= __('Product Reviews') ?></h3>
-    <div class="table-responsive">
-        <table>
+<div class="container">
+    <h3 class="mt-3"><?= __('Review Product: {0}', $product->name) ?></h3>
+    <?= $this->Html->link(__('New Product Review'), ['controller' => 'ProductReviews', 'action' => 'add', $product->id], ['class' => 'btn btn-primary float-right']) ?>
+    <h3 class="mt-3"><?= __('Product Reviews') ?></h3>
+    <!-- Rest of the code remains the same -->
+</div>
+        <table class="table table-striped">
             <thead>
             <tr>
-                <th><?= $this->Paginator->sort('review_id') ?></th>
-                <th><?= $this->Paginator->sort('userid') ?></th>
-                <th><?= $this->Paginator->sort('productid') ?></th>
-                <th><?= $this->Paginator->sort('rating') ?></th>
-                <th><?= $this->Paginator->sort('review_date') ?></th>
+                <th><?= $this->Paginator->sort('Review ID') ?></th>
+                <th><?= $this->Paginator->sort('User ID') ?></th>
+                <th><?= $this->Paginator->sort('Product ID') ?></th>
+                <th><?= $this->Paginator->sort('Rating') ?></th>
+                <th><?= $this->Paginator->sort('Review Date') ?></th>
                 <th class="actions"><?= __('Actions') ?></th>
             </tr>
             </thead>
@@ -23,9 +24,9 @@
                     <td><?= h($review->rating) ?></td>
                     <td><?= h($review->review_date) ?></td>
                     <td class="actions">
-                        <?= $this->Html->link(__('View'), ['action' => 'view', $review->review_id]) ?>
-                        <?= $this->Html->link(__('Edit'), ['action' => 'edit', $review->review_id]) ?>
-                        <?= $this->Form->postLink(__('Delete'), ['action' => 'delete', $review->review_id], ['confirm' => __('Are you sure you want to delete # {0}?', $review->review_id)]) ?>
+                        <?= $this->Html->link(__('View'), ['action' => 'view', $review->review_id], ['class' => 'btn btn-info btn-sm']) ?>
+                        <?= $this->Html->link(__('Edit'), ['action' => 'edit', $review->review_id], ['class' => 'btn btn-primary btn-sm']) ?>
+                        <?= $this->Form->postLink(__('Delete'), ['action' => 'delete', $review->review_id], ['confirm' => __('Are you sure you want to delete # {0}?', $review->review_id), 'class' => 'btn btn-danger btn-sm']) ?>
                     </td>
                 </tr>
             <?php endforeach; ?>
@@ -34,8 +35,8 @@
     </div>
     <!-- Paginator -->
     <div class="paginator">
-        <?= $this->Paginator->prev(__('Previous')) ?>
-        <?= $this->Paginator->numbers() ?>
-        <?= $this->Paginator->next(__('Next')) ?>
+        <?= $this->Paginator->prev(__('Previous'), ['class' => 'btn btn-secondary btn-sm']) ?>
+        <?= $this->Paginator->numbers(['class' => 'btn btn-secondary btn-sm']) ?>
+        <?= $this->Paginator->next(__('Next'), ['class' => 'btn btn-secondary btn-sm']) ?>
     </div>
 </div>
