@@ -66,7 +66,7 @@
 
             <!-- Manage Inquiries Heading -->
             <div class="sidebar-heading">
-                Manage Inquiries
+                Manage Enquiries
             </div>
 
             <!-- Nav Item - Show Inquiries -->
@@ -75,7 +75,7 @@
 
                     <?= $this->Html->link(
                         $this->Html->tag('i', '', ['class' => 'fas fa-fw fa-envelope']) . ' ' .
-                        $this->Html->tag('span', 'View All Inquiries'),
+                        $this->Html->tag('span', 'View All Enquiries'),
                         ['controller' => 'Contactus', 'action' => 'admin_view'],
                         ['class' => 'nav-link', 'escape' => false]
                     ) ?>

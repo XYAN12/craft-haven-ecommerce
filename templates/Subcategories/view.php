@@ -58,7 +58,6 @@
             <table class="table table-bordered" id="dataTable" width="100%" cellspacing="0">
                 <thead>
                     <tr>
-                        <th><?= __('Id') ?><i class="fas fa-sort"></i></th>
                         <th><?= __('Name') ?><i class="fas fa-sort"></i></th>
                         <th><?= __('Description') ?><i class="fas fa-sort"></i></th>
                         <th><?= __('Price') ?><i class="fas fa-sort"></i></th>
@@ -72,7 +71,6 @@
                 <tbody>
                     <?php foreach ($subcategory->products as $product) : ?>
                         <tr>
-                            <td><?= h($product->id) ?></td>
                             <td><?= h($product->name) ?></td>
                             <td><?= h($product->description) ?></td>
                             <td><?= h($product->price) ?></td>
@@ -89,7 +87,9 @@
                             
                             <td class="actions">
                                 <?= $this->Html->link(__('View'), ['controller' => 'Products', 'action' => 'view', $product->id], ['class' => 'btn btn-primary']) ?>
+                                <p></p>
                                 <?= $this->Html->link(__('Edit'), ['controller' => 'Products', 'action' => 'edit', $product->id], ['class' => 'btn btn-primary']) ?>
+                                <p></p>
                                 <?= $this->Form->postLink(__('Delete'), ['controller' => 'Products', 'action' => 'delete', $product->id], ['confirm' => __('Are you sure you want to delete # {0}?', $product->id), 'class' => 'btn btn-danger']) ?>
                             </td>
                         </tr>

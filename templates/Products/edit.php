@@ -8,7 +8,7 @@
 <section class="vh-100">
     <div class="container-fluid h-custom">
         <div>
-            
+
             <div class="col-md-8 col-lg-6 col-xl-4 mx-auto">
                 <?= $this->Form->create($product, ['class' => 'form','type' => 'file','enctype' => 'multipart/form-data']) ?>
                 <fieldset>
@@ -17,10 +17,10 @@
                     <?= $this->Form->control('description', ['class' => 'form-control']) ?><br>
                     <?= $this->Form->control('price', ['class' => 'form-control']) ?><br>
                     <?= $this->Form->control('stock', ['class' => 'form-control']) ?><br>
-                     <!-- Product Subcategory -->
-                     <?= $this->Form->control('subcategory_id', [
+                    <!-- Product Subcategory -->
+                    <?= $this->Form->control('subcategory_id', [
                         'options' => $subcategories,
-                        'empty' => 'Select a Subcategory', // or simply `true` for an empty option with no text
+                        'empty' => 'Select a Subcategory',
                         'label' => ['class' => 'form-label', 'text' => 'Subcategory'],
                         'class' => 'form-control form-control-lg',
                         'required' => true
@@ -60,4 +60,3 @@
         </div>
     </div>
 </section>
-

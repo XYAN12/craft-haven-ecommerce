@@ -57,16 +57,21 @@ class ProductReviewsController extends AppController
             $productReview->productid = $productId; // Set the product ID directly
             $productReview->review_date = FrozenTime::now(); // Assuming you want to set the current date/time for review_date
 
-            if ($this->ProductReviews->save($productReview)) {
+            // Validate if rating is provided
+            if (empty($this->request->getData('rating'))) {
+                $this->Flash->error(__('Please select a star rating.'));
+            } elseif ($this->ProductReviews->save($productReview)) {
                 $this->Flash->success(__('The product review has been saved.'));
                 return $this->redirect(['action' => 'review', $productId]);
+            } else {
+                $this->Flash->error(__('Unable to add the product review. Please, try again.'));
             }
-            $this->Flash->error(__('Unable to add the product review. Please, try again.'));
         }
         // You might want to handle the case where $productId is null here, depending on your application logic
         $this->set(compact('productReview', 'loggedInUserId', 'productId'));
         $this->viewBuilder()->setTemplate('add'); // Render the same view template for adding a review
     }
+
 
     /**
      * Edit method
