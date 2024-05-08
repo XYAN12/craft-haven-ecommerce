@@ -45,7 +45,7 @@ class CartItemsController extends AppController
      */
     public function add($userId = null, $productId = null, $quantity = null){
         if ($_SESSION['Auth']->role == 'admin') {
-            $this->Flash->error(__('Sorry, you are logged in with an admin account, 
+            $this->Flash->error(__('Sorry, you are logged in with an admin account,
             please use a customer account to make purchase.'));
 
             return $this->redirect(['controller'=>'Products','action' => 'index']);
@@ -95,7 +95,7 @@ class CartItemsController extends AppController
         // Save the cart item
         if ($this->CartItems->save($cartItem)) {
             //$this->Flash->success(__('The product item has been added to the cart.'));
-            
+
         } else {
             //$this->Flash->error(__('The product item could not be added. Please, try again.'));
         }
@@ -171,9 +171,9 @@ class CartItemsController extends AppController
     public function addQuantity($id = null, $userId = null) {
         $data = $this->request->getData();
 
-        $cartItem = $this->CartItems->get($id);   
-        
-        
+        $cartItem = $this->CartItems->get($id);
+
+
         // use product id to find single price
         $productsTable = TableRegistry::getTableLocator()->get('Products');
         $product = $productsTable->find()
@@ -183,7 +183,7 @@ class CartItemsController extends AppController
 
         $singlePrice = $product->price;
 
-        
+
             // update the quantity
             $cartItem->quantity += 1;
             $cartItem->price = $cartItem->quantity * $singlePrice;
@@ -197,14 +197,14 @@ class CartItemsController extends AppController
                 return $this->redirect($this->referer());
             }
     }
-    
+
 
     public function minusQuantity($id = null, $userId = null) {
         $data = $this->request->getData();
 
-        $cartItem = $this->CartItems->get($id);   
-        
-        
+        $cartItem = $this->CartItems->get($id);
+
+
         // use product id to find single price
         $productsTable = TableRegistry::getTableLocator()->get('Products');
         $product = $productsTable->find()
@@ -214,7 +214,7 @@ class CartItemsController extends AppController
 
         $singlePrice = $product->price;
 
-        
+
             // update the quantity
             $cartItem->quantity -= 1;
             $cartItem->price = $cartItem->quantity * $singlePrice;
@@ -228,5 +228,5 @@ class CartItemsController extends AppController
                 return $this->redirect($this->referer());
             }
     }
-    
+
 }

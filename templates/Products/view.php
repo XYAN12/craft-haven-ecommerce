@@ -50,7 +50,7 @@
 }
 
 .add-to-cart-btn:hover {
-    background-color: #28a745;  
+    background-color: #28a745;
 }
 
 .add-to-cart-btn:disabled {
@@ -60,9 +60,9 @@
 }
 
 .add-to-cart-btn {
-    
+
     width: 50%;
-    
+
     background-color: #edf6d2;
     border: none;
     color: black;
@@ -76,53 +76,53 @@
     transition: background-color 0.3s ease;
 }
 .add-to-cart-btn {
-    opacity: 1; 
-    
+    opacity: 1;
+
 }
 
 .input-group {
-    width: 30%; 
-    border-radius: 4px; 
-    overflow: hidden; 
+    width: 30%;
+    border-radius: 4px;
+    overflow: hidden;
     border: 1px solid #ced4da;
 }
 
 
 .input-group .form-control {
-    border: none; 
-    box-shadow: none; 
-    text-align: center; 
-    font-size: 16px; 
-    height: 38px; 
+    border: none;
+    box-shadow: none;
+    text-align: center;
+    font-size: 16px;
+    height: 38px;
 }
 
 
 .input-group .btn-outline-secondary {
-    background-color: #fff; 
-    border: none; 
-    color: #495057; 
-    padding: 0 15px; 
-    height: 38px; 
+    background-color: #fff;
+    border: none;
+    color: #495057;
+    padding: 0 15px;
+    height: 38px;
 }
 
 .input-group .btn-outline-secondary:hover,
 .input-group .btn-outline-secondary:focus {
-    color: #fff; 
+    color: #fff;
     background-color: #28a745;
-    outline: none; 
-    box-shadow: none; 
+    outline: none;
+    box-shadow: none;
 }
 
 .input-group-prepend, .input-group-append {
-    border-radius: 0; 
+    border-radius: 0;
 }
 
 .input-group-prepend {
-    margin-right: -1px; 
+    margin-right: -1px;
 }
 
 .input-group-append {
-    margin-left: -1px; 
+    margin-left: -1px;
 }
 
 
@@ -216,7 +216,7 @@
                         'class' => 'btn btn-outline-primary add-to-cart-btn',
                         'role' => 'button',
                         'disabled' => 'disabled',
-                        'type' => 'button' 
+                        'type' => 'button'
                     ]);
                 }
             }
@@ -224,7 +224,7 @@
 
 <div class="payment-img">
     <br>
-    <?= $this->Html->image('icon/payment.jpg', ['alt' => 'Payment Icon', 'class' => 'me-2', 'style' => 'max-width:100%; height:auto;']) ?>
+    <?= $this->Html->image('icon/payment.jpg', ['alt' => 'Payments Icon', 'class' => 'me-2', 'style' => 'max-width:100%; height:auto;']) ?>
 </div>
 
         </div>

@@ -4,7 +4,7 @@
     }
 
     .align-self-center {
-    
+
     align-self: center !important;
 }
 
@@ -26,51 +26,51 @@
 }
 
 .input-group {
-    width: 100%; 
-    border-radius: 4px; 
-    overflow: hidden; 
+    width: 100%;
+    border-radius: 4px;
+    overflow: hidden;
     border: 1px solid #ced4da;
 }
 
 
 
 .input-group .form-control {
-    border: none; 
-    box-shadow: none; 
-    text-align: center; 
-    font-size: 16px; 
-    height: 38px; 
+    border: none;
+    box-shadow: none;
+    text-align: center;
+    font-size: 16px;
+    height: 38px;
 }
 
 
 .input-group .btn-outline-secondary {
-    background-color: #fff; 
-    border: none; 
-    color: #495057; 
-    padding: 0 15px; 
-    height: 38px; 
+    background-color: #fff;
+    border: none;
+    color: #495057;
+    padding: 0 15px;
+    height: 38px;
 }
 
 .input-group .btn-outline-secondary:hover,
 .input-group .btn-outline-secondary:focus {
-    color: #fff; 
+    color: #fff;
     background-color: #28a745;
-    outline: none; 
-    box-shadow: none; 
+    outline: none;
+    box-shadow: none;
 }
 
 .input-group-prepend, .input-group-append {
-    border-radius: 0; 
+    border-radius: 0;
 }
 
 .input-group-prepend {
-    margin-right: -1px; 
-    height: 38px; 
+    margin-right: -1px;
+    height: 38px;
 }
 
 .input-group-append {
-    margin-left: -1px; 
-    height: 38px;  
+    margin-left: -1px;
+    height: 38px;
 }
 
 .checkOut-btn {
@@ -80,7 +80,7 @@
 }
 
 .checkOut-btn:hover {
-    background-color: #28a745;  
+    background-color: #28a745;
 }
 
 
@@ -94,7 +94,7 @@
         <div class="card mb-4">
           <div class="card-header py-3">
             <h5 class="mb-0">My Cart - <?= h($totalQuantity) ?> Items</h5>
-            
+
           </div>
           <div class="card-body">
           <?php if (!empty($cart->cart_items)) : ?>
@@ -104,18 +104,19 @@
               <div class="col-lg-3 col-md-12 mb-4 mb-lg-0">
                 <!-- Image -->
                 <div class="bg-image hover-overlay hover-zoom ripple rounded" data-mdb-ripple-color="light">
-                  
+
 
                     <?= $this->Html->link(
                         $this->Html->image('product-img/' . h($cartItem->product->image1), ['alt' => 'Product Image', 'class' => 'w-100']),
                         ['controller' => 'Products', 'action' => 'view', $cartItem->product->id],
-                        ['escape' => false] 
+                        ['escape' => false]
                     ) ?>
 
                 </td>
                   <a href="#!">
                     <div class="mask" style="background-color: rgba(251, 251, 251, 0.2)"></div>
                   </a>
+
                 </div>
                 <!-- Image -->
               </div>
@@ -125,11 +126,11 @@
                 <p><strong><?= $this->Html->link(
                     h($cartItem->product->name),
                     ['controller' => 'Products', 'action' => 'view', $cartItem->product->id],
-                    ['style' => 'color: black;'] 
+                    ['style' => 'color: black;']
                 ) ?></strong></p>
                 <p>Category: <?= h($cartItem->product->subcategory->category->name) ?>, <?= h($cartItem->product->subcategory->name) ?> </p>
                 <?= $this->Form->postLink(__('Remove'), ['controller' => 'CartItems', 'action' => 'delete', $cartItem->id]) ?>
-                
+
                 <!-- Data -->
               </div>
 
@@ -181,21 +182,21 @@
 
                 <!-- Quantity -->
 
-                
+
               </div>
             </div>
             <!-- Single item -->
-           
+
 
             <hr class="my-4" />
             <?php endforeach; ?>
             <?php endif; ?>
 
-            
+
           </div>
         </div>
-        
-        
+
+
       </div>
       <div class="col-md-4">
         <div class="card mb-4">
@@ -225,13 +226,13 @@
               </li>
             </ul>
 
-            <button type="button" data-mdb-button-init data-mdb-ripple-init class="btn btn-primary btn-lg btn-block checkOut-btn">
-              Go to checkout
-            </button>
+              <button type="button" onclick="redirectToPaymentPage()" class="btn btn-primary btn-lg btn-block checkOut-btn">
+                  Go to checkout
+              </button>
           </div>
         </div>
-        
-<?= $this->Html->image('icon/payment.jpg', ['alt' => 'Payment Icon', 'class' => 'me-2', 'style' => 'max-width:100%; height:auto;']) ?>
+
+<?= $this->Html->image('icon/payment.jpg', ['alt' => 'Payments Icon', 'class' => 'me-2', 'style' => 'max-width:100%; height:auto;']) ?>
 <br>
 <hr>
         <div class="content-asset">
@@ -270,8 +271,11 @@
       </div>
     </div>
   </div>
+    <script>
+        function redirectToPaymentPage() {
+            window.location.href = '<?= $this->Url->build(['controller' => 'Payments', 'action' => 'view', $cart->id]) ?>';
+        }
+
+    </script>
 </section>
-
-
-
 
