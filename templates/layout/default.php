@@ -86,72 +86,37 @@ $cakeDescription = 'Craft Haven';
 <body>
 
     <header>
+
         <!-- Navbar -->
-        <nav class="navbar navbar-expand-lg">
-            <div class="container">
-                <?= $this->Html->image('icon/logo.jpg', ['alt' => 'Craft Haven Icon', 'class' => 'me-2', 'style' => 'height:60px;']) ?>
-
-
-
-                <div class="offcanvas offcanvas-end" tabindex="-1" id="offcanvasNavbar"
-                    aria-labelledby="offcanvasNavbarLabel">
-                    <div class="offcanvas-header">
-                        <h5 class="offcanvas-title" id="offcanvasNavbarLabel">Craft Haven</h5>
-                        <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
-                    </div>
-                    <div class="offcanvas-body">
-                        <ul class="navbar-nav justify-content-center flex-grow-1 pe-3">
-                            <li class="nav-item">
-                                <?= $this->Html->link(
-            'Home',
-            ['controller' => 'Products', 'action' => 'home', 'home'],
-            [
-                'class' => 'nav-link mx-lg-2' . ($this->request->getParam('controller') === 'Products' && $this->request->getParam('action') === 'home' ? ' active' : ''),
-                'aria-current' => ($this->request->getParam('controller') === 'Products' && $this->request->getParam('action') === 'index' ? 'page' : null)
-            ]
-        ) ?>
-                            </li>
-                            <li class="nav-item">
-                                <?= $this->Html->link(
-            'All Products',
-            ['controller' => 'Products', 'action' => 'index', 'index'],
-            [
-                'class' => 'nav-link mx-lg-2' . ($this->request->getParam('controller') === 'Products' && $this->request->getParam('action') === 'index' ? ' active' : '')
-            ]
-        ) ?>
-                            </li>
-                            <li class="nav-item">
-                                <?= $this->Html->link(
-            'About Us',
-            ['controller' => 'Products', 'action' => 'aboutus', 'about'],
-            [
-                'class' => 'nav-link mx-lg-2' . ($this->request->getParam('controller') === 'Products' && $this->request->getParam('action') === 'aboutus' ? ' active' : '')
-            ]
-        ) ?>
-                            </li>
-                            <li class="nav-item">
-                                <?= $this->Html->link(
-            'Contact Us',
-            ['controller' => 'Contactus', 'action' => 'index', 'index'],
-            [
-                'class' => 'nav-link mx-lg-2' . ($this->request->getParam('controller') === 'Products' && $this->request->getParam('action') === 'contactus' ? ' active' : '')
-            ]
-        ) ?>
-                            </li>
-                        </ul>
-
-
-                    </div>
+    <nav class="navbar navbar-expand-lg">
+        <div class="container">
+            <?= $this->Html->image('icon/logo.jpg', ['alt' => 'Craft Haven Icon', 'class' => 'me-2', 'style' => 'height:60px;']) ?>
+            <!-- Offcanvas for mobile menu -->
+            <div class="offcanvas offcanvas-end" tabindex="-1" id="offcanvasNavbar" aria-labelledby="offcanvasNavbarLabel">
+                <div class="offcanvas-header">
+                    <h5 class="offcanvas-title" id="offcanvasNavbarLabel">Craft Haven</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
                 </div>
+                <div class="offcanvas-body">
+                    <ul class="navbar-nav justify-content-center flex-grow-1 pe-3">
+                        <li class="nav-item">
+                            <?= $this->Html->link('Home', ['controller' => 'Products', 'action' => 'home', 'home'], ['class' => 'nav-link mx-lg-2' . ($this->request->getParam('controller') === 'Products' && $this->request->getParam('action') === 'home' ? ' active' : '')]) ?>
+                        </li>
+                        <li class="nav-item">
+                            <?= $this->Html->link('All Products', ['controller' => 'Products', 'action' => 'index', 'index'], ['class' => 'nav-link mx-lg-2' . ($this->request->getParam('controller') === 'Products' && $this->request->getParam('action') === 'index' ? ' active' : '')]) ?>
+                        </li>
+                        <li class="nav-item">
+                            <?= $this->Html->link('About Us', ['controller' => 'Products', 'action' => 'aboutus', 'about'], ['class' => 'nav-link mx-lg-2' . ($this->request->getParam('controller') === 'Products' && $this->request->getParam('action') === 'aboutus' ? ' active' : '')]) ?>
+                        </li>
+                        <li class="nav-item">
+                            <?= $this->Html->link('Contact Us', ['controller' => 'Contactus', 'action' => 'index', 'index'], ['class' => 'nav-link mx-lg-2' . ($this->request->getParam('controller') === 'Products' && $this->request->getParam('action') === 'contactus' ? ' active' : '')]) ?>
+                        </li>
 
 
-
-                <ul class="navbar-nav">
-                    <?php
+                        <?php
                 $identity = $this->request->getAttribute('identity');
                 if ($identity && $identity->role != 'admin') {
-                    echo '<ul class="navbar-nav ms-auto">';
-                    echo '<div class="d-flex align-items-center">';
+                    
                     // user is customer
                     echo '<li class="nav-item dropdown">';
                 echo $this->Html->link(
@@ -171,20 +136,7 @@ $cakeDescription = 'Craft Haven';
                 echo '</ul>';
                 echo '</li>';
 
-                // cart button
-                // cart button
-                echo '<li class="nav-item" style="margin-left: 10px;">';
-                echo $this->Html->link(
-                '<button class="btn btn-outline-dark" type="button">
-                    <i class="fas fa-shopping-cart"></i>
-                    <span class="badge bg-dark text-white ms-1 rounded-pill">' . $totalQuantity . '</span>
-                </button>',
-                ['controller' => 'Carts', 'action' => 'view', $identity->id],
-                ['escape' => false, 'class' => 'btn-link'] // Add any additional classes you need for styling
-                );
-                echo '</li>';
-                echo '</div>';
-                echo '</ul>';
+                
                 } else if($identity && $identity->role == 'admin'){
                     // user is admin
                     echo '<li class="nav-item dropdown">';
@@ -204,49 +156,43 @@ $cakeDescription = 'Craft Haven';
                     echo '<li>' . $this->Html->link('Logout', ['controller' => 'Users', 'action' => 'logout'], ['class' => 'dropdown-item']) . '</li>';
                     echo '</ul>';
                     echo '</li>';
-
+                    
                 }
-                else {
-                    echo '<ul class="navbar-nav ms-auto">';
-                    echo '<div class="d-flex align-items-center">';
-                    // Login button remains as is
-                    echo '<li class="nav-item">';
-                    echo $this->Html->link(
-                        'Login',
-                        ['controller' => 'Users', 'action' => 'login'],
-                        ['class' => 'login-button']
-                    );
-                    echo '</li>';
-
-                    // // cart button
-                    // echo '<li class="nav-item" style="margin-left: 10px;">';
-                    // echo $this->Html->link(
-                    // '<button class="btn btn-outline-dark" type="button">
-                    //     <i class="fas fa-shopping-cart"></i>
-                    //     <span class="badge bg-dark text-white ms-1 rounded-pill">0</span>
-                    // </button>',
-                    // ['controller' => 'Carts', 'action' => 'index'],
-                    // ['escape' => false, 'class' => 'btn-link'] // Add any additional classes you need for styling
-                    // );
-                    // echo '</li>';
-                    // echo '</div>';
-                    // echo '</ul>';
-
-                }
+                
             ?>
 
 
 
 
-                </ul>
-
-                <button class="navbar-toggler pe-0" type="button" data-bs-toggle="offcanvas"
-                    data-bs-target="#offcanvasNavbar" aria-controls="offcanvasNavbar" aria-label="Toggle navigation">
-                    <span class="navbar-toggler-icon"></span>
-                </button>
-
+                    </ul>
+                </div>
             </div>
-        </nav>
+
+            <?php
+            $identity = $this->request->getAttribute('identity');
+            if ($identity) {
+                if ($identity->role != 'admin') {
+                    // Display for logged-in customers
+                    echo $this->Html->link(
+                        '<button class="btn btn-outline-dark" type="button"><i class="fas fa-shopping-cart"></i><span class="badge bg-dark text-white ms-1 rounded-pill">' . $totalQuantity . '</span></button>',
+                        ['controller' => 'Carts', 'action' => 'view', $identity->id],
+                        ['escape' => false, 'class' => 'btn-link']
+                    );
+                } else {
+                    // Display for admin
+                    echo $this->Html->link('Dashboard', ['controller' => 'Products', 'action' => 'alldata'], ['class' => 'nav-link mx-lg-2']);
+                }
+            } else {
+                // Display for guests
+                echo $this->Html->link('Login', ['controller' => 'Users', 'action' => 'login'], ['class' => 'nav-link mx-lg-2']);
+            }
+            ?>
+
+            <button class="navbar-toggler pe-0" type="button" data-bs-toggle="offcanvas" data-bs-target="#offcanvasNavbar" aria-controls="offcanvasNavbar" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+        </div>
+    </nav>
         <!-- End Navbar -->
 
 

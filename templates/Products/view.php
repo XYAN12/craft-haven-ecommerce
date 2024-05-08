@@ -180,9 +180,13 @@
             <h3><?= h($product->name) ?></h3>
             <br><br>
             <p><strong>Price:</strong> <?= $this->Number->currency($product->price) ?></p>
+            <p><strong>Availability:</strong>
+                <?= $product->stock > 0 ? '<i class="fas fa-check" style="color: #63E6BE;"></i> In Stock' : '<i class="fas fa-times" style="color: #e23636;"></i> Out of Stock' ?>
+            </p>
+
 
             <?= $this->Html->link(__('Review Product'), ['controller' => 'ProductReviews', 'action' => 'review', $product->id], ['class' => 'btn btn-primary', 'role' => 'button']) ?>
-
+            <p></p>
             <!-- select quantity -->
 
             <p>Quantity</p>
