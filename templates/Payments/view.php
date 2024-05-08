@@ -395,16 +395,42 @@
             autoclose: true,
         });
 
+        $('.payment-method').click(function() {
+            const target = $(this).data('target');
+            if (target === 'credit-card') {
+                // 显示"Card Number"、"CVV2"和"Expiry Date (MM/YY)"输入框
+                $('#credit-card-content').show();
+
+                // 清空PayPal登录成功消息
+                $('#paypal-content').html('<p>Login to your <a href="#" id="paypal-login-link">PayPal account</a> to complete the payment.</p>');
+            }
+        });
+
         $('#paypal-login-link').click(function(e) {
             e.preventDefault();
             $('#paypalLoginModal').modal('show');
         });
 
-        // Handle PayPal login button click
-        $('#paypalLoginBtn').click(function() {
-            // Simulate a successful login
+// 当关闭弹窗按钮被点击时隐藏弹窗
+        $('#paypalLoginModal .close').click(function() {
             $('#paypalLoginModal').modal('hide');
-            alert('Login successful!');
+        });
+
+// 当关闭按钮被点击时隐藏弹窗
+        $('#paypalLoginModal .btn-secondary').click(function() {
+            $('#paypalLoginModal').modal('hide');
+        });
+
+// Handle PayPal login button click
+        $('#paypalLoginBtn').click(function() {
+            // Hide credit card fields
+            $('#credit-card-content').hide();
+
+            // Show PayPal login success message
+            $('#paypal-content').html('<p>Login PayPal successful!</p>');
+
+            // Hide modal
+            $('#paypalLoginModal').modal('hide');
         });
 
 
@@ -433,19 +459,35 @@
         // Initialize payment success flag
         let paymentSuccess = false;
 
-        // Check card number length
-        const cardNumber = $('#card-number').val().trim();
-        if (cardNumber.length !== 16) {
-            alert('Please enter a valid 16-digit card number.');
-        } else {
-            // Check CVV length
-            const cvv = $('#cvv').val().trim();
-            if (cvv.length !== 3) {
-                alert('Please enter a valid 3-digit CVV.');
+        // Check if either delivery or pickup text is visible
+        const isDeliveryTextVisible = $('#delivery-address-container').is(':visible');
+        const isPickupTextVisible = $('#pickup-address-container').is(':visible');
+
+        if (!isDeliveryTextVisible && !isPickupTextVisible) {
+            alert('Please select either Delivery or Pick Up.');
+            return;
+        }
+
+        // Check if credit card fields are visible
+        const isCreditCardVisible = $('#credit-card-content').is(':visible');
+
+        if (isCreditCardVisible) {
+            // Credit card fields are visible, validate them
+            const cardNumber = $('#card-number').val().trim();
+            if (cardNumber.length !== 16) {
+                alert('Please enter a valid 16-digit card number.');
             } else {
-                // If all validations pass, set payment success flag to true
-                paymentSuccess = true;
+                const cvv = $('#cvv').val().trim();
+                if (cvv.length !== 3) {
+                    alert('Please enter a valid 3-digit CVV.');
+                } else {
+                    // If all validations pass, set payment success flag to true
+                    paymentSuccess = true;
+                }
             }
+        } else {
+            // Credit card fields are hidden, assume PayPal login was successful
+            paymentSuccess = true;
         }
 
         if (paymentSuccess) {
