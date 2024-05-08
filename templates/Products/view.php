@@ -244,7 +244,7 @@
 
 <div class="payment-img">
     <br>
-    <?= $this->Html->image('icon/payment.jpg', ['alt' => 'Payment Icon', 'class' => 'me-2', 'style' => 'max-width:100%; height:auto;']) ?>
+    <?= $this->Html->image('icon/payment.jpg', ['alt' => 'Payments Icon', 'class' => 'me-2', 'style' => 'max-width:100%; height:auto;']) ?>
 </div>
 
         </div>

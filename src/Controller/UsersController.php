@@ -31,6 +31,7 @@ class UsersController extends AppController
     }
 
 
+
     /**
      * get all admin accounts
      */
@@ -80,7 +81,7 @@ class UsersController extends AppController
      */
     public function view($id = null)
     {
-        
+
         if($_SESSION['Auth']->role!='admin'){
             $this->Flash->error(__('Sorry, you do not have access.'));
             return $this->redirect(['action' => 'index']);
@@ -112,8 +113,8 @@ class UsersController extends AppController
                 $this->Flash->error(__('The passwords do not match.'));
             }else{
                 $user = $this->Users->patchEntity($user, $data);
-                $user->role = 'customer'; 
-        
+                $user->role = 'customer';
+
                 if ($this->Users->save($user)) {
                      // Prepare a personalized greeting
                         $fullName = $user->first_name . ' ' . $user->last_name;
@@ -123,11 +124,11 @@ class UsersController extends AppController
                         // Create a cart for the new user when register
                         $cartsTable = TableRegistry::getTableLocator()->get('Carts');
                         $cart = $cartsTable->newEmptyEntity();
-                        $cart->user_id = $user->id; 
+                        $cart->user_id = $user->id;
                         if ($cartsTable->save($cart)) {
                             // created new cart for the customer
-                        } 
-                    
+                        }
+
 
                     $this->Flash->success(__($message));
 
@@ -143,7 +144,7 @@ class UsersController extends AppController
             }
             //$this->Flash->error(__('The user could not be saved. Please, try again.'));
         }
-    
+
 
         $this->set(compact('user'));
     }
@@ -171,7 +172,7 @@ class UsersController extends AppController
             }else{
                 $user = $this->Users->patchEntity($user, $data);
                 $user->role = 'admin';  // Set the user role to 'admin' by default
-        
+
                 if ($this->Users->save($user)) {
                     $this->Flash->success(__('The admin has been saved.'));
 
@@ -187,7 +188,7 @@ class UsersController extends AppController
             }
             //$this->Flash->error(__('The user could not be saved. Please, try again.'));
         }
-    
+
 
         $this->set(compact('user'));
     }
@@ -234,8 +235,8 @@ class UsersController extends AppController
                 }
         }
         //$this->Flash->error(__('The user could not be saved. Please, try again.'));
-            
-        
+
+
         }
         $this->set(compact('user'));
     }
@@ -251,7 +252,7 @@ class UsersController extends AppController
             return $this->redirect(['action' => 'index']);
         }
 
-        
+
 
 
         $user = $this->Users->get($id, contain: []);
@@ -279,8 +280,8 @@ class UsersController extends AppController
                 }
         }
         //$this->Flash->error(__('The user could not be saved. Please, try again.'));
-            
-        
+
+
         }
         $this->set(compact('user'));
     }
@@ -318,7 +319,7 @@ class UsersController extends AppController
     }
 
     $this->request->allowMethod(['post', 'delete']);
-    
+
     // Fetch the user to be deleted
     $user = $this->Users->get($id);
     $role = $user->role; // Get the role of the user to be deleted
@@ -355,7 +356,7 @@ class UsersController extends AppController
 public function login()
 {
     //$this->Authorization->skipAuthorization();
-    
+
 
     $this->request->allowMethod(['get', 'post']);
     $result = $this->Authentication->getResult();
@@ -363,7 +364,7 @@ public function login()
     if ($result && $result->isValid()) {
 
         $identity = $this->Authentication->getIdentity();
-        
+
         // Get user role from the authentication identity data
         $role = $identity->role;  // Assuming role is accessible in the user entity/object
 
@@ -383,7 +384,7 @@ public function login()
         }
 
 
-        
+
 
         return $this->redirect($redirect);
     }

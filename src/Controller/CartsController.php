@@ -45,7 +45,7 @@ class CartsController extends AppController
     public function view($userId){
         $data = $this->request->getData();
 
-        
+
         $cart = $this->Carts->find()
             ->where(['user_id' => $userId])
             ->contain(['Users', 'CartItems.Products.Subcategories.Categories'])
@@ -57,15 +57,15 @@ class CartsController extends AppController
                     $totalPrice += $item->quantity * $item->product->price;
                 }
             }
-        
-            $shippingFee = 12.00; 
+
+            $shippingFee = 12.00;
             if ($totalPrice < 200) {
                 $totalAmount = $totalPrice + $shippingFee;
             } else {
                 $shippingFee = 0.00;
                 $totalAmount = $totalPrice;
             }
-        
+
             $this->set(compact('cart', 'totalPrice', 'totalAmount', 'shippingFee'));
     }
 
