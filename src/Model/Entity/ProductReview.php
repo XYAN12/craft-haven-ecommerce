@@ -9,9 +9,10 @@ use Cake\ORM\Entity;
  * ProductReview Entity
  *
  * @property int $review_id
- * @property int|null $user_id
- * @property int|null $product_id
+ * @property int|null $userid
+ * @property int|null $productid
  * @property int|null $rating
+ * @property string|null $review_text
  * @property \Cake\I18n\DateTime $review_date
  *
  * @property \App\Model\Entity\User $user
@@ -29,9 +30,10 @@ class ProductReview extends Entity
      * @var array<string, bool>
      */
     protected array $_accessible = [
-        'user_id' => true,
-        'product_id' => true,
+        'userid' => true,
+        'productid' => true,
         'rating' => true,
+        'review_text' => true,
         'review_date' => true,
         'user' => true,
         'product' => true,

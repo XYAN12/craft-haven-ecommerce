@@ -19,16 +19,16 @@
             <h3><?= h($productReview->review_id) ?></h3>
             <table>
                 <tr>
-                    <th><?= __('User') ?></th>
-                    <td><?= $productReview->hasValue('user') ? $this->Html->link($productReview->user->first_name, ['controller' => 'Users', 'action' => 'view', $productReview->user->id]) : '' ?></td>
-                </tr>
-                <tr>
-                    <th><?= __('Product') ?></th>
-                    <td><?= $productReview->hasValue('product') ? $this->Html->link($productReview->product->name, ['controller' => 'Products', 'action' => 'view', $productReview->product->id]) : '' ?></td>
-                </tr>
-                <tr>
                     <th><?= __('Review Id') ?></th>
                     <td><?= $this->Number->format($productReview->review_id) ?></td>
+                </tr>
+                <tr>
+                    <th><?= __('Userid') ?></th>
+                    <td><?= $productReview->userid === null ? '' : $this->Number->format($productReview->userid) ?></td>
+                </tr>
+                <tr>
+                    <th><?= __('Productid') ?></th>
+                    <td><?= $productReview->productid === null ? '' : $this->Number->format($productReview->productid) ?></td>
                 </tr>
                 <tr>
                     <th><?= __('Rating') ?></th>
@@ -39,6 +39,12 @@
                     <td><?= h($productReview->review_date) ?></td>
                 </tr>
             </table>
+            <div class="text">
+                <strong><?= __('Review Text') ?></strong>
+                <blockquote>
+                    <?= $this->Text->autoParagraph(h($productReview->review_text)); ?>
+                </blockquote>
+            </div>
         </div>
     </div>
 </div>

@@ -24,9 +24,10 @@
             <fieldset>
                 <legend><?= __('Edit Product Review') ?></legend>
                 <?php
-                    echo $this->Form->control('user_id', ['options' => $users, 'empty' => true]);
-                    echo $this->Form->control('product_id', ['options' => $products, 'empty' => true]);
+                    echo $this->Form->control('userid');
+                    echo $this->Form->control('productid');
                     echo $this->Form->control('rating');
+                    echo $this->Form->control('review_text');
                     echo $this->Form->control('review_date');
                 ?>
             </fieldset>

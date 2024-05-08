@@ -181,17 +181,8 @@
             <br><br>
             <p><strong>Price:</strong> <?= $this->Number->currency($product->price) ?></p>
 
-            <?= $this->Html->link(
-                '<i class="far fa-star"></i> Review', // Review button text with star icon
-                ['controller' => 'ProductReviews', 'action' => 'add', $product->id], // Link to the add action of ProductReviews controller with product id
-                ['class' => 'btn btn-outline-primary add-review-btn', 'role' => 'button', 'escape' => false] // Bootstrap button classes
-            ); ?>
+            <?= $this->Html->link(__('Review Product'), ['controller' => 'ProductReviews', 'action' => 'review', $product->id], ['class' => 'btn btn-primary', 'role' => 'button']) ?>
 
-
-            <p><strong>Availability:</strong>
-                <?= $product->stock > 0 ? '<i class="fas fa-check" style="color: #63E6BE;"></i> In Stock' : '<i class="fas fa-times" style="color: #e23636;"></i> Out of Stock' ?>
-
-            </p>
             <!-- select quantity -->
 
             <p>Quantity</p>
