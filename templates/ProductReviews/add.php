@@ -5,7 +5,18 @@
         <legend><?= __('Product Review') ?></legend>
         <?= $this->Form->control('userid', ['type' => 'hidden', 'value' => $loggedInUserId]) ?>
         <?= $this->Form->control('productid', ['type' => 'hidden', 'value' => $productId]) ?>
-        <?= $this->Form->control('rating', ['label' => 'Rating (1-5)']) ?>
+        <div class="form-group">
+            <?= $this->Form->label('Rating', null, ['class' => 'control-label']) ?>
+            <?= $this->Form->select(
+                'rating',
+                [0 => '0 Stars', 1 => '1 Star', 2 => '2 Stars', 3 => '3 Stars', 4 => '4 Stars', 5 => '5 Stars'],
+                ['class' => 'form-control']
+            ) ?>
+        </div>
+        <div class="form-group">
+            <?= $this->Form->label('Review Text', null, ['class' => 'control-label']) ?>
+            <?= $this->Form->textarea('review_text', ['class' => 'form-control', 'rows' => '3']) ?>
+        </div>
         <?= $this->Form->control('review_date', ['type' => 'hidden', 'value' => date('Y-m-d H:i:s')]) ?>
     </fieldset>
     <?= $this->Form->button(__('Submit'), ['class' => 'btn btn-primary']) ?>

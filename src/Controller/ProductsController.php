@@ -24,16 +24,16 @@ class ProductsController extends AppController
     public function index() {
         // Get instance of the Products table
         $productsTable = TableRegistry::getTableLocator()->get('Products');
-    
+
         // Start with all products
         $query = $productsTable->find();
-    
+
         // Handle search keyword
         if (!empty($this->request->getQuery('keyword'))) {
             $keyword = $this->request->getQuery('keyword');
             $query->where(['name LIKE' => '%' . $keyword . '%']);
         }
-    
+
         // Handle category and subcategory filters
 
 
@@ -43,14 +43,14 @@ class ProductsController extends AppController
                 return $q->where(['Categories.id IN' => $categoryIds]);
             });
         }
-    
+
         if (!empty($this->request->getQuery('subcategories'))) {
             $subcategoryIds =$this->request->getQuery('subcategories');
             $query->matching('Subcategories', function ($q) use ($subcategoryIds) {
                 return $q->where(['Subcategories.id IN' => $subcategoryIds]);
             });
         }
-    
+
         // Handle price range filter
         $minPrice =$this->request->getQuery('minPrice');
         $maxPrice = $this->request->getQuery('maxPrice');
@@ -60,7 +60,7 @@ class ProductsController extends AppController
                 'price <=' => $maxPrice
             ]);
         }
-    
+
         // Handle sorting
         $sort = $this->request->getQuery('sort');
         if ($sort === 'asc') {
@@ -68,12 +68,12 @@ class ProductsController extends AppController
         } else if ($sort === 'desc') {
             $query->order(['price' => 'DESC']);
         }
-    
+
         // Execute the query and pass results to the view
         $products = $query->all();
         //var_dump($products);
         $this->set(compact('products'));
-    
+
         // Get instances of Categories table for filtering options
         $categoriesTable = TableRegistry::getTableLocator()->get('Categories');
 $categories = $categoriesTable->find('all')
@@ -84,28 +84,28 @@ $categories = $categoriesTable->find('all')
             'Subcategories.name',
             'product_count' => $q->func()->count('Products.id')
         ])
-        ->leftJoinWith('Products') 
+        ->leftJoinWith('Products')
         ->group(['Subcategories.category_id', 'Subcategories.id']); // Group by both category_id and subcategory_id
     }]);
 
         $this->set(compact('categories'));
-    
+
         // Determine price range dynamically
         $priceRange = $productsTable->find()
             ->select(['min_price' => $query->func()->min('price'),
                      'max_price' => $query->func()->max('price')])
             ->first();
-        
+
             if ($priceRange) {
-                $priceRange->min_price -= 1;  
-                $priceRange->max_price += 1;  
+                $priceRange->min_price -= 1;
+                $priceRange->max_price += 1;
             }
 
-            
+
         $this->set('priceRange', $priceRange);
     }
 
-     
+
 
 
     /**
@@ -120,7 +120,29 @@ $categories = $categoriesTable->find('all')
         //$this->Authorization->skipAuthorization();
 
         $product = $this->Products->get($id, contain: ['CartItems', 'OrderItems']);
-        $this->set(compact('product'));
+
+        // Calculate the average rating and total number of reviews for the product
+        $reviewStats = $this->calculateReviewStats($id);
+
+        $this->set(compact('product', 'reviewStats'));
+    }
+
+    private function calculateReviewStats($productId)
+    {
+        $productReviewsTable = TableRegistry::getTableLocator()->get('ProductReviews');
+
+        $query = $productReviewsTable->find();
+
+        $reviewStats = $query
+            ->select([
+                'average_rating' => $query->func()->avg('rating'),
+                'total_reviews' => $query->func()->count('*')
+            ])
+            ->where(['productid' => $productId])
+            ->first()
+            ->toArray();
+
+        return $reviewStats;
     }
 
 
@@ -395,8 +417,8 @@ $categories = $categoriesTable->find('all')
         $products = $this->Products->find('all', [
     'contain' => ['Subcategories']
 ]);
-     
-        
+
+
 
         $this->set(compact('products'));
     }

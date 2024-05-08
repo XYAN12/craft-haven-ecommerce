@@ -181,7 +181,27 @@
             <br><br>
             <p><strong>Price:</strong> <?= $this->Number->currency($product->price) ?></p>
 
-            <?= $this->Html->link(__('Review Product'), ['controller' => 'ProductReviews', 'action' => 'review', $product->id], ['class' => 'btn btn-primary', 'role' => 'button']) ?>
+            <!-- Add a check to display average rating and number of reviews if rating is greater than 0 -->
+            <?php if ($reviewStats['average_rating'] > 0) : ?>
+                <p><strong>Rating:</strong> <?= number_format($reviewStats['average_rating'], 1) ?>/5
+                    (<strong>Reviews:</strong> <?= $reviewStats['total_reviews'] ?>)</p>
+            <?php endif; ?>
+
+
+            <?php
+            // Check if the user is logged in
+            $identity = $this->request->getAttribute('identity');
+            if (!$identity) {
+                // Display a message indicating that the user must be logged in
+                echo '<div class="alert alert-warning mt-3" role="alert">';
+                echo 'You must be logged in to review this product.';
+                echo '</div>';
+            } else {
+                // User is logged in, display the review button
+                echo $this->Html->link(__('Review Product'), ['controller' => 'ProductReviews', 'action' => 'review', $product->id], ['class' => 'btn btn-primary', 'role' => 'button']);
+            }
+            ?>
+
 
             <!-- select quantity -->
 

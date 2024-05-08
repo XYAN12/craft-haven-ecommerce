@@ -56,6 +56,7 @@ class ProductReviewsController extends AppController
             $productReview->userid = $loggedInUserId;
             $productReview->productid = $productId; // Set the product ID directly
             $productReview->review_date = FrozenTime::now(); // Assuming you want to set the current date/time for review_date
+
             if ($this->ProductReviews->save($productReview)) {
                 $this->Flash->success(__('The product review has been saved.'));
                 return $this->redirect(['action' => 'review', $productId]);
@@ -154,30 +155,62 @@ class ProductReviewsController extends AppController
         // Pass the product data to the view
         $this->set(compact('product'));
 
+        // Get the logged-in user's ID
+        $loggedInUserId = $this->Authentication->getIdentity()->id;
+
         // Handle the review form submission
         if ($this->request->is('post')) {
             $productReview = $this->ProductReviews->newEmptyEntity();
             $productReview->productid = $productId;
-            $productReview->userid = $this->Authentication->getIdentity()->id; // Assuming you are using authentication
+            $productReview->userid = $loggedInUserId; // Assuming you are using authentication
             $productReview = $this->ProductReviews->patchEntity($productReview, $this->request->getData());
             if ($this->ProductReviews->save($productReview)) {
                 $this->Flash->success(__('Your review has been saved.'));
+                // Update the average rating for the product
+                $this->updateAverageRating($productId);
                 return $this->redirect(['controller' => 'Products', 'action' => 'view', $productId]);
             }
             $this->Flash->error(__('Your review could not be saved. Please, try again.'));
         }
 
         try {
-            // Load product reviews paginated by 10 per page
-            $productReviews = $this->paginate($this->ProductReviews->find('all')->where(['productid' => $productId]));
+            // Load product reviews paginated by 10 per page including review_text
+            $productReviews = $this->paginate(
+                $this->ProductReviews->find('all')
+                    ->select(['review_id', 'userid', 'productid', 'rating', 'review_date', 'review_text'])
+                    ->where(['productid' => $productId])
+            );
 
             // Pass paginated product reviews to the view
-            $this->set(compact('productReviews'));
+            $this->set(compact('productReviews', 'loggedInUserId'));
+
+            // Calculate the average rating for the product
+            $averageRating = $this->ProductReviews->find()
+                ->select(['average_rating' => 'AVG(rating)'])
+                ->where(['productid' => $productId])
+                ->first()
+                ->average_rating;
+
+            $this->set(compact('averageRating'));
+
         } catch (RecordNotFoundException $e) {
             // Handle the case where the product with the provided ID is not found
             $this->Flash->error(__('Product not found.'));
             return $this->redirect(['controller' => 'Products', 'action' => 'index']);
         }
+
+    }
+    private function updateAverageRating($productId)
+    {
+        $averageRating = $this->ProductReviews->find()
+            ->select(['average_rating' => 'AVG(rating)'])
+            ->where(['productid' => $productId])
+            ->first()
+            ->average_rating;
+
+        $product = $this->ProductReviews->Products->get($productId);
+        $product->average_rating = $averageRating;
+        $this->ProductReviews->Products->save($product);
     }
 
 }
