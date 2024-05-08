@@ -259,7 +259,7 @@
 <div>
 <div class="sub-heading">Need help?</div>
 <p class="sub-text">
-    <?= $this->Html->link('Contact us', ['controller' => 'Products', 'action' => 'contactus']) ?>
+    <?= $this->Html->link('Contact us', ['controller' => 'Contactus', 'action' => 'index']) ?>
     if you have any questions or concerns.
 </p>
 
