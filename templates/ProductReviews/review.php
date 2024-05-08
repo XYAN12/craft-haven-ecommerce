@@ -22,7 +22,6 @@
                 <td><?= h($review->rating) ?></td>
                 <td><?= h($review->review_date) ?></td>
                 <td class="actions">
-                    <?= $this->Html->link(__('View'), ['action' => 'view', $review->review_id], ['class' => 'btn btn-info btn-sm']) ?>
                     <?= $this->Html->link(__('Edit'), ['action' => 'edit', $review->review_id], ['class' => 'btn btn-primary btn-sm']) ?>
                     <?= $this->Form->postLink(__('Delete'), ['action' => 'delete', $review->review_id], ['confirm' => __('Are you sure you want to delete # {0}?', $review->review_id), 'class' => 'btn btn-danger btn-sm']) ?>
                 </td>
