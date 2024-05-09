@@ -28,7 +28,7 @@
                 <?= nl2br(h($contactUs->message)) ?>
             </div>
             <div class="mt-3">
-                <?= $this->Html->link(__('Back'), ['action' => 'index'], ['class' => 'btn btn-secondary']) ?>
+                <?= $this->Html->link(__('Back'), ['action' => 'admin_view'], ['class' => 'btn btn-secondary']) ?>
                 <?= $this->Form->postLink(__('Delete'), ['action' => 'delete', $contactUs->id], ['confirm' => __('Are you sure you want to delete this inquiry?'), 'class' => 'btn btn-danger']) ?>
             </div>
         </div>

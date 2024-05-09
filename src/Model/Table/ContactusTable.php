@@ -56,26 +56,22 @@ class ContactusTable extends Table
             ->notEmptyString('email');
 
         $validator
-            ->scalar('message')
-            ->requirePresence('message', 'create')
-            ->notEmptyString('message');
-
-        $validator
-            ->dateTime('created_at')
-            ->notEmptyDateTime('created_at');
-
-        $validator
             ->requirePresence('heading', 'create')
             ->notEmptyString('heading', 'Subject is required.')
-            ->maxLength('heading', 80, 'Subject must not exceed 200 characters.');
+            ->maxLength('heading', 80, 'Subject must not exceed 80 characters.');
 
         $validator
+            ->scalar('message')
             ->requirePresence('message', 'create')
-            ->notEmptyString('message', 'Message is required.')
+            ->notEmptyString('message')
             ->add('message', 'wordLimit', [
                 'rule' => ['maxLengthWords', 500],
                 'message' => 'Message must not exceed 500 words.'
             ]);
+
+        $validator
+            ->dateTime('created_at')
+            ->notEmptyDateTime('created_at');
 
         return $validator;
     }
