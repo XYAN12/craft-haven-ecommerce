@@ -182,13 +182,17 @@
             <p><strong>Price:</strong> <?= $this->Number->currency($product->price) ?></p>
             <p><strong>Availability:</strong>
                 <?= $product->stock > 0 ? '<i class="fas fa-check" style="color: #63E6BE;"></i> In Stock' : '<i class="fas fa-times" style="color: #e23636;"></i> Out of Stock' ?>
-            
+
 
             <!-- Add a check to display average rating and number of reviews if rating is greater than 0 -->
             <?php if ($reviewStats['average_rating'] > 0) : ?>
                 <p><strong>Rating:</strong> <?= number_format($reviewStats['average_rating'], 1) ?>/5
                     (<strong>Reviews:</strong> <?= $reviewStats['total_reviews'] ?>)</p>
             <?php endif; ?>
+
+            <br>
+
+            <br>
 
 
             <?php
