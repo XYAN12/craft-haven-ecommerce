@@ -9,7 +9,7 @@
             <?= $this->Form->label('Rating', null, ['class' => 'control-label']) ?>
             <?= $this->Form->select(
                 'rating',
-                [0 => '0 Stars', 1 => '1 Star', 2 => '2 Stars', 3 => '3 Stars', 4 => '4 Stars', 5 => '5 Stars'],
+                [1 => '1 Star', 2 => '2 Stars', 3 => '3 Stars', 4 => '4 Stars', 5 => '5 Stars'],
                 ['class' => 'form-control']
             ) ?>
         </div>
