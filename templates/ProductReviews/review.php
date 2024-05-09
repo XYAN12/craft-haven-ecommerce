@@ -1,6 +1,10 @@
 <div class="container">
     <h3 class="mt-3"><strong><?= __( $product->name) ?></strong></h3>
-    <?= $this->Html->link(__('Add Review'), ['controller' => 'ProductReviews', 'action' => 'add', $product->id], ['class' => 'btn btn-primary float-right']) ?>
+    <div class="d-flex justify-content-end">
+        <?= $this->Html->link(__('Add Review'), ['controller' => 'ProductReviews', 'action' => 'add', $product->id], ['class' => 'btn btn-primary me-2']) ?>
+        <?= $this->Html->link(__('Back'), ['controller' => 'Products', 'action' => 'view', $product->id], ['class' => 'btn btn-primary', 'role' => 'button']) ?>
+    </div>
+   
     <p><strong>Average Rating of Product:</strong> <?= number_format($averageRating, 1) ?>/5</p>
     <table class="table table-striped">
         <thead>
