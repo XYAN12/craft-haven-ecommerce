@@ -47,6 +47,12 @@ class ProductReviewsTable extends Table
             ->dateTime('review_date')
             ->notEmptyDateTime('review_date');
 
+        $validator
+            ->requirePresence('review_text', 'create')
+            ->notEmptyString('review_text', 'Review text is required.')
+            ->maxLength('review_text', 130, 'Review text must not exceed 150 characters.');
+
+
         return $validator;
     }
 }
