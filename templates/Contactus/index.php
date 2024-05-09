@@ -10,8 +10,7 @@
                 <?= $this->Form->control('email', ['label' => 'Email', 'class' => 'form-control']) ?>
             </div>
             <div class="form-group">
-                <?= $this->Form->control('heading', ['label' => 'Subject', 'class' => 'form-control']) ?>
-            </div>
+                <?= $this->Form->control('heading', ['label' => 'Subject', 'class' => 'form-control', 'maxlength' => '80']) ?>            </div>
             <div class="form-group">
                 <?= $this->Form->control('message', ['label' => 'Message', 'class' => 'form-control', 'rows' => '4']) ?>
             </div>
