@@ -20,5 +20,14 @@
         <?= $this->Form->control('review_date', ['type' => 'hidden', 'value' => date('Y-m-d H:i:s')]) ?>
     </fieldset>
     <?= $this->Form->button(__('Submit'), ['class' => 'btn btn-primary']) ?>
+    <?= $this->Html->link(__('Cancel'), 
+    ['controller' => 'ProductReviews', 'action' => 'review', $productId],
+    ['class' => 'btn btn-danger', 'role' => 'button']
+) ?>
     <?= $this->Form->end() ?>
+
+
 </div>
+
+
+
