@@ -27,11 +27,11 @@ class ContactusController extends AppController
         if ($this->request->is('post')) {
             $contact = $this->Contactus->patchEntity($contact, $this->request->getData());
             if ($this->Contactus->save($contact)) {
-                $this->Flash->success(__('Your inquiry has been sent.'));
+                $this->Flash->success(__('Your enquiry has been sent.'));
 
                 return $this->redirect(['action' => 'index']);
             }
-            $this->Flash->error(__('Your inquiry could not be sent. Please, try again.'));
+            $this->Flash->error(__('Your enquiry could not be sent. Please, try again.'));
         }
         $this->set(compact('contact'));
 
@@ -93,9 +93,9 @@ class ContactusController extends AppController
 
         // Attempt to delete the entity
         if ($this->Contactus->delete($contact)) {
-            $this->Flash->success(__('The inquiry has been deleted.'));
+            $this->Flash->success(__('The enquiry has been deleted.'));
         } else {
-            $this->Flash->error(__('The inquiry could not be deleted. Please, try again.'));
+            $this->Flash->error(__('The enquiry could not be deleted. Please, try again.'));
         }
 
         return $this->redirect(['action' => 'admin_view']);

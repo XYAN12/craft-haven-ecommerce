@@ -63,11 +63,7 @@ class ContactusTable extends Table
         $validator
             ->scalar('message')
             ->requirePresence('message', 'create')
-            ->notEmptyString('message')
-            ->add('message', 'wordLimit', [
-                'rule' => ['maxLengthWords', 500],
-                'message' => 'Message must not exceed 500 words.'
-            ]);
+            ->notEmptyString('message');
 
         $validator
             ->dateTime('created_at')
