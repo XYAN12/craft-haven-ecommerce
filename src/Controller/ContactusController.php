@@ -38,6 +38,15 @@ class ContactusController extends AppController
 
     }
 
+    // src/Controller/ContactUsController.php
+    public function beforeFilter(\Cake\Event\EventInterface $event)
+    {
+        parent::beforeFilter($event);
+        $this->Authentication->allowUnauthenticated(['add', 'index']); // CakePHP 4.x with the new authentication plugin
+        // For CakePHP 3.x use the following line instead:
+        // $this->Auth->allow(['add']);
+    }
+
 
 
     /**
