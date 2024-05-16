@@ -163,7 +163,7 @@
         echo $this->Form->end();
         ?>
     </div>
-    <input type="text" class="form-control text-center" value="<?= h($cartItem->quantity) ?>" id="quantity" name="quantity">
+    <input type="text" class="form-control text-center" value="<?= h($cartItem->quantity) ?>" id="quantity" name="quantity" readonly style="background-color: white;">
     <div class="input-group-append">
         <?php
         $identity = $this->request->getAttribute('identity');

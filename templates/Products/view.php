@@ -213,15 +213,16 @@
             <!-- select quantity -->
 
             <p>Quantity</p>
-            <div class="input-group mb-3">
-                <div class="input-group-prepend">
-                    <button class="btn btn-outline-secondary" type="button" id="button-minus">-</button>
-                </div>
-                <input type="text" class="form-control text-center" value="1" id="quantity" name="quantity">
-                <div class="input-group-append">
-                    <button class="btn btn-outline-secondary" type="button" id="button-plus">+</button>
-                </div>
-            </div>
+<div class="input-group mb-3">
+    <div class="input-group-prepend">
+        <button class="btn btn-outline-secondary" type="button" id="button-minus">-</button>
+    </div>
+    <input type="text" class="form-control text-center" value="1" id="quantity" name="quantity" readonly style="background-color: white;">
+    <div class="input-group-append">
+        <button class="btn btn-outline-secondary" type="button" id="button-plus">+</button>
+    </div>
+</div>
+
 
 
             <!-- add to cart button -->
