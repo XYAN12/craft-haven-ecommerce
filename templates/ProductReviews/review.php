@@ -31,9 +31,11 @@
         <?php endforeach; ?>
         </tbody>
     </table>
-    <div class="paginator text-center"> <!-- Center align pagination -->
-        <?= $this->Paginator->prev(__('Previous'), ['class' => 'btn btn-secondary btn-sm']) ?>
+    <!--
+    <div class="paginator text-center"> 
+        <?= $this->Paginator->prev(__('Previous'), ['class' => 'btn btn-secondary btn-sm', 'disabled' => !$this->Paginator->hasPrev()]) ?>
         <?= $this->Paginator->numbers(['class' => 'btn btn-secondary btn-sm']) ?>
-        <?= $this->Paginator->next(__('Next'), ['class' => 'btn btn-secondary btn-sm']) ?>
+        <?= $this->Paginator->next(__('Next'), ['class' => 'btn btn-secondary btn-sm', 'disabled' => !$this->Paginator->hasNext()]) ?>
     </div>
+    -->
 </div>
