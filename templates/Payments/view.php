@@ -190,9 +190,38 @@
                             </div>
 
                             <!-- Delivery address container -->
-                            <div id="delivery-address-container" class="mb-3" style="display: none;>
-                                <p id="delivery-address-text">We will use your saved address.</p>
+                            <div id="delivery-address-container" class="mb-3" style="display: none;">
+                                <p id="delivery-address-text"><?= h($userAddress) ?></p>
                             </div>
+                            <div id="original-address-container" class="mb-3" style="display: none;">
+                                <p id="delivery-address-text"><?= h($userAddress) ?></p>
+                            </div>
+
+                            <div class="modal fade" id="addressModal" tabindex="-1" role="dialog" aria-labelledby="addressModalLabel" aria-hidden="true">
+                                <div class="modal-dialog" role="document">
+                                    <div class="modal-content">
+                                        <div class="modal-header">
+                                            <h5 class="modal-title" id="addressModalLabel">Enter New Address</h5>
+                                            <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                                                <span aria-hidden="true">&times;</span>
+                                            </button>
+                                        </div>
+                                        <div class="modal-body">
+                                            <form id="newAddressForm">
+                                                <div class="form-group">
+                                                    <label for="newAddress">New Address</label>
+                                                    <input type="text" class="form-control" id="newAddress" name="newAddress">
+                                                </div>
+                                            </form>
+                                        </div>
+                                        <div class="modal-footer">
+                                            <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancel</button>
+                                            <button type="button" class="btn btn-primary" id="saveNewAddress">Save</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
 
                             <!-- Pickup address container -->
                             <div id="pickup-address-container" class="mb-3" style="display: none;">
@@ -448,10 +477,44 @@
             if (target === 'pickup') {
                 $('#delivery-address-container').hide();
                 $('#pickup-address-container').show();
+                $('#original-address-container').hide();
             } else {
-                $('#delivery-address-container').show();
                 $('#pickup-address-container').hide();
+                $('#original-address-container').show();
+
+                setTimeout(function() {
+                    const confirmUpdate = confirm('Do you want to update your delivery address?');
+                    if (confirmUpdate) {
+                        $('#addressModal').modal('show');
+                    }
+                }, 1000);
             }
+        });
+
+
+
+        $('#saveNewAddress').click(function() {
+            const newAddress = $('#newAddress').val();
+            if (newAddress) {
+                $('#delivery-address-text').text(newAddress);
+                $('#addressModal').modal('hide');
+
+                // 隐藏原有地址容器,显示新地址容器
+                $('#original-address-container').hide();
+                $('#delivery-address-container').show();
+            } else {
+                alert('Please enter a new address.');
+            }
+        });
+
+        $('#addressModal .close').click(function() {
+            $('#addressModal').modal('hide');
+        });
+
+        // 当关闭按钮被点击时隐藏弹窗
+        $('#addressModal .btn-secondary').click(function() {
+            $('#newAddress').val(''); // 清空新地址输入框
+            $('#addressModal').modal('hide');
         });
     });
 

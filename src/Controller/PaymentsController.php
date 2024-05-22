@@ -23,6 +23,7 @@ class PaymentsController extends AppController
                 ->where(['user_id' => $this->Authentication->getIdentity()->get('id')])
                 ->contain(['CartItems.Products'])
                 ->firstOrFail();
+
         } catch (RecordNotFoundException $e) {
             $this->Flash->error(__('Cart not found.'));
             return $this->redirect(['action' => 'index']);
@@ -44,6 +45,10 @@ class PaymentsController extends AppController
             $usersTable = TableRegistry::getTableLocator()->get('Users');
             $user = $usersTable->get($identity->id);
             $userAddress = $user->address;
+            $this->set('userAddress', $userAddress);
+
+
+
             if ($cart->cart_items) {
                 $totalPrice = 0;
                 $shippingFee = 12.00;
