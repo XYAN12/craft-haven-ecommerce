@@ -2,7 +2,7 @@
 
 CakePHP-based demo e-commerce web application for handcrafted products.
 
-For Chinese documentation, see [README.zh-CN.md](docs/screenshots/README.zh-CN.md).
+For Chinese documentation, see [README.zh-CN.md](README.zh-CN.md).
 
 ## Table of Contents
 
