@@ -182,7 +182,7 @@ hr {
 
 </head>
 <body>
-    <header class="py-3 bg-image-full" style="background-image: url('https://source.unsplash.com/wfh8dDlNFOk/1600x900')">
+    <header class="py-3 bg-image-full" style="background-image: url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1600&q=80')">
         <div class="text-center my-5">
             <h1 class="text-white fs-3 fw-bolder">Craft Haven</h1>
             <p class="text-white-50 mb-0">Exquisite Handcrafted Jewelry and Home Decor</p>

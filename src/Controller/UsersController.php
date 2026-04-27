@@ -5,6 +5,9 @@ namespace App\Controller;
 
 use Cake\ORM\TableRegistry;
 
+use App\Utility\EmailUtility;
+
+
 /**
  * Users Controller
  *
@@ -12,6 +15,14 @@ use Cake\ORM\TableRegistry;
  */
 class UsersController extends AppController
 {
+
+    public function send() {
+        $result = EmailUtility::sendTestEmail();
+        //$this->set('result', $result);
+        //$this->render('/Common/result'); // Assuming you have a result view to display the outcome
+    }
+
+
     /**
      * Index method
      *

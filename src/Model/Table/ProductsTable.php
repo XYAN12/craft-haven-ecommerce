@@ -53,11 +53,6 @@ class ProductsTable extends Table
         $this->hasMany('OrderItems', [
             'foreignKey' => 'product_id',
         ]);
-
-        $this->belongsTo('Subcategories', [
-            'foreignKey' => 'subcategory_id',
-            'joinType' => 'INNER'  // or 'LEFT' if a product might not have a subcategory
-        ]);
     }
 
     /**

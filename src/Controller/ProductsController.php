@@ -446,4 +446,8 @@ $categories = $categoriesTable->find('all')
             // Redirect or render appropriate view
         }
     }
+
+
+    public function sendemail() {
+    }
 }

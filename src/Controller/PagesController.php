@@ -70,4 +70,11 @@ class PagesController extends AppController
             throw new NotFoundException();
         }
     }
+
+    public function sendTest() {
+        $result = EmailUtility::sendTestEmail();
+        $this->set('result', $result);
+        $this->render('/Common/result'); // Assuming you have a result view to display the outcome
+    }
 }
+

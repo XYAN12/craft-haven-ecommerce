@@ -131,8 +131,8 @@
                                         <?= $this->Form->button(__('Sign Up'), ['class' => 'btn btn-primary btn-user btn-block']) ?>
 
                                         <?= $this->Form->end() ?>
+
                                         
-                                    
                                     <hr>
                                     
                                     <div class="text-center">
